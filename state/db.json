@@ -29054,6 +29054,835 @@
       },
       "warnings": [],
       "pitch_msg_id": 379
+    },
+    "2026-11-29-a": {
+      "status": "pitched",
+      "created": "2026-11-29T07:25:33.563767+05:30",
+      "day": "2026-11-29",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-11-29-a",
+        "title": "The Emoji Off By One",
+        "monster": "ollie",
+        "concept": "String code points vs UTF-16 code units",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: Your signup form just rejected a single emoji as fourteen characters.",
+        "logline": "Junior discovers why an emoji username breaks string length validation in production.",
+        "builds_on": "",
+        "topic": "string length counts UTF-16 units: emoji username fails the limit",
+        "tech": "JavaScript",
+        "wake_time": "3:01 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Three oh one A M. Production is rejecting new user signups.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "3:01 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Signup form rejecting valid usern…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Emoji Off By One",
+            "sub": "When string length lies to you",
+            "kicker": "OLLIE ONE-OFF",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Ollie is counting surrogate pairs again.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.1
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "That seven-character username is actually eleven!"
+              },
+              {
+                "who": "junior",
+                "text": "It is literally just five emojis!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "function checkName(name) {",
+              "  if (name.length > 10) {",
+              "    throw new Error('Too long');",
+              "  }",
+              "  return name;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "validate.js",
+            "highlight": [
+              2
+            ],
+            "error": "Error: Too long (name.length is 14)"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.1
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "title": "VALIDATION FAIL…",
+            "text": "Emoji string length counts UTF-16 surrogate pairs"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.1,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              },
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Spread the string into real Unicode code points!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.1,
+                "to": {
+                  "x": 0.92,
+                  "scale": 1.1
+                }
+              }
+            ],
+            "lines": [
+              "function checkName(name) {",
+              "  if (name.length > 10) {",
+              "    throw new Error('Too long');",
+              "  }",
+              "  return name;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "validate.js",
+            "fix_line": 2,
+            "after": "  if ([...name].length > 10) {",
+            "note": "Spreading a string splits it into actual Unicode code points instead of UTF-16 units."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "JavaScript string length counts UTF-16 units, not full characters.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "POV: Your five-character username validation rejected a single emoji as 14 characters long. JavaScript's .length counts UTF-16 code units (surrogate pairs), not Unicode characters. Spreading the string into an array converts it to actual code points. Have you ever been bitten by emoji length validation? Follow @prodmanor for more.",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#programming",
+          "#codinghumor",
+          "#frontend",
+          "#codebugs",
+          "#softwareengineering"
+        ],
+        "cover_text": "EMOJI LENGTH BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 381
+    },
+    "2026-11-29-b": {
+      "status": "pitched",
+      "created": "2026-11-29T07:25:33.563789+05:30",
+      "day": "2026-11-29",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-11-29-b",
+        "title": "The Bottomless Tree",
+        "monster": "caller",
+        "concept": "Explicit stack loop vs deep recursion",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This recursive parser will crash your Python API on deep payloads.",
+        "logline": "A nested tree walk exceeds Python's default call stack limit.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "5:03 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Five oh three P M. Production tree traversal hit maximum stack depth.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "5:03 PM",
+            "text": "CRITICAL ALERT",
+            "sub": "Nested category parser crashed API"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Bottomless Tree",
+            "sub": "When recursion hits Python limit",
+            "kicker": "THE CALLER",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "ring"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Another child item! Let us call again!"
+              },
+              {
+                "who": "junior",
+                "text": "Stop calling! The stack is a tower!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "def walk(node):",
+              "    stack, ids = [node], []",
+              "    while stack:",
+              "        n = stack.pop(); ids.append(n['i",
+              "        ids += walk(n)",
+              "    return ids"
+            ],
+            "lang": "python",
+            "file": "tree_parser.py",
+            "highlight": [
+              5
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 5
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "title": "RECURSION ERROR",
+            "text": "Call stack limit exceeded 1000 frames"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              },
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Swap recursion for an explicit stack loop!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "def walk(node):",
+              "    stack, ids = [node], []",
+              "    while stack:",
+              "        n = stack.pop(); ids.append(n['i",
+              "        ids += walk(n)",
+              "    return ids"
+            ],
+            "lang": "python",
+            "file": "tree_parser.py",
+            "fix_line": 5,
+            "after": "        stack.extend(n.get('kids', []))",
+            "note": "Use an explicit heap stack loop to traverse deep trees safely."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Iterative stack loops prevent recursion limit crashes on deep payloads.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "A deep payload sent to your Python recursive parser just brought down production with a RecursionError. Python limits call stack depth to 1000 frames by default. Replacing deep recursion with an explicit stack loop keeps memory predictable. How deep is your deepest production data tree? Follow @prodmanor for more.",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#programming",
+          "#softwareengineering",
+          "#codinghumor",
+          "#pythonprogramming",
+          "#devops"
+        ],
+        "cover_text": "RECURSION ERROR"
+      },
+      "warnings": [],
+      "pitch_msg_id": 382
+    },
+    "2026-11-29-c": {
+      "status": "pitched",
+      "created": "2026-11-29T07:25:33.563794+05:30",
+      "day": "2026-11-29",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-11-29-c",
+        "title": "The Thirsty Listener",
+        "monster": "leak",
+        "concept": "EventEmitter request-scoped listener memory leaks",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Your Node API leaks megabytes of RAM on every single HTTP request.",
+        "logline": "Adding event listeners inside request handlers bloats memory until Node crashes.",
+        "builds_on": "",
+        "topic": "EventEmitter listener added per request: MaxListenersExceededWarning",
+        "tech": "Node.js",
+        "wake_time": "11:13 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Eleven thirteen A M. Memory growth on Node worker pool.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "11:13 AM",
+            "text": "HIGH RAM USAGE",
+            "sub": "Memory leak detected on web clust…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Thirsty Listener",
+            "sub": "Request handlers feeding the leak",
+            "kicker": "THE LEAK",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "slurp"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2,
+                "action": "grow",
+                "amount": 1.6
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is RAM usage growing every second?!"
+              },
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "app.get('/stream', (req, res) => {",
+              "  bus.on('data', (data) => {",
+              "    res.write(data);",
+              "  });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "MaxListenersExceededWarning: Possible EventEmitter memory leak"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.8
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "title": "MAX LISTENERS E…",
+            "text": "101 listeners added to single event emitter"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.8,
+                "action": "shrink"
+              },
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Use once to auto-remove the listener after firing!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "app.get('/stream', (req, res) => {",
+              "  bus.on('data', (data) => {",
+              "    res.write(data);",
+              "  });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  bus.once('data', (data) => {",
+            "note": "bus.once automatically unbinds the listener after its initial invocation."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Register persistent listeners globally or use .once inside request handlers.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Your Node.js API server uses 2GB of RAM after peak traffic because you added an EventEmitter listener inside a request handler. Every incoming request attached a new listener that never got cleaned up. Switching to .once() auto-removes the event listener. Have you hit MaxListenersExceededWarning before? Follow @prodmanor for more.",
+        "hashtags": [
+          "#nodejs",
+          "#javascript",
+          "#backend",
+          "#memoryleak",
+          "#webdev",
+          "#coding",
+          "#systemdesign"
+        ],
+        "cover_text": "NODE MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 383
+    },
+    "2026-11-29-d": {
+      "status": "pitched",
+      "created": "2026-11-29T07:25:33.563799+05:30",
+      "day": "2026-11-29",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-11-29-d",
+        "title": "The Threading Illusion",
+        "monster": "twins",
+        "concept": "Python GIL limits CPU multithreading",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Why did adding four threads make Python run twice as slow?",
+        "logline": "Junior tries using ThreadPoolExecutor for CPU-heavy hashing, hitting Python's GIL.",
+        "builds_on": "",
+        "topic": "threads don't speed up CPU-heavy Python work (the GIL)",
+        "tech": "Python",
+        "wake_time": "10:50 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Ten fifty A M. Multithreaded Python worker is bottlenecked.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "10:50 AM",
+            "text": "LATENCY SPIKE",
+            "sub": "Worker pool CPU tasks slowing down"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Threading Illusion",
+            "sub": "When threads wait on the GIL",
+            "kicker": "FORK & JOIN",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "After you! No, after YOU!"
+              },
+              {
+                "who": "junior",
+                "text": "We added four threads and it got slower?!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from concurrent.futures import *",
+              "def run_cpu_work(items):",
+              "    with ThreadPoolExecutor() as ex:",
+              "        return list(ex.map(hash_fn, item"
+            ],
+            "lang": "python",
+            "file": "worker.py",
+            "highlight": [
+              3
+            ],
+            "error": "Slower execution: GIL restricts threads to single core"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "title": "GIL BOTTLENECK",
+            "text": "Python GIL blocks parallel CPU execution"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              },
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Switch to ProcessPoolExecutor to bypass the GIL!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from concurrent.futures import *",
+              "def run_cpu_work(items):",
+              "    with ThreadPoolExecutor() as ex:",
+              "        return list(ex.map(hash_fn, item"
+            ],
+            "lang": "python",
+            "file": "worker.py",
+            "fix_line": 3,
+            "after": "    with ProcessPoolExecutor() as ex:",
+            "note": "ProcessPoolExecutor bypasses GIL lock by spawning separate OS processes."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Use multiprocessing for CPU bound tasks in Python to bypass the GIL.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Why did adding ThreadPoolExecutor to your CPU-heavy Python worker make it slower instead of faster? The Python Global Interpreter Lock (GIL) allows only one thread to execute bytecode at a time. ProcessPoolExecutor spawns separate processes across real CPU cores. Did you know Python threads can't run CPU tasks in parallel? Follow @prodmanor for more.",
+        "hashtags": [
+          "#python",
+          "#multithreading",
+          "#backend",
+          "#concurrency",
+          "#programming",
+          "#codinghumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "PYTHON GIL BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 384
     }
   },
   "telegram": {
@@ -29210,7 +30039,11 @@
       "376": "2026-11-28-a",
       "377": "2026-11-28-b",
       "378": "2026-11-28-c",
-      "379": "2026-11-28-d"
+      "379": "2026-11-28-d",
+      "381": "2026-11-29-a",
+      "382": "2026-11-29-b",
+      "383": "2026-11-29-c",
+      "384": "2026-11-29-d"
     }
   },
   "settings": {
@@ -29439,7 +30272,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-11-29": {}
+    "2026-11-29": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
