@@ -29883,6 +29883,775 @@
       },
       "warnings": [],
       "pitch_msg_id": 384
+    },
+    "2026-11-30-a": {
+      "status": "pitched",
+      "created": "2026-11-30T15:05:09.672980+05:30",
+      "day": "2026-11-30",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-11-30-a",
+        "title": "The Five Gigabyte Feast",
+        "monster": "leak",
+        "concept": "streaming file iteration vs loading entire files into memory",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: You opened a 5 Gigabyte log file in Python...",
+        "logline": "Junior tries to read a 5 GB file into RAM using f.read(), causing the OS to terminate the worker process.",
+        "builds_on": "",
+        "topic": "reading a 5 GB file into memory at once",
+        "tech": "Python",
+        "wake_time": "7:17 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Seven seventeen A M. Python read five gigabytes at once.",
+            "time": "7:17 AM",
+            "text": "OUT OF MEMORY",
+            "sub": "POV: You loaded a 5 Gigabyte file…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Five Gigabyte Feast",
+            "sub": "When read() eats all your server RAM.",
+            "kicker": "PROD MANOR",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.2
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Did you just eat five gigabytes of logs?"
+              },
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "f dot read loads the entire file into memory simultaneously.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "action": "grow",
+                "amount": 1.5
+              }
+            ],
+            "lines": [
+              "with open('logs.txt') as f:",
+              "    data = f.read()",
+              "    process(data)"
+            ],
+            "lang": "python",
+            "file": "export.py",
+            "highlight": [
+              2
+            ],
+            "error": "MemoryError: Unable to allocate 5.00 GiB"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "title": "SERVER CRASHED",
+            "text": "MemoryError: RAM exhausted"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "action": "grow",
+                "amount": 1.8
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The OS killed our worker process!"
+              },
+              {
+                "who": "leak",
+                "text": "So hungry..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Iterate over the file handle to stream lines chunk by chunk.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.7,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "with open('logs.txt') as f:",
+              "    data = f.read()",
+              "    process(data)"
+            ],
+            "lang": "python",
+            "file": "export.py",
+            "fix_line": 2,
+            "after": "    for line in f: process(line)",
+            "note": "Iterating over file object streams one line at a time."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Never load whole files into RAM. Stream them line by line.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Calling f.read() on huge files dumps the entire content into RAM at once, triggering a MemoryError or OOM kill in production. Iterating directly over the open file object streams line by line with constant memory usage. How big is the largest file your server ever tried to load into memory? Tell us below and tag @prodmanor!",
+        "hashtags": [
+          "#python",
+          "#coding",
+          "#programming",
+          "#webdev",
+          "#backend",
+          "#devops",
+          "#codinghumor"
+        ],
+        "cover_text": "RAM EXHAUSTED BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 386
+    },
+    "2026-11-30-b": {
+      "status": "pitched",
+      "created": "2026-11-30T15:05:09.672999+05:30",
+      "day": "2026-11-30",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-11-30-b",
+        "title": "The Missing Final Page",
+        "monster": "ollie",
+        "concept": "ceiling division for pagination page count",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This neighbor steals your last page of data...",
+        "logline": "Ollie uses Math.floor on total page calculations, dropping the last remaining items from paginated API output.",
+        "builds_on": "",
+        "topic": "total pages computed with integer division misses the last page",
+        "tech": "JavaScript",
+        "wake_time": "8:23 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Eight twenty three A M. Users cannot see page five.",
+            "time": "8:23 AM",
+            "text": "PAGE TRUNCATED",
+            "sub": "This neighbor steals your last pa…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Missing Final Page",
+            "sub": "Integer division drops the trailing items.",
+            "kicker": "PROD MANOR",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Where did items forty-one to forty-five go?"
+              },
+              {
+                "who": "ollie",
+                "text": "Forty items divide cleanly into four pages!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Math dot floor rounds down, truncating the final incomplete page.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.8
+              }
+            ],
+            "lines": [
+              "const total = 45;",
+              "const pageSize = 10;",
+              "const pages = Math.floor(total / pageSiz",
+              "// pages is 4, but 5 pages needed"
+            ],
+            "lang": "javascript",
+            "file": "pagination.js",
+            "highlight": [
+              3
+            ],
+            "error": "4 pages returned, 5 items missing on page 5"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.8
+              }
+            ],
+            "title": "PAGINATION BUG",
+            "text": "Users missing last 5 records"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.8
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "We left five customers without order history!"
+              },
+              {
+                "who": "ollie",
+                "text": "I rounded down. It felt tidy."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use Math dot ceil so any remainder gets its own full page.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.92,
+                "to": {
+                  "x": 0.92
+                }
+              }
+            ],
+            "lines": [
+              "const total = 45;",
+              "const pageSize = 10;",
+              "const pages = Math.floor(total / pageSiz",
+              "// pages is 4, but 5 pages needed"
+            ],
+            "lang": "javascript",
+            "file": "pagination.js",
+            "fix_line": 3,
+            "after": "const pages = Math.ceil(total / pageSize",
+            "note": "Math.ceil rounds up so remaining items get their own page."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always ceil your page division so no records get left behind.",
+            "cta": "Save this before your next pagination deploy.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Using integer division or Math.floor() when calculating pagination counts drops leftover items whenever the total isn't cleanly divisible by the page size. Math.ceil() guarantees that fractional pages round up to a full page. Have you ever shipped a pagination bug to users? Drop a comment for @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#webdevelopment",
+          "#frontend",
+          "#fullstack",
+          "#coding",
+          "#softwareengineering"
+        ],
+        "cover_text": "PAGINATION BUG FIX"
+      },
+      "warnings": [],
+      "pitch_msg_id": 387
+    },
+    "2026-11-30-c": {
+      "status": "pitched",
+      "created": "2026-11-30T15:05:09.673005+05:30",
+      "day": "2026-11-30",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-11-30-c",
+        "title": "The Zero Index Trap",
+        "monster": "null",
+        "concept": "strict comparison for zero-index strpos return values",
+        "level": "intermediate",
+        "language": "php",
+        "hook": "Why did position zero count as missing in PHP?",
+        "logline": "The Null ghost tricks Junior with PHP strpos returning index 0, causing loose comparison to treat matched routes as missing.",
+        "builds_on": "",
+        "topic": "PHP strpos returns 0 and == false treats it as not found",
+        "tech": "PHP",
+        "wake_time": "3:37 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Three thirty seven P M. Routes starting with slash trigger errors.",
+            "time": "3:37 PM",
+            "text": "LOGIN FAILED",
+            "sub": "Why did position zero count as mi…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Zero Index Trap",
+            "sub": "When index 0 loosely equals false.",
+            "kicker": "PROD MANOR",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why does strpos say slash is missing at index zero?"
+              },
+              {
+                "who": "null",
+                "text": "Zero is false in PHP with double equals..."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "strpos returns integer zero, which loose double equals evaluates to false.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "$path = '/admin/dashboard';",
+              "if (strpos($path, '/') == false) {",
+              "    throw new Exception('Invalid path');",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "highlight": [
+              2
+            ],
+            "error": "Uncaught Exception: Invalid path (strpos returned 0)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "title": "AUTH ERROR",
+            "text": "Exception: Invalid path at index 0"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Index zero means it was found at the start!"
+              },
+              {
+                "who": "null",
+                "text": "Loose checks always mistake me for nothing..."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use triple equals false to distinguish index zero from not found.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "$path = '/admin/dashboard';",
+              "if (strpos($path, '/') == false) {",
+              "    throw new Exception('Invalid path');",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "fix_line": 2,
+            "after": "if (strpos($path, '/') === false) {",
+            "note": "Use strict triple equals to distinguish false from integer 0."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always use strict equality with strpos or use str_contains in PHP 8.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In PHP, strpos returns 0 when a substring is found at the very start of a string. Using double equals (== false) causes integer 0 to evaluate as false, throwing errors on valid matches. Strict comparison (=== false) or PHP 8's str_contains fixes this cleanly. What type juggling bug bit your app? Tell @prodmanor below!",
+        "hashtags": [
+          "#php",
+          "#backend",
+          "#webdev",
+          "#laravel",
+          "#wordpress",
+          "#programming",
+          "#coding"
+        ],
+        "cover_text": "PHP STRPOS TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 388
+    },
+    "2026-11-30-d": {
+      "status": "pitched",
+      "created": "2026-11-30T15:05:09.673009+05:30",
+      "day": "2026-11-30",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-11-30-d",
+        "title": "The Vanishing Counters",
+        "monster": "twins",
+        "concept": "thread-safe map updates with ConcurrentHashMap merge",
+        "level": "intermediate",
+        "language": "java",
+        "hook": "Your HashMap is dropping updates under concurrency.",
+        "logline": "Fork & Join race to update a shared Java HashMap, overwriting counter increments under multi-threaded traffic.",
+        "builds_on": "",
+        "topic": "Java HashMap shared across threads loses updates",
+        "tech": "Java",
+        "wake_time": "6:36 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Six thirty six A M. High thread concurrency is dropping count updates.",
+            "time": "6:36 AM",
+            "text": "DATA CORRECTION",
+            "sub": "Your HashMap is dropping updates…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Vanishing Counters",
+            "sub": "Plain HashMaps break under parallel writes.",
+            "kicker": "PROD MANOR",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "We processed ten thousand clicks but recorded four thousand!"
+              },
+              {
+                "who": "twins",
+                "text": "We both wrote to key user-one at the same moment."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "HashMap is not thread safe; simultaneous put calls overwrite each other.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "Map<String, Integer> map = new HashMap<>",
+              "// In concurrent threads:",
+              "int val = map.getOrDefault(key, 0);",
+              "map.put(key, val + 1);"
+            ],
+            "lang": "java",
+            "file": "Tracker.java",
+            "highlight": [
+              3,
+              4
+            ],
+            "error": "Race condition: lost updates during concurrent map operations"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "DATA CORRUPTION",
+            "text": "Race condition: 6,000 counts lost"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "You stepped on each other's increments!"
+              },
+              {
+                "who": "twins",
+                "text": "After you! No, after YOU!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Replace HashMap with ConcurrentHashMap for atomic thread-safe updates.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "Map<String, Integer> map = new HashMap<>",
+              "// In concurrent threads:",
+              "int val = map.getOrDefault(key, 0);",
+              "map.put(key, val + 1);"
+            ],
+            "lang": "java",
+            "file": "Tracker.java",
+            "fix_line": 1,
+            "after": "Map<String, Integer> map = new Concurren",
+            "note": "ConcurrentHashMap locks buckets atomically for safe multithreaded writes."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Use ConcurrentHashMap for thread-safe map updates under high load.",
+            "cta": "Save this before your next multithreaded deploy.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Standard Java HashMaps are not thread-safe. When multiple threads execute getOrDefault and put simultaneously, race conditions lead to lost updates or corrupt map buckets. ConcurrentHashMap provides fine-grained locking for safe parallel updates. Have you caught concurrency bugs in Java before? Let @prodmanor know below!",
+        "hashtags": [
+          "#java",
+          "#backend",
+          "#concurrency",
+          "#multithreading",
+          "#springboot",
+          "#programming",
+          "#coding"
+        ],
+        "cover_text": "JAVA HASHMAP RACE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 389
     }
   },
   "telegram": {
@@ -30043,7 +30812,11 @@
       "381": "2026-11-29-a",
       "382": "2026-11-29-b",
       "383": "2026-11-29-c",
-      "384": "2026-11-29-d"
+      "384": "2026-11-29-d",
+      "386": "2026-11-30-a",
+      "387": "2026-11-30-b",
+      "388": "2026-11-30-c",
+      "389": "2026-11-30-d"
     }
   },
   "settings": {
@@ -30277,7 +31050,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-11-30": {}
+    "2026-11-30": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
