@@ -30652,6 +30652,696 @@
       },
       "warnings": [],
       "pitch_msg_id": 389
+    },
+    "2026-12-01-a": {
+      "status": "pitched",
+      "created": "2026-12-01T17:07:39.701663+05:30",
+      "day": "2026-12-01",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-01-a",
+        "title": "The Infinite Ring",
+        "monster": "caller",
+        "concept": "exponential backoff with jitter and max retries",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This retry loop just took down three production microservices at once.",
+        "logline": "Junior's tight retry loop turns a tiny payment glitch into a massive DDoS attack on the bank API.",
+        "builds_on": "",
+        "topic": "retry loop without backoff hammers a failing API (retry storm)",
+        "tech": "Python",
+        "wake_time": "12:41 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "12:41 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Gateway timeout storm from paymen…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Infinite Ring",
+            "sub": "When your error recovery becomes the attack",
+            "kicker": "Prod Manor Episode 1",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Calling again! And again!"
+              },
+              {
+                "who": "junior",
+                "text": "Stop! The upstream server is dead!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "def fetch_data():",
+              "    while True:",
+              "        try:",
+              "            return requests.get(URL)",
+              "        except:",
+              "            time.sleep(0.1)"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "highlight": [
+              5
+            ],
+            "error": "ConnectionError: Max retries exceeded with url"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.1,
+                "action": "stack",
+                "copies": 5
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Every failure just makes us faster!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "def fetch_data():",
+              "    while True:",
+              "        try:",
+              "            return requests.get(URL)",
+              "        except:",
+              "            time.sleep(0.1)"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "fix_line": 5,
+            "after": "            time.sleep(min(2 ** attempt ",
+            "note": "Backoff gives the server room to breathe."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never retry a failing API in a tight loop without backoff.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "ollie",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "POV: You added a retry loop to handle flaky third-party APIs, but forgot backoff and jitter. Within seconds, your service is hammering the database into dust with thousands of concurrent requests. Always use exponential backoff and jitter when retrying network calls! What is the worst retry storm you have ever caused? Let us know below. Follow @prodmanor for more production horror stories.",
+        "hashtags": [
+          "#coding",
+          "#python",
+          "#softwareengineering",
+          "#backend",
+          "#webdev",
+          "#programming",
+          "#devlife",
+          "#techhumor"
+        ],
+        "cover_text": "RETRY STORM"
+      },
+      "warnings": [],
+      "pitch_msg_id": 391
+    },
+    "2026-12-01-b": {
+      "status": "pitched",
+      "created": "2026-12-01T17:07:39.701685+05:30",
+      "day": "2026-12-01",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-01-b",
+        "title": "The Thirteen Dollar Invoice",
+        "monster": "ollie",
+        "concept": "integer cents for exact currency calculations",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your shopping cart total is off by one cent, and accounting is calling.",
+        "logline": "Ollie One-Off haunts the billing engine where floating point rounding errors turn invoices into fractional nightmares.",
+        "builds_on": "",
+        "topic": "float money totals: 0.1 + 0.2 on an invoice",
+        "tech": "Python",
+        "wake_time": "2:38 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "2:38 AM",
+            "text": "PROD IS CORRUPTED",
+            "sub": "Customer ledger audit mismatch"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Thirteen Dollar Invoice",
+            "sub": "IEEE 754 comes to collect its pennies",
+            "kicker": "Prod Manor Episode 2",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0,
+                "action": "peek"
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Zero point three zero zero zero zero four."
+              },
+              {
+                "who": "junior",
+                "text": "It was supposed to be forty cents!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "def calculate_total(items):",
+              "    subtotal = 0.0",
+              "    for item in items:",
+              "        subtotal += item.price",
+              "    return round(subtotal, 2)"
+            ],
+            "lang": "python",
+            "file": "billing.py",
+            "highlight": [
+              4
+            ],
+            "error": "AssertionError: 0.30000000000000004 != 0.30"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Binary fractions are full of surprises."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "def calculate_total(items):",
+              "    subtotal = 0.0",
+              "    for item in items:",
+              "        subtotal += item.price",
+              "    return round(subtotal, 2)"
+            ],
+            "lang": "python",
+            "file": "billing.py",
+            "fix_line": 4,
+            "after": "        subtotal += Decimal(str(item.pri",
+            "note": "Use Decimal or integer cents for currency."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never use floats for money. Store integer cents or use Decimal.",
+            "cta": "Follow before the next one wakes up.",
+            "next_monster": "null",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "POV: You used floats for currency math and now your customers are being charged fractions of a cent that don't balance the books at end of day. Floating point math cannot accurately represent decimals like zero point one in binary. Always use integer cents or the Decimal module for money! Have you ever been bit by IEEE 754? Tell us below. Follow @prodmanor.",
+        "hashtags": [
+          "#coding",
+          "#python",
+          "#finance",
+          "#softwareengineer",
+          "#programming",
+          "#backend",
+          "#developer",
+          "#techhumor"
+        ],
+        "cover_text": "FLOAT MONEY BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 392
+    },
+    "2026-12-01-c": {
+      "status": "pitched",
+      "created": "2026-12-01T17:07:39.701691+05:30",
+      "day": "2026-12-01",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-01-c",
+        "title": "The Zero Index Trap",
+        "monster": "null",
+        "concept": "strict type comparison for string search results",
+        "level": "intermediate",
+        "language": "php",
+        "hook": "This single PHP condition just locked every admin out of the dashboard.",
+        "logline": "The Null haunts the codebase where loose comparison treats index zero as a ghost.",
+        "builds_on": "",
+        "topic": "PHP strpos returns 0 and == false treats it as not found",
+        "tech": "PHP",
+        "wake_time": "9:41 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "9:41 AM",
+            "text": "PROD IS BLOCKED",
+            "sub": "Admin login returning 403 Forbidd…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Zero Index Trap",
+            "sub": "When finding a match at index zero looks like failure",
+            "kicker": "Prod Manor Episode 3",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Zero is right at the start... but they thought I was missing."
+              },
+              {
+                "who": "junior",
+                "text": "Loose comparison made index zero look like false!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "function check_access($email) {",
+              "    if (strpos($email, 'admin') == false",
+              "        return 'Access Denied';",
+              "    }",
+              "    return 'Welcome Admin';"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "highlight": [
+              2
+            ],
+            "error": "Access Denied for admin@company.com"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Nobody checks the type..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "function check_access($email) {",
+              "    if (strpos($email, 'admin') == false",
+              "        return 'Access Denied';",
+              "    }",
+              "    return 'Welcome Admin';"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "fix_line": 2,
+            "after": "    if (strpos($email, 'admin') !== fals",
+            "note": "Always use strict comparison !== with strpos."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "strpos returns 0 when a match is at the start. Use !== false.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "twins",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "POV: You use PHP strpos to check if a string exists, but your search term is at index zero. Because zero is falsy with loose comparison, your code treats a successful match as not found. Always use strict comparison !== false when checking string positions in PHP! Have you been caught by this trap? Tell us below. Follow @prodmanor.",
+        "hashtags": [
+          "#coding",
+          "#php",
+          "#webdev",
+          "#backend",
+          "#programming",
+          "#developer",
+          "#softwareengineer",
+          "#techhumor"
+        ],
+        "cover_text": "PHP STRPOS BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 393
+    },
+    "2026-12-01-d": {
+      "status": "pitched",
+      "created": "2026-12-01T17:07:39.701695+05:30",
+      "day": "2026-12-01",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-01-d",
+        "title": "The Frozen Twin Call",
+        "monster": "twins",
+        "concept": "async HTTP clients for non-blocking IO in event loops",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Calling a blocking library inside async def just froze your entire event loop.",
+        "logline": "Fork and Join grab the thread lock at the exact same moment, locking Junior's async worker cold.",
+        "builds_on": "",
+        "topic": "blocking requests.get inside async def freezes the event loop",
+        "tech": "Python asyncio",
+        "wake_time": "8:39 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "8:39 PM",
+            "text": "PROD IS FROZEN",
+            "sub": "Asyncio event loop blocked for 30s"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Frozen Twin Call",
+            "sub": "Blocking the event loop with synchronous requests",
+            "kicker": "Prod Manor Episode 4",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "pop_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "After you! No, after YOU!"
+              },
+              {
+                "who": "junior",
+                "text": "You're blocking the entire event loop!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "async def fetch_user(user_id):",
+              "    response = requests.get(",
+              "        f'https://api.internal/{user_id}",
+              "    )",
+              "    return response.json()"
+            ],
+            "lang": "python",
+            "file": "worker.py",
+            "highlight": [
+              2,
+              3,
+              4
+            ],
+            "error": "RuntimeError: Event loop blocked by synchronous IO"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "We can't move until the network responds."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "async def fetch_user(user_id):",
+              "    response = requests.get(",
+              "        f'https://api.internal/{user_id}",
+              "    )",
+              "    return response.json()"
+            ],
+            "lang": "python",
+            "file": "worker.py",
+            "fix_line": 2,
+            "after": "    async with httpx.AsyncClient() as cl",
+            "note": "Use an async HTTP client to keep the event loop free."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never make blocking requests inside async functions.",
+            "cta": "Follow before the next one wakes up.",
+            "next_monster": "caller",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "POV: You mixed synchronous libraries into your Python asyncio service and now every network call freezes every concurrent request on the server. Blocking IO stalls the single-threaded event loop completely. Always use async-native clients like httpx or run blocking calls in an executor! Have you frozen an event loop in production? Tell us below. Follow @prodmanor.",
+        "hashtags": [
+          "#coding",
+          "#python",
+          "#asyncio",
+          "#backend",
+          "#softwareengineer",
+          "#programming",
+          "#developer",
+          "#techhumor"
+        ],
+        "cover_text": "ASYNC EVENT LOOP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 394
     }
   },
   "telegram": {
@@ -30816,7 +31506,11 @@
       "386": "2026-11-30-a",
       "387": "2026-11-30-b",
       "388": "2026-11-30-c",
-      "389": "2026-11-30-d"
+      "389": "2026-11-30-d",
+      "391": "2026-12-01-a",
+      "392": "2026-12-01-b",
+      "393": "2026-12-01-c",
+      "394": "2026-12-01-d"
     }
   },
   "settings": {
@@ -31055,7 +31749,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-01": {}
+    "2026-12-01": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
