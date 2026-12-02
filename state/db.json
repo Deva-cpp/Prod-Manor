@@ -31342,6 +31342,699 @@
       },
       "warnings": [],
       "pitch_msg_id": 394
+    },
+    "2026-12-02-a": {
+      "status": "pitched",
+      "created": "2026-12-02T14:59:51.344200+05:30",
+      "day": "2026-12-02",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-02-a",
+        "title": "The Eternal Goroutine",
+        "monster": "leak",
+        "concept": "goroutine context cancellation channel buffering",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "This pink slime consumes your server RAM every time a user disconnects.",
+        "logline": "Junior investigates climbing server memory only to find blocked goroutines stuck waiting on unbuffered channels.",
+        "builds_on": "",
+        "topic": "Go goroutine leak: goroutine blocked forever on a channel nobody reads",
+        "tech": "Go",
+        "wake_time": "1:52 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "One fifty two A M. Production memory is climbing into space.",
+            "sfx": [
+              "pager",
+              "heartbeat"
+            ],
+            "time": "1:52 AM",
+            "text": "PROD IS DOWN",
+            "sub": "RAM USAGE 99 PERCENT"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "narration": "A single leaked goroutine can eat an entire cluster.",
+            "text": "The Eternal Goroutine",
+            "sub": "Some channels never receive",
+            "kicker": "GO MEMORY LEAK",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "slurp"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the memory slime getting bigger?"
+              },
+              {
+                "who": "leak",
+                "text": "I wait on this channel... forever."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "If the context times out early, nobody reads the channel, blocking the worker forever.",
+            "lines": [
+              "func fetch(ctx context.Context) {",
+              "    ch := make(chan string)",
+              "    go func() { ch <- doWork() }()",
+              "    <-ch",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "highlight": [
+              2,
+              3
+            ],
+            "error": "fatal error: all goroutines are asleep - deadlock! (or RAM leak on timeout)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "Ten thousand blocked workers stay stuck in memory until the container dies.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.8
+              }
+            ],
+            "title": "OOM KILLED",
+            "text": "10,000 BLOCKED GOROUTINES IN MEMORY"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.8,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "func fetch(ctx context.Context) {",
+              "    ch := make(chan string)",
+              "    go func() { ch <- doWork() }()",
+              "    <-ch",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "fix_line": 2,
+            "after": "    ch := make(chan string, 1)",
+            "note": "Buffered channels let goroutines send without blocking even if context leaves early."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Buffer worker channels so goroutines exit when requests cancel early.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "When a Go request finishes or times out early, an unbuffered channel send blocks the goroutine permanently. Add a buffer capacity of 1 so background workers can complete and exit without leaking memory. Do you check goroutine exit conditions on timeout? @prodmanor",
+        "hashtags": [
+          "#golang",
+          "#backend",
+          "#programming",
+          "#memoryleak",
+          "#devops",
+          "#softwareengineering",
+          "#codinghumor"
+        ],
+        "cover_text": "GO MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 396
+    },
+    "2026-12-02-b": {
+      "status": "pitched",
+      "created": "2026-12-02T14:59:51.344221+05:30",
+      "day": "2026-12-02",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-02-b",
+        "title": "The Call That Never Ends",
+        "monster": "caller",
+        "concept": "recursive tree depth guard",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: your nested comment feature just brought down the product launch.",
+        "logline": "Junior gets trapped in an infinite recursive loop traversing circular data structures.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "8:47 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Eight forty seven P M. Your nested comment tree just blew up the stack.",
+            "sfx": [
+              "pager",
+              "ring"
+            ],
+            "time": "8:47 PM",
+            "text": "PROD IS DOWN",
+            "sub": "MAXIMUM CALL STACK EXCEEDED"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "narration": "When functions call themselves without stopping, the stack topples over.",
+            "text": "The Call That Never Ends",
+            "sub": "Recursion without a boundary",
+            "kicker": "STACK OVERFLOW",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "ring"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "How deep does this comment thread go?"
+              },
+              {
+                "who": "caller",
+                "text": "Deep enough to crash your server!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "A circular reference in the object graph creates infinite recursive calls.",
+            "lines": [
+              "function count(item) {",
+              "  let sum = item.children.length;",
+              "  for (const c of item.children) {",
+              "    sum += count(c);",
+              "  }",
+              "  return sum;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "comments.js",
+            "highlight": [
+              4
+            ],
+            "error": "RangeError: Maximum call stack size exceeded"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "Ten thousand stack frames pile up instantly until Node crashes.",
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 5
+              }
+            ],
+            "title": "CALL STACK OVER…",
+            "text": "NODE PROCESS CRASHED AT DEPTH 10000"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.8,
+                "copies": 1
+              }
+            ],
+            "lines": [
+              "function count(item) {",
+              "  let sum = item.children.length;",
+              "  for (const c of item.children) {",
+              "    sum += count(c);",
+              "  }",
+              "  return sum;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "comments.js",
+            "fix_line": 1,
+            "after": "function count(item, seen) {",
+            "note": "Pass a set of seen nodes to break recursive circular cycles instantly."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Always track visited nodes when recursively walking graphs or nested data.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Traversing nested structures like trees or comment graphs will blow up your call stack if a circular link exists. Always track visited items in a Set or limit depth during recursion. Have you ever shipped a stack overflow to production? @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#nodeJS",
+          "#frontend",
+          "#fullstack",
+          "#bugs",
+          "#codinghumor"
+        ],
+        "cover_text": "STACK OVERFLOW"
+      },
+      "warnings": [],
+      "pitch_msg_id": 397
+    },
+    "2026-12-02-c": {
+      "status": "pitched",
+      "created": "2026-12-02T14:59:51.344224+05:30",
+      "day": "2026-12-02",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-02-c",
+        "title": "The Halfway Matcher",
+        "monster": "ollie",
+        "concept": "re.fullmatch for total regex validation",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This Python regex method looks correct, but it lets hackers bypass your input c…",
+        "logline": "Ollie accepts malicious inputs because Python re.match only validates the start of the string.",
+        "builds_on": "",
+        "topic": "re.match without anchors accepts 'abc123evil'",
+        "tech": "Python",
+        "wake_time": "1:15 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "One fifteen A M. Malicious payloads are passing your regex filter.",
+            "sfx": [
+              "pager",
+              "glitch"
+            ],
+            "time": "1:15 AM",
+            "text": "PROD IS DOWN",
+            "sub": "INVALID USERNAME ACCEPTED"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "narration": "Matching half the string is worse than matching none of it.",
+            "text": "The Halfway Matcher",
+            "sub": "Prefix matching in regex",
+            "kicker": "REGEX BYPASS",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did bad input get accepted?"
+              },
+              {
+                "who": "ollie",
+                "text": "The start matched. Good enough!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Python re match only checks the beginning of the string, ignoring trailing bad data.",
+            "lines": [
+              "import re",
+              "",
+              "def validate(s):",
+              "    # Bad trailing input passes",
+              "    return re.match(r'\\d+', s)",
+              ""
+            ],
+            "lang": "python",
+            "file": "validator.py",
+            "highlight": [
+              5
+            ],
+            "error": "Accepted: '123; DROP TABLE users;'"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "The validator returned true because the initial digits matched perfectly.",
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.85,
+                "scale": 1.0
+              }
+            ],
+            "title": "VALIDATION BYPA…",
+            "text": "MALICIOUS TRAILING DATA PROCESSED"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "import re",
+              "",
+              "def validate(s):",
+              "    # Bad trailing input passes",
+              "    return re.match(r'\\d+', s)",
+              ""
+            ],
+            "lang": "python",
+            "file": "validator.py",
+            "fix_line": 5,
+            "after": "    return re.fullmatch(r'\\d+', s)",
+            "note": "Use fullmatch to ensure the regular expression matches the entire string."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Use re.fullmatch in Python when validating input strings completely.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In Python, `re.match` checks for a pattern at the START of the string, which lets unvalidated or malicious trailing characters sneak through. Use `re.fullmatch` to require the entire string to match. Has re.match ever tricked you in production? @prodmanor",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#cybersecurity",
+          "#webdev",
+          "#pythonprogramming",
+          "#codingtips",
+          "#devhumor"
+        ],
+        "cover_text": "REGEX BYPASS"
+      },
+      "warnings": [],
+      "pitch_msg_id": 398
+    },
+    "2026-12-02-d": {
+      "status": "pitched",
+      "created": "2026-12-02T14:59:51.344227+05:30",
+      "day": "2026-12-02",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-02-d",
+        "title": "The Double Spend Gremlins",
+        "monster": "twins",
+        "concept": "pessimistic database locking SELECT FOR UPDATE",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Clicking checkout twice charges your user once, but delivers two items.",
+        "logline": "Fork & Join create negative inventory when concurrent requests modify stock without database locking.",
+        "builds_on": "",
+        "topic": "blocking requests / concurrent updates without row lock",
+        "tech": "Python",
+        "wake_time": "3:56 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Three fifty six P M. Two requests grabbed the same balance at once.",
+            "sfx": [
+              "pager",
+              "heartbeat"
+            ],
+            "time": "3:56 PM",
+            "text": "PROD IS DOWN",
+            "sub": "INVENTORY NEGATIVE TWICE"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "narration": "When two requests read balance at the exact same moment, both succeed.",
+            "text": "The Double Spend Gremlins",
+            "sub": "Race conditions in checkout",
+            "kicker": "RACE CONDITION",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "How did we sell two last items?"
+              },
+              {
+                "who": "twins",
+                "text": "We both read stock before updating!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "normal"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Without a row lock, concurrent transactions both read stock equal to one.",
+            "lines": [
+              "def deduct(db, item_id):",
+              "    row = db.get(item_id)",
+              "    if row.stock > 0:",
+              "        row.stock -= 1",
+              "        return True"
+            ],
+            "lang": "python",
+            "file": "checkout.py",
+            "highlight": [
+              2
+            ],
+            "error": "Race Condition: Stock drops to -1 under simultaneous requests"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "Both requests passed the check and subtracted stock at the exact same instant.",
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "title": "NEGATIVE INVENT…",
+            "text": "STOCK BALANCE: -1 ITEMS REMAINING"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "def deduct(db, item_id):",
+              "    row = db.get(item_id)",
+              "    if row.stock > 0:",
+              "        row.stock -= 1",
+              "        return True"
+            ],
+            "lang": "python",
+            "file": "checkout.py",
+            "fix_line": 2,
+            "after": "    row = db.get_locked(item_id)",
+            "note": "Row locking forces concurrent database transactions to wait their turn."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Lock target database rows during read-modify-write transactional updates.",
+            "cta": "Save this before your next production launch.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Two concurrent HTTP requests reading the same stock balance before either updates it will create double-spends or negative inventory. Use pessimistic database locks like SELECT FOR UPDATE to isolate concurrent writes. Have you caught race conditions in your ORM? @prodmanor",
+        "hashtags": [
+          "#python",
+          "#sql",
+          "#database",
+          "#backend",
+          "#systemdesign",
+          "#softwareengineering",
+          "#coding"
+        ],
+        "cover_text": "DOUBLE CHARGE RACE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 399
     }
   },
   "telegram": {
@@ -31510,7 +32203,11 @@
       "391": "2026-12-01-a",
       "392": "2026-12-01-b",
       "393": "2026-12-01-c",
-      "394": "2026-12-01-d"
+      "394": "2026-12-01-d",
+      "396": "2026-12-02-a",
+      "397": "2026-12-02-b",
+      "398": "2026-12-02-c",
+      "399": "2026-12-02-d"
     }
   },
   "settings": {
@@ -31750,6 +32447,11 @@
       "note": ""
     },
     "2026-12-01": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    },
+    "2026-12-02": {
       "pitched": true,
       "brain": "gemini",
       "note": ""
