@@ -32035,6 +32035,677 @@
       },
       "warnings": [],
       "pitch_msg_id": 399
+    },
+    "2026-12-03-a": {
+      "status": "pitched",
+      "created": "2026-12-03T17:32:25.642541+05:30",
+      "day": "2026-12-03",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-03-a",
+        "title": "The Sequential Crawl",
+        "monster": "leak",
+        "concept": "async await in sequential loops",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Your batch script takes four hours to process ten records.",
+        "logline": "Junior loops through records with await, waking a magenta slime that eats production bandwidth one crawl at a time.",
+        "builds_on": "",
+        "topic": "await inside a for loop makes 100 API calls run one by one",
+        "tech": "Node.js",
+        "wake_time": "5:57 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "shake": true,
+            "time": "5:57 PM",
+            "text": "PROD IS CRAWLING",
+            "sub": "Batch processing took four hours…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Sequential Crawl",
+            "sub": "For-of loops with await serialize async calls.",
+            "kicker": "Node.js Performance",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is every request waiting on the last one?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "for (const id of userIds) {",
+              "  const res = await fetchUser(id);",
+              "  results.push(res);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "sync-batch.js",
+            "highlight": [
+              1,
+              2
+            ],
+            "error": "Execution time exceeded: 3600000ms"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.4,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.8,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "for (const id of userIds) {",
+              "  const res = await fetchUser(id);",
+              "  results.push(res);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "sync-batch.js",
+            "fix_line": 1,
+            "after": "const results = await Promise.all(userId",
+            "note": "Map to promises and run concurrently with Promise.all."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Await inside a loop serializes async calls into a crawl.",
+            "cta": "Follow before the next one wakes up.",
+            "next_monster": "null",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Putting await inside a standard for loop forces every single request to wait for the previous one to finish, turning your concurrent tasks into a painful single-file line. Use Promise.all or a concurrency pool to run them in parallel. Have you ever accidentally DDOSed your own internal service with a sequential loop? Let us know in the comments, and follow @prodmanor for more midnight debugging horrors.",
+        "hashtags": [
+          "#coding",
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#programming",
+          "#async",
+          "#softwareengineering",
+          "#codinghumor"
+        ],
+        "cover_text": "AWAIT IN LOOP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 401
+    },
+    "2026-12-03-b": {
+      "status": "pitched",
+      "created": "2026-12-03T17:32:25.642561+05:30",
+      "day": "2026-12-03",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-03-b",
+        "title": "The Ghost of No Content",
+        "monster": "null",
+        "concept": "parsing empty response body as JSON",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Your delete endpoint returns two hundred four and your entire frontend flatline…",
+        "logline": "Junior calls json on an empty response, waking a polite sheet ghost who only wanted someone to check if the body existed.",
+        "builds_on": "",
+        "topic": "API returns 204 No Content and res.json() throws",
+        "tech": "Fetch API",
+        "wake_time": "12:12 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "shake": true,
+            "time": "12:12 AM",
+            "text": "CRASH ON DELETE",
+            "sub": "Unexpected token o in JSON at pos…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Ghost of No Content",
+            "sub": "Parsing 204 responses as JSON throws syntax errors.",
+            "kicker": "Fetch API Trap",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Nobody ever checks if I have a body..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "const res = await fetch('/api/item', { m",
+              "const data = await res.json();",
+              "return data;"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "highlight": [
+              2
+            ],
+            "error": "SyntaxError: Unexpected end of JSON input"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "It's just an empty success status."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "const res = await fetch('/api/item', { m",
+              "const data = await res.json();",
+              "return data;"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "fix_line": 2,
+            "after": "const data = res.status !== 204 ? await ",
+            "note": "Verify status code isn't 204 before parsing JSON."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never call res.json() without checking for a 204 No Content.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "caller",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "A 204 No Content response has no body to parse, meaning res.json() will immediately throw a syntax error and crash your handler. Always check the status code before trying to parse JSON. How do you handle empty API responses in your apps? Drop your pattern in the comments and follow @prodmanor.",
+        "hashtags": [
+          "#coding",
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#programming",
+          "#api",
+          "#softwareengineering",
+          "#codinghumor"
+        ],
+        "cover_text": "204 NO CONTENT"
+      },
+      "warnings": [],
+      "pitch_msg_id": 402
+    },
+    "2026-12-03-c": {
+      "status": "pitched",
+      "created": "2026-12-03T17:32:25.642565+05:30",
+      "day": "2026-12-03",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-03-c",
+        "title": "The Infinite Ring",
+        "monster": "caller",
+        "concept": "retry storm without backoff",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your retry logic just turned a minor database hiccup into a full scale DDoS att…",
+        "logline": "Junior loops failed HTTP requests instantly, waking a rotary phone monster that stacks calls to the ceiling.",
+        "builds_on": "",
+        "topic": "retry loop without backoff hammers a failing API (retry storm)",
+        "tech": "Requests",
+        "wake_time": "5:49 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "shake": true,
+            "time": "5:49 PM",
+            "text": "GATEWAY TIMEOUT",
+            "sub": "Upstream service reports one mill…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Infinite Ring",
+            "sub": "Unthrottled retry loops create catastrophic retry storms.",
+            "kicker": "Python Resilience",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Calling again! And again! And again!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "while True:",
+              "    res = requests.post(url, json=payloa",
+              "    if res.status_code == 200:",
+              "        break"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "highlight": [
+              1,
+              2
+            ],
+            "error": "ConnectionError: Too many retries without backoff"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "We need to wait between attempts."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "while True:",
+              "    res = requests.post(url, json=payloa",
+              "    if res.status_code == 200:",
+              "        break"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "fix_line": 2,
+            "after": "time.sleep(min(2 ** attempt + random.uni",
+            "note": "Add exponential backoff with jitter to protect downstream services."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never retry a failing API without exponential backoff and jitter.",
+            "cta": "Follow before the next one wakes up.",
+            "next_monster": "ollie",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Retrying a failing downstream service in an immediate tight loop creates a brutal retry storm that keeps the service down permanently. Always implement exponential backoff and jitter to let struggling servers recover. How do you handle transient network failures in production? Comment below and follow @prodmanor.",
+        "hashtags": [
+          "#coding",
+          "#python",
+          "#backend",
+          "#devops",
+          "#programming",
+          "#reliability",
+          "#softwareengineering",
+          "#codinghumor"
+        ],
+        "cover_text": "RETRY STORM"
+      },
+      "warnings": [],
+      "pitch_msg_id": 403
+    },
+    "2026-12-03-d": {
+      "status": "pitched",
+      "created": "2026-12-03T17:32:25.642567+05:30",
+      "day": "2026-12-03",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-03-d",
+        "title": "The Thirteen Cent Ghost",
+        "monster": "ollie",
+        "concept": "floating point currency representation error",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your checkout total is off by a fraction of a cent and accounting is calling.",
+        "logline": "Junior adds floating point prices on an invoice, waking a tall polite neighbor who is always off by one floating point digit.",
+        "builds_on": "",
+        "topic": "float money totals: 0.1 + 0.2 on an invoice",
+        "tech": "Standard Library",
+        "wake_time": "1:11 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "shake": true,
+            "time": "1:11 PM",
+            "text": "AUDIT ALERT",
+            "sub": "Invoice total mismatch of $0.0000…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Thirteen Cent Ghost",
+            "sub": "IEEE 754 floats corrupt financial calculations.",
+            "kicker": "Python Precision",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0,
+                "action": "enter_right",
+                "to": {
+                  "x": 0.75,
+                  "scale": 1.0
+                }
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Room four point nine nine nine nine is mine."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "item_a = 0.1",
+              "item_b = 0.2",
+              "total = item_a + item_b",
+              "print(total)"
+            ],
+            "lang": "python",
+            "file": "invoice.py",
+            "highlight": [
+              3
+            ],
+            "error": "AssertionError: 0.30000000000000004 != 0.3"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Never use floats for currency."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "item_a = 0.1",
+              "item_b = 0.2",
+              "total = item_a + item_b",
+              "print(total)"
+            ],
+            "lang": "python",
+            "file": "invoice.py",
+            "fix_line": 3,
+            "after": "total = Decimal('0.1') + Decimal('0.2')",
+            "note": "Use decimal types or integer cents for exact currency math."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Standard floats introduce rounding errors in financial math.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "leak",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Floating point math cannot precisely represent simple decimals like 0.1, leading to tiny rounding errors that accumulate and break financial audits. Always use integer cents or decimal types for money. Do you store currency as cents or decimals in your database? Let us know and follow @prodmanor.",
+        "hashtags": [
+          "#coding",
+          "#python",
+          "#finance",
+          "#backend",
+          "#programming",
+          "#math",
+          "#softwareengineering",
+          "#codinghumor"
+        ],
+        "cover_text": "FLOAT MONEY TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 404
     }
   },
   "telegram": {
@@ -32207,7 +32878,11 @@
       "396": "2026-12-02-a",
       "397": "2026-12-02-b",
       "398": "2026-12-02-c",
-      "399": "2026-12-02-d"
+      "399": "2026-12-02-d",
+      "401": "2026-12-03-a",
+      "402": "2026-12-03-b",
+      "403": "2026-12-03-c",
+      "404": "2026-12-03-d"
     }
   },
   "settings": {
@@ -32452,6 +33127,11 @@
       "note": ""
     },
     "2026-12-02": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    },
+    "2026-12-03": {
       "pitched": true,
       "brain": "gemini",
       "note": ""
