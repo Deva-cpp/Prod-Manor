@@ -32706,6 +32706,733 @@
       },
       "warnings": [],
       "pitch_msg_id": 404
+    },
+    "2026-12-04-a": {
+      "status": "pitched",
+      "created": "2026-12-04T13:15:41.934117+05:30",
+      "day": "2026-12-04",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-04-a",
+        "title": "The Infinite Tower",
+        "monster": "caller",
+        "concept": "explicit stack vs Python recursive frame limit",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This ring crashes your Python server on deep data.",
+        "logline": "Junior traverses a deep category tree until Python's recursion limit triggers a stack overflow in production.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "2:16 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "At two sixteen P M, deep tree traversal brought prod to its knees.",
+            "time": "2:16 PM",
+            "text": "RECURSION ERROR",
+            "sub": "Category tree crashed prod"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Infinite Tower",
+            "sub": "Deep JSON trees hit Python recursion limits",
+            "kicker": "PYTHON BUG",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "The stack frame phone tower keeps building.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 3
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Our category tree walk crashed!"
+              },
+              {
+                "who": "caller",
+                "text": "Every child node needs another phone call!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "def walk(tree):",
+              "    stack = [tree]",
+              "    while stack:",
+              "        node = stack.pop()",
+              "        stack.extend(walk(node))"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "highlight": [
+              5
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "narration": "Deep nesting blew right past Python's recursion ceiling.",
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 5
+              }
+            ],
+            "title": "STACK OVERFLOW",
+            "text": "Python stack limit of 1000 frames exceeded"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "happy",
+                "expr_at": 0.7
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "A thousand frames and out of space!"
+              },
+              {
+                "who": "junior",
+                "text": "Push children onto the memory stack instead!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "def walk(tree):",
+              "    stack = [tree]",
+              "    while stack:",
+              "        node = stack.pop()",
+              "        stack.extend(walk(node))"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "fix_line": 5,
+            "after": "        stack.extend(node.children)",
+            "note": "Push children directly onto heap memory stack to bypass call stack limits."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "narration": "Iterate on memory, not call frames.",
+            "lesson": "Avoid recursion depth limits by using an explicit heap stack.",
+            "cta": "Follow @prodmanor before your next deploy.",
+            "next_monster": "twins",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Python has a default stack limit of 1000 frames. Deep tree structures like category trees or nested org charts will throw RecursionError in production when traversed recursively.\n\nConvert recursive functions to iterative loops using an explicit list as a stack on the heap.\n\nHave you ever hit a RecursionError in production? Tell us in the comments! @prodmanor",
+        "hashtags": [
+          "#python",
+          "#programming",
+          "#coding",
+          "#softwareengineering",
+          "#webdevelopment",
+          "#backend",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "RECURSION LIMIT TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 406
+    },
+    "2026-12-04-b": {
+      "status": "pitched",
+      "created": "2026-12-04T13:15:41.934137+05:30",
+      "day": "2026-12-04",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-04-b",
+        "title": "The Short-Circuit Gremlins",
+        "monster": "twins",
+        "concept": "Promise.all vs Promise.allSettled for partial API failures",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: one failed API call just killed all ten user dashboards.",
+        "logline": "The Gremlins sabotage a multi-widget dashboard because Promise.all rejects every request when a single endpoint fails.",
+        "builds_on": "",
+        "topic": "Promise.all drops every result when one request fails",
+        "tech": "JavaScript",
+        "wake_time": "10:47 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "At ten forty seven A M, a single failed widget wiped out the dashboard.",
+            "time": "10:47 AM",
+            "text": "DASHBOARD BLANK",
+            "sub": "One vendor API timeout failed all…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Short-Circuit Gremlins",
+            "sub": "Promise.all rejects everything if one promise fails",
+            "kicker": "JAVASCRIPT BUG",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "The twins operate in total lockstep failure.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Nine APIs succeeded, but the dashboard is blank!"
+              },
+              {
+                "who": "twins",
+                "text": "If one of us fails, BOTH drop everything!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "async function loadAll(urls) {",
+              "  const reqs = urls.map(fetch);",
+              "  return Promise.all(reqs);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "dashboard.js",
+            "highlight": [
+              3
+            ],
+            "error": "TypeError: Failed to fetch (Promise.all short-circuited)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "narration": "Promise point all fails fast, throwing away healthy data.",
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "ALL PROMISES RE…",
+            "text": "Promise.all rejected on first error and discarded 9 responses"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "happy",
+                "expr_at": 0.7
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "One bad network request ruined the entire payload!"
+              },
+              {
+                "who": "junior",
+                "text": "Use Promise point allSettled to keep partial results!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "async function loadAll(urls) {",
+              "  const reqs = urls.map(fetch);",
+              "  return Promise.all(reqs);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "dashboard.js",
+            "fix_line": 3,
+            "after": "  return Promise.allSettled(reqs);",
+            "note": "Promise.allSettled waits for all promises and reports individual status."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "narration": "Never let one API failure kill your entire UI.",
+            "lesson": "Use Promise.allSettled when independent requests should not fail together.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "leak",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Promise.all has fail-fast behavior: if a single request rejects, the entire returned promise rejects immediately, discarding all successful responses.\n\nUse Promise.allSettled to wait for every promise to resolve or reject, allowing you to render partial UI states gracefully.\n\nHow do you handle partial endpoint failures in your frontend? Let us know below! @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#typescript",
+          "#webdev",
+          "#frontend",
+          "#reactjs",
+          "#coding",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "PROMISE ALL TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 407
+    },
+    "2026-12-04-c": {
+      "status": "pitched",
+      "created": "2026-12-04T13:15:41.934143+05:30",
+      "day": "2026-12-04",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-04-c",
+        "title": "The Growing Dictionary",
+        "monster": "leak",
+        "concept": "unbounded lru_cache vs maxsize limit",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your fast Python cache is secretly eating all your server RAM.",
+        "logline": "The Leak grows infinitely because Junior used an unbounded lru_cache maxsize=None on a high-throughput endpoint.",
+        "builds_on": "",
+        "topic": "module-level dict cache in a long-running server grows forever",
+        "tech": "Python",
+        "wake_time": "6:09 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "At six oh nine A M, server RAM hit one hundred percent.",
+            "time": "6:09 AM",
+            "text": "OUT OF MEMORY",
+            "sub": "Gunicorn worker killed by OOM kil…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Growing Dictionary",
+            "sub": "Module-level dict caches never stop expanding",
+            "kicker": "PYTHON BUG",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "The slime swallows every unique request parameter.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 1.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The API memory usage doubles every single hour!"
+              },
+              {
+                "who": "leak",
+                "text": "...more cache?"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "@lru_cache(maxsize=None)",
+              "def get_user(user_id):",
+              "    return db.fetch(user_id)"
+            ],
+            "lang": "python",
+            "file": "cache.py",
+            "highlight": [
+              1
+            ],
+            "error": "MemoryError: Process killed by OOM killer (used 8.2 GB RAM)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "narration": "Unbounded caches never evict items from memory.",
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 2.2
+              }
+            ],
+            "title": "OOM KILLER STRI…",
+            "text": "lru_cache maxsize=None holds 5,000,000 unevicted objects"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "happy",
+                "expr_at": 0.7
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "I stored five million IDs and never threw one away!"
+              },
+              {
+                "who": "junior",
+                "text": "Set an explicit maxsize limit on lru_cache!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "@lru_cache(maxsize=None)",
+              "def get_user(user_id):",
+              "    return db.fetch(user_id)"
+            ],
+            "lang": "python",
+            "file": "cache.py",
+            "fix_line": 1,
+            "after": "@lru_cache(maxsize=1024)",
+            "note": "maxsize=None creates an infinite in-memory cache that causes OOM crashes."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "narration": "Bound your memory before the OOM killer does.",
+            "lesson": "Always bound in-memory caches to prevent memory leaks in production.",
+            "cta": "Follow before the next monster wakes up.",
+            "next_monster": "null",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Decorating a function with `@lru_cache(maxsize=None)` turns Python's built-in LRU cache into an unbounded memory growth bug. Every unique argument pair stays in RAM until the process terminates.\n\nAlways specify a reasonable maxsize limit or use an external cache like Redis for high-cardinality keys.\n\nWhat is your preferred cache strategy in Python services? Drop a comment! @prodmanor",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#softwareengineering",
+          "#coding",
+          "#devops",
+          "#programming",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "PYTHON MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 408
+    },
+    "2026-12-04-d": {
+      "status": "pitched",
+      "created": "2026-12-04T13:15:41.934147+05:30",
+      "day": "2026-12-04",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-04-d",
+        "title": "The Type Assertion Trap",
+        "monster": "null",
+        "concept": "TypeScript type assertions vs Zod schema runtime validation",
+        "level": "intermediate",
+        "language": "typescript",
+        "hook": "Why TypeScript type assertions cannot protect your app at runtime.",
+        "logline": "The Null haunts production because TypeScript 'as' assertions evaporate at compile time, passing null API responses directly into object calls.",
+        "builds_on": "",
+        "topic": "TypeScript 'as User' cast trusts unvalidated API JSON",
+        "tech": "TypeScript",
+        "wake_time": "1:30 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "At one thirty A M, unvalidated JSON crashed the profile screen.",
+            "time": "1:30 AM",
+            "text": "CANNOT READ NULL",
+            "sub": "User profile page crashing in prod"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Type Assertion Trap",
+            "sub": "TypeScript `as` casts disappear at compile time",
+            "kicker": "TYPESCRIPT BUG",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "The Null ghosts right through static type checks.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "TypeScript guaranteed the API payload was complete!"
+              },
+              {
+                "who": "null",
+                "text": "Your type cast vanished the moment JS ran..."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "async function getUser(id) {",
+              "  const res = await fetch('/api');",
+              "  const data = await res.json();",
+              "  return data as UserProfile;",
+              "}"
+            ],
+            "lang": "typescript",
+            "file": "user.ts",
+            "highlight": [
+              4
+            ],
+            "error": "TypeError: Cannot read properties of undefined (reading 'name')"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "narration": "Static types disappear in compilation, leaving null values naked.",
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "title": "RUNTIME NULL PO…",
+            "text": "Type assertion 'as UserProfile' performed zero runtime checks"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "happy",
+                "expr_at": 0.7
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Nobody checked my structure at runtime!"
+              },
+              {
+                "who": "junior",
+                "text": "Parse dynamic API responses with Zod validation!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "async function getUser(id) {",
+              "  const res = await fetch('/api');",
+              "  const data = await res.json();",
+              "  return data as UserProfile;",
+              "}"
+            ],
+            "lang": "typescript",
+            "file": "user.ts",
+            "fix_line": 4,
+            "after": "  return UserSchema.parse(data);",
+            "note": "Zod schema parsing validates runtime payload structure instead of dynamic lie casting."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "narration": "Validate boundaries at runtime, not just compile time.",
+            "lesson": "Never trust external JSON with type assertions; validate schemas at runtime.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "caller",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "TypeScript type assertions (`as Type`) do not execute any runtime validation. If your backend returns `null` or a changed JSON payload, your code will pass the type checker but crash for actual users.\n\nUse runtime schema validation libraries like Zod to parse untrusted network inputs safely.\n\nDo you use runtime validation for your API calls? Let us know in the comments! @prodmanor",
+        "hashtags": [
+          "#typescript",
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#fullstack",
+          "#coding",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "TYPESCRIPT 'AS' TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 409
     }
   },
   "telegram": {
@@ -32882,7 +33609,11 @@
       "401": "2026-12-03-a",
       "402": "2026-12-03-b",
       "403": "2026-12-03-c",
-      "404": "2026-12-03-d"
+      "404": "2026-12-03-d",
+      "406": "2026-12-04-a",
+      "407": "2026-12-04-b",
+      "408": "2026-12-04-c",
+      "409": "2026-12-04-d"
     }
   },
   "settings": {
@@ -33132,6 +33863,11 @@
       "note": ""
     },
     "2026-12-03": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    },
+    "2026-12-04": {
       "pitched": true,
       "brain": "gemini",
       "note": ""
