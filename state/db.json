@@ -33433,6 +33433,735 @@
       },
       "warnings": [],
       "pitch_msg_id": 409
+    },
+    "2026-12-05-a": {
+      "status": "pitched",
+      "created": "2026-12-05T10:11:09.176628+05:30",
+      "day": "2026-12-05",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-05-a",
+        "title": "The Leaking Worker",
+        "monster": "leak",
+        "concept": "unbuffered channel goroutine leak",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "This background worker will eat your server RAM forever.",
+        "logline": "Junior discovers how unbuffered Go channels block goroutines indefinitely, leaking memory until production crashes.",
+        "builds_on": "",
+        "topic": "Go goroutine leak: goroutine blocked forever on a channel nobody reads",
+        "tech": "Go",
+        "wake_time": "7:32 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Seven thirty-two AM. The Go service is suffocating.",
+            "time": "7:32 AM",
+            "text": "PROD IS DOWN",
+            "sub": "RAM usage at 99 percent"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Leaking Worker",
+            "sub": "A channel that never empties.",
+            "kicker": "GO MEMORY LEAK",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "The slime expands as worker goroutines accumulate in memory.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the memory slime expanding?"
+              },
+              {
+                "who": "leak",
+                "text": "I'm still waiting on channel data..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "An unbuffered channel blocks the sender when the receiver exits early.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.8,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "func fetch() string {",
+              "  ch := make(chan string)",
+              "  go func() { ch <- doWork() }()",
+              "  return <-ch",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "highlight": [
+              2,
+              3
+            ],
+            "error": "goroutine stack count: 48,201 (OOM Killer triggered)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.3
+              }
+            ],
+            "title": "OUT OF MEMORY",
+            "text": "50,000 abandoned goroutines blocked on channel write"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.5,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "Nobody reads my unbuffered channel..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Buffering the channel allows the goroutine to complete and free RAM.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "func fetch() string {",
+              "  ch := make(chan string)",
+              "  go func() { ch <- doWork() }()",
+              "  return <-ch",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "fix_line": 2,
+            "after": "  ch := make(chan string, 1)",
+            "note": "Buffered channel lets sender exit without waiting for reader."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always buffer single-result channels so goroutines can exit.",
+            "cta": "Follow before the next one wakes up.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Unbuffered channels in Go block sender goroutines until a receiver reads from them. If your caller returns early or times out, that goroutine stays trapped in memory forever! Always buffer single-value channels or use context cancellation. Has an invisible goroutine leak ever brought down your Go app? Tag @prodmanor with your debug story!",
+        "hashtags": [
+          "#golang",
+          "#backend",
+          "#programming",
+          "#codinghumor",
+          "#softwareengineering",
+          "#devops",
+          "#memoryleak",
+          "#webdev"
+        ],
+        "cover_text": "GOROUTINE MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 411
+    },
+    "2026-12-05-b": {
+      "status": "pitched",
+      "created": "2026-12-05T10:11:09.176650+05:30",
+      "day": "2026-12-05",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-05-b",
+        "title": "The Locked Gremlins",
+        "monster": "twins",
+        "concept": "GIL thread limitation on CPU tasks",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: You added threads to speed up Python and it got slower.",
+        "logline": "Junior tries multithreading for heavy Python tasks, only to find the GIL stops true CPU parallelism.",
+        "builds_on": "",
+        "topic": "threads don't speed up CPU-heavy Python work (the GIL)",
+        "tech": "Python",
+        "wake_time": "9:48 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Nine forty-eight AM. CPU load is maxed out.",
+            "time": "9:48 AM",
+            "text": "CPU AT 100%",
+            "sub": "Image processing stack stalled"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Locked Gremlins",
+            "sub": "Two threads, one lock.",
+            "kicker": "PYTHON GIL",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "The gremlin twins take turns holding a single execution token.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "I gave you four threads!"
+              },
+              {
+                "who": "twins",
+                "text": "The GIL only lets one run."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "ThreadPoolExecutor cannot run Python bytecode concurrently across CPU cores.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.8,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "from concurrent.futures import *",
+              "def convert_all(items):",
+              "  with ThreadPoolExecutor() as p:",
+              "    return list(p.map(work, items))"
+            ],
+            "lang": "python",
+            "file": "converter.py",
+            "highlight": [
+              3
+            ],
+            "error": "Process latency: 12.4s (0% multi-core scaling)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2
+              }
+            ],
+            "title": "GIL BOTTLE-NECK",
+            "text": "Global Interpreter Lock prevents CPU-bound thread parallelism"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "ProcessPoolExecutor spawns separate processes, bypassing the GIL for CPU tasks.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from concurrent.futures import *",
+              "def convert_all(items):",
+              "  with ThreadPoolExecutor() as p:",
+              "    return list(p.map(work, items))"
+            ],
+            "lang": "python",
+            "file": "converter.py",
+            "fix_line": 3,
+            "after": "  with ProcessPoolExecutor() as p:",
+            "note": "ProcessPoolExecutor bypasses the GIL by spawning separate Python processes."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Use processes for CPU work in Python, not threads.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Python's Global Interpreter Lock (GIL) ensures only one thread executes Python bytecode at a time. For IO-bound tasks threads are great, but for CPU-heavy tasks they only add context-switching overhead! Switch to ProcessPoolExecutor for true multi-core parallel processing. How did you learn about the GIL the hard way? Mention @prodmanor below!",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#multithreading",
+          "#softwareengineering",
+          "#codinghumor",
+          "#pythonprogramming",
+          "#concurrency",
+          "#developer"
+        ],
+        "cover_text": "PYTHON GIL LOCK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 412
+    },
+    "2026-12-05-c": {
+      "status": "pitched",
+      "created": "2026-12-05T10:11:09.176654+05:30",
+      "day": "2026-12-05",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-05-c",
+        "title": "The Zero Index Ghost",
+        "monster": "null",
+        "concept": "PHP strpos type safety",
+        "level": "intermediate",
+        "language": "php",
+        "hook": "Why does searching for a prefix in PHP silently fail?",
+        "logline": "Junior's auth check fails because loose equality turns index zero into a boolean false.",
+        "builds_on": "",
+        "topic": "PHP strpos returns 0 and == false treats it as not found",
+        "tech": "PHP",
+        "wake_time": "12:47 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Twelve forty-seven PM. Access control rejected admin logins.",
+            "time": "12:47 PM",
+            "text": "AUTH FAILED",
+            "sub": "User admin denied access"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Zero Index Ghost",
+            "sub": "Position zero evaluates to false.",
+            "kicker": "LOOSE EQUALITY",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "The Null ghost haunts loose type conversions.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The prefix is right at the start!"
+              },
+              {
+                "who": "null",
+                "text": "Zero double equals false to me..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "In PHP, strpos returns integer zero when a substring starts at position zero.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.8,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "function hasPrefix($str, $sub) {",
+              "  $pos = strpos($str, $sub);",
+              "  if ($pos == false) {",
+              "    return false;",
+              "  }",
+              "  return true;",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "highlight": [
+              3
+            ],
+            "error": "hasPrefix('admin_1', 'admin') returns false"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2
+              }
+            ],
+            "title": "FALSE NEGATIVE",
+            "text": "strpos returns 0 for start match; 0 == false evaluates to true"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Strict comparison prevents integer zero from type-coercing into boolean false.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "function hasPrefix($str, $sub) {",
+              "  $pos = strpos($str, $sub);",
+              "  if ($pos == false) {",
+              "    return false;",
+              "  }",
+              "  return true;",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "fix_line": 3,
+            "after": "  if ($pos === false) {",
+            "note": "Use strict equality === false because integer 0 equals false loosely."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always use strict comparison with strpos in PHP.",
+            "cta": "Follow before the next bug strikes.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In PHP, strpos returns 0 when the search string occurs right at index 0. If you check `$pos == false`, loose type comparison converts 0 into false, reporting that the substring was missing! Always use strict comparison (`=== false` / `!== false`) or `str_contains()`. What's your favorite PHP loose comparison footgun? Drop it in the comments for @prodmanor!",
+        "hashtags": [
+          "#php",
+          "#backend",
+          "#webdev",
+          "#programming",
+          "#codequality",
+          "#softwaredeveloper",
+          "#codingbugs",
+          "#fullstack"
+        ],
+        "cover_text": "PHP STRPOS TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 413
+    },
+    "2026-12-05-d": {
+      "status": "pitched",
+      "created": "2026-12-05T10:11:09.176657+05:30",
+      "day": "2026-12-05",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-05-d",
+        "title": "The Off-By-One ID",
+        "monster": "ollie",
+        "concept": "JavaScript Number IEEE 754 precision limit",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "JavaScript is corrupting your 64-bit database IDs.",
+        "logline": "Ollie One-Off mangles high 64-bit integers during JSON parsing because JS numbers cap out at MAX_SAFE_INTEGER.",
+        "builds_on": "",
+        "topic": "64-bit IDs from the API lose precision in JSON.parse",
+        "tech": "JavaScript",
+        "wake_time": "2:36 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Two thirty-six PM. Database records disappear in transit.",
+            "time": "2:36 PM",
+            "text": "404 NOT FOUND",
+            "sub": "User ID transformed in frontend"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Off-By-One ID",
+            "sub": "When 64-bit numbers meet JS numbers.",
+            "kicker": "JS PRECISION LOSS",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Ollie alters large numeric values by rounding them off.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the user ID incremented by one?"
+              },
+              {
+                "who": "ollie",
+                "text": "I'm Ollie! I round off large numbers!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "JSON.parse converts 64-bit integers into IEEE double floats, losing accuracy.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.8,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "// JSON: {\"id\": 9007199254740993}",
+              "const data = JSON.parse(rawJson);",
+              "console.log(data.id);",
+              "// Result: 9007199254740992"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "highlight": [
+              1,
+              2
+            ],
+            "error": "Fetch /users/9007199254740992 -> 404 Not Found"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2
+              }
+            ],
+            "title": "PRECISION LOST",
+            "text": "JavaScript numbers exceed MAX_SAFE_INTEGER and lose accuracy"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Sending 64-bit IDs as JSON strings protects precision across clients.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7,
+                "scale": 1.0,
+                "to": {
+                  "x": 0.7
+                }
+              }
+            ],
+            "lines": [
+              "// JSON: {\"id\": 9007199254740993}",
+              "const data = JSON.parse(rawJson);",
+              "console.log(data.id);",
+              "// Result: 9007199254740992"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "fix_line": 1,
+            "after": "// JSON: {\"id\": \"9007199254740993\"}",
+            "note": "Serialize 64-bit integers as strings to preserve precision in JavaScript."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always serialize 64-bit database IDs as strings in JSON.",
+            "cta": "The next bug is already awake.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "JavaScript numbers are double-precision IEEE 754 floats, with a MAX_SAFE_INTEGER limit of 2^53 - 1 (9007199254740991). When database 64-bit BIGINT keys exceed this number, native JSON.parse silently rounds off the lower bits, causing 404s! Always stringify long IDs on the backend API. Have you seen JSON corrupt your IDs before? Let @prodmanor know!",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#fullstack",
+          "#nodejs",
+          "#api",
+          "#softwarebugs",
+          "#coding"
+        ],
+        "cover_text": "JS BIGINT PRECISION"
+      },
+      "warnings": [],
+      "pitch_msg_id": 414
     }
   },
   "telegram": {
@@ -33613,7 +34342,11 @@
       "406": "2026-12-04-a",
       "407": "2026-12-04-b",
       "408": "2026-12-04-c",
-      "409": "2026-12-04-d"
+      "409": "2026-12-04-d",
+      "411": "2026-12-05-a",
+      "412": "2026-12-05-b",
+      "413": "2026-12-05-c",
+      "414": "2026-12-05-d"
     }
   },
   "settings": {
@@ -33872,7 +34605,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-05": {}
+    "2026-12-05": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
