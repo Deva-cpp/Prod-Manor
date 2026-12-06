@@ -34162,6 +34162,799 @@
       },
       "warnings": [],
       "pitch_msg_id": 414
+    },
+    "2026-12-06-a": {
+      "status": "pitched",
+      "created": "2026-12-06T08:33:04.113760+05:30",
+      "day": "2026-12-06",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-06-a",
+        "title": "The Deep Tree Stack",
+        "monster": "caller",
+        "concept": "iterative traversal with explicit stack",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your nested API response just hit Python's stack limit.",
+        "logline": "Junior's category tree walker crashes in production when a deeply nested JSON payload overflows Python's recursion limit.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "8:47 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "sfx": [
+              "pager"
+            ],
+            "time": "8:47 PM",
+            "text": "PROD IS DOWN",
+            "sub": "RecursionError: maximum recursion…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Deep Tree Stack",
+            "sub": "When nested JSON turns into a stack overflow",
+            "kicker": "PYTHON / CALL STACK",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Eight forty-seven P M... why is the call stack thousands deep?"
+              },
+              {
+                "who": "caller",
+                "text": "Every child node calls me again. I never hang up."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 5
+              }
+            ],
+            "lines": [
+              "def get_ids(root):",
+              "    ids, stack = [], [root]",
+              "    while stack:",
+              "        node = stack.pop()",
+              "        ids.append(node['id'])",
+              "        ids.extend(get_ids(node))",
+              "    return ids"
+            ],
+            "lang": "python",
+            "file": "category_tree.py",
+            "highlight": [
+              6
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded in comparison"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "title": "STACK OVERFLOW",
+            "text": "Deep category tree exceeded Python limit of 1,000 recursive call frames"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Heap memory is huge... stop using the call stack."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "copies": 1
+              },
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "def get_ids(root):",
+              "    ids, stack = [], [root]",
+              "    while stack:",
+              "        node = stack.pop()",
+              "        ids.append(node['id'])",
+              "        ids.extend(get_ids(node))",
+              "    return ids"
+            ],
+            "lang": "python",
+            "file": "category_tree.py",
+            "fix_line": 6,
+            "after": "        stack += node['children']",
+            "note": "Replace recursive calls with an explicit stack list on the heap."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Avoid recursion on deeply nested production data. Use an explicit heap stack.",
+            "cta": "Save this before your next tree traversal deploy.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Python's default recursion limit is 1,000 call frames. When processing deeply nested category trees or org charts, recursive functions inevitably crash with RecursionError.\n\nBy pushing child nodes onto an explicit stack list on the heap instead of making recursive function calls, your traversal can scale to millions of nodes without touching the call stack limit.\n\nHave you ever hit RecursionError in production? Let us know below!\n\n@prodmanor",
+        "hashtags": [
+          "#python",
+          "#programming",
+          "#backend",
+          "#softwareengineering",
+          "#codinghumor",
+          "#devcommunity"
+        ],
+        "cover_text": "RECURSION LIMIT CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 416
+    },
+    "2026-12-06-b": {
+      "status": "pitched",
+      "created": "2026-12-06T08:33:04.113781+05:30",
+      "day": "2026-12-06",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-06-b",
+        "title": "The Emoji Length Trap",
+        "monster": "ollie",
+        "concept": "UTF-16 code units vs Unicode code points in JS strings",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: your username validation breaks when a user adds an emoji.",
+        "logline": "Ollie One-Off haunts Junior when string length validation rejects a ten-character emoji username by counting UTF-16 surrogate pairs as double.",
+        "builds_on": "",
+        "topic": "string length counts UTF-16 units: emoji username fails the limit",
+        "tech": "JavaScript",
+        "wake_time": "8:26 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "sfx": [
+              "pager"
+            ],
+            "time": "8:26 PM",
+            "text": "PROD IS DOWN",
+            "sub": "ValidationError: username exceeds…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Emoji Length Trap",
+            "sub": "Why JavaScript thinks one emoji is two characters",
+            "kicker": "JAVASCRIPT / STRINGS",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "to": {
+                  "x": 0.8
+                }
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Eight twenty-six P M... this username is only ten emojis!"
+              },
+              {
+                "who": "ollie",
+                "text": "Count again! I see twenty characters!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.8
+              }
+            ],
+            "lines": [
+              "function validateName(name) {",
+              "  if (name.length > 10) {",
+              "    throw new Error('Too long');",
+              "  }",
+              "  return true;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "user_validation.js",
+            "highlight": [
+              2
+            ],
+            "error": "Error: Too long (string.length returned 20 for 10 emojis)"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.8
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "title": "VALIDATION REJE…",
+            "text": "Surrogate pairs in UTF-16 count as 2 length units per emoji"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.8
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "scared",
+                "expr_at": 0.4
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "String dot length counts code units, not unicode symbols."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.8,
+                "to": {
+                  "x": 0.7
+                }
+              },
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "function validateName(name) {",
+              "  if (name.length > 10) {",
+              "    throw new Error('Too long');",
+              "  }",
+              "  return true;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "user_validation.js",
+            "fix_line": 2,
+            "after": "  if ([...name].length > 10) {",
+            "note": "Array spread splits strings into true Unicode code points."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Spread strings into an array iterator to count true Unicode code points.",
+            "cta": "Save this before your next user input validation fix.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "JavaScript strings use UTF-16 encoding. Standard ASCII characters fit in a single 16-bit code unit, but emojis and non-Latin symbols use surrogate pairs of two 16-bit code units.\n\nCalling `string.length` returns the number of UTF-16 code units, meaning a 10-emoji username returns a length of 20!\n\nSpreading the string with `[...str]` uses the string iterator to properly split Unicode code points.\n\nWhat is the weirdest unicode bug you have shipped? Comment below!\n\n@prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#codehumor",
+          "#fullstack",
+          "#softwareengineer"
+        ],
+        "cover_text": "EMOJI LENGTH TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 417
+    },
+    "2026-12-06-c": {
+      "status": "pitched",
+      "created": "2026-12-06T08:33:04.113784+05:30",
+      "day": "2026-12-06",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-06-c",
+        "title": "The Split Map State",
+        "monster": "twins",
+        "concept": "ConcurrentHashMap merge vs unsynchronized HashMap in Java",
+        "level": "intermediate",
+        "language": "java",
+        "hook": "This gremlin drops fifty percent of your production updates.",
+        "logline": "Fork & Join cause data corruption in Java when concurrent threads update a shared map using non-atomic check-then-act operations.",
+        "builds_on": "",
+        "topic": "Java HashMap shared across threads loses updates",
+        "tech": "Java",
+        "wake_time": "2:31 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "sfx": [
+              "pager"
+            ],
+            "time": "2:31 AM",
+            "text": "PROD IS DOWN",
+            "sub": "DataLossError: active session cou…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Split Map State",
+            "sub": "When two threads update a HashMap at the exact same time",
+            "kicker": "JAVA / CONCURRENCY",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Two thirty-one A M... our session metric counter is dropping updates!"
+              },
+              {
+                "who": "twins",
+                "text": "We both wrote to key forty-two together!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "Map<String, Integer> map =",
+              "  new ConcurrentHashMap<>();",
+              "void addHit(String k) {",
+              "  map.put(k,",
+              "    map.getOrDefault(k, 0) + 1);",
+              "}"
+            ],
+            "lang": "java",
+            "file": "MetricsCollector.java",
+            "highlight": [
+              4,
+              5
+            ],
+            "error": "Data race: Non-atomic check-then-act overwrites concurrent updates"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "title": "RACE CONDITION",
+            "text": "getOrDefault followed by put is two separate non-atomic operations"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "One of us overwrote what the other just read!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "Map<String, Integer> map =",
+              "  new ConcurrentHashMap<>();",
+              "void addHit(String k) {",
+              "  map.put(k,",
+              "    map.getOrDefault(k, 0) + 1);",
+              "}"
+            ],
+            "lang": "java",
+            "file": "MetricsCollector.java",
+            "fix_line": 5,
+            "after": "    map.merge(k, 1, Integer::sum);",
+            "note": "ConcurrentHashMap methods are atomic individually, but check-then-act needs merge."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Use ConcurrentHashMap.merge for atomic thread-safe map updates in Java.",
+            "cta": "Follow before your next multithreaded deploy.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Even when using ConcurrentHashMap in Java, combining `getOrDefault()` and `put()` creates a classic check-then-act race condition.\n\nBecause the read and write are two separate operations, thread B can fetch an old value before thread A completes its put, silently losing updates under concurrent load.\n\n`ConcurrentHashMap.merge()` performs the lookup, compute, and write as a single atomic operation.\n\nHave multi-threaded race conditions ever bitten you in prod? Tell us below!\n\n@prodmanor",
+        "hashtags": [
+          "#java",
+          "#backend",
+          "#concurrency",
+          "#multithreading",
+          "#softwareengineering",
+          "#codinglife"
+        ],
+        "cover_text": "JAVA MAP RACE CONDITION"
+      },
+      "warnings": [],
+      "pitch_msg_id": 418
+    },
+    "2026-12-06-d": {
+      "status": "pitched",
+      "created": "2026-12-06T08:33:04.113786+05:30",
+      "day": "2026-12-06",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-06-d",
+        "title": "The Serial Bottleneck",
+        "monster": "leak",
+        "concept": "Promise.all for concurrent async execution vs serial await loop",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Your serial await loop is turning five seconds into five minutes.",
+        "logline": "The Leak grows infinitely slower as Junior awaits API requests serially inside a for-loop, triggering a 504 Gateway Timeout.",
+        "builds_on": "",
+        "topic": "await inside a for loop makes 100 API calls run one by one",
+        "tech": "JavaScript",
+        "wake_time": "2:04 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "sfx": [
+              "pager"
+            ],
+            "time": "2:04 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Gateway Timeout: batch request ex…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Serial Bottleneck",
+            "sub": "Why awaiting inside a loop kills performance",
+            "kicker": "JAVASCRIPT / ASYNC",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 1.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Two o-four P M... batch fetching users is timing out!"
+              },
+              {
+                "who": "leak",
+                "text": "One by one... I grow slower..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 2.2
+              }
+            ],
+            "lines": [
+              "async function fetchAll(ids) {",
+              "  const res = [];",
+              "  for (const id of ids) {",
+              "    res.push(await fetch(id));",
+              "  }",
+              "  return res;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "batch_user.js",
+            "highlight": [
+              4
+            ],
+            "error": "HTTP 504 Gateway Timeout: 100 sequential requests took 300,000ms"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "title": "GATEWAY TIMEOUT",
+            "text": "100 independent requests running sequentially block execution"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "You waited for each request before starting the next..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "shrink"
+              },
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "async function fetchAll(ids) {",
+              "  const res = [];",
+              "  for (const id of ids) {",
+              "    res.push(await fetch(id));",
+              "  }",
+              "  return res;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "batch_user.js",
+            "fix_line": 4,
+            "after": "    res.push(fetch(id));",
+            "note": "Collect promises concurrently in loop, then resolve with Promise.all."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Avoid await inside for-loops when requests are independent. Use Promise.all.",
+            "cta": "Follow before your next batch job times out.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Awaiting inside a for-loop pauses execution until each network call finishes before starting the next one. For 100 requests averaging 300ms, that turns a fast batch into a 30-second timeout disaster!\n\nInstead, fire off the network promises concurrently into an array, then await them all at once using `Promise.all()`.\n\nWhat is your favorite helper library for handling concurrency limits in JS? Share below!\n\n@prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#async",
+          "#nodejs",
+          "#webdevelopment",
+          "#programminghumor",
+          "#backend"
+        ],
+        "cover_text": "SERIAL AWAIT BOTTLENECK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 419
     }
   },
   "telegram": {
@@ -34346,7 +35139,11 @@
       "411": "2026-12-05-a",
       "412": "2026-12-05-b",
       "413": "2026-12-05-c",
-      "414": "2026-12-05-d"
+      "414": "2026-12-05-d",
+      "416": "2026-12-06-a",
+      "417": "2026-12-06-b",
+      "418": "2026-12-06-c",
+      "419": "2026-12-06-d"
     }
   },
   "settings": {
@@ -34610,7 +35407,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-06": {}
+    "2026-12-06": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
