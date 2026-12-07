@@ -34955,6 +34955,924 @@
       },
       "warnings": [],
       "pitch_msg_id": 419
+    },
+    "2026-12-07-a": {
+      "status": "pitched",
+      "created": "2026-12-07T07:29:34.172245+05:30",
+      "day": "2026-12-07",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-07-a",
+        "title": "The Midnight Cache",
+        "monster": "leak",
+        "concept": "unbounded lru_cache memory leak",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: your python app consumes eight gigabytes of RAM every night.",
+        "logline": "Junior discovers an unbounded Python cache expanding until production runs out of memory.",
+        "builds_on": "",
+        "topic": "module-level dict cache in a long-running server grows forever",
+        "tech": "Python",
+        "wake_time": "6:04 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Six oh four A M. Production is running out of memory.",
+            "sfx": [
+              "pager"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "6:04 AM",
+            "text": "MEMORY LEAK DETECTED",
+            "sub": "RAM usage at 99 percent"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "sfx": [
+              "whoosh"
+            ],
+            "camera": {
+              "zoom_from": 1.1,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "text": "The Midnight Cache",
+            "sub": "When caching everything eats server memory",
+            "kicker": "PROD MANOR #101",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "The slime expands with every cached database request.",
+            "sfx": [
+              "slurp"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.05,
+              "focus_x": 0.75
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 1.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the memory usage growing continuously?"
+              },
+              {
+                "who": "leak",
+                "text": "I save every look up forever!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "sfx": [
+              "glitch"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.8,
+                "action": "grow",
+                "amount": 2.0
+              }
+            ],
+            "lines": [
+              "@lru_cache(maxsize=None)",
+              "def get_user_profile(user_id):",
+              "    return db.query_user(user_id)"
+            ],
+            "lang": "python",
+            "file": "cache.py",
+            "highlight": [
+              1
+            ],
+            "error": "MemoryError: Out of memory (alloc 8.4 GB)"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Unbounded caches never delete old entries from RAM.",
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "camera": {
+              "zoom_from": 1.05,
+              "zoom_to": 1.0,
+              "focus_x": 0.25
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Setting maxsize to None disabled cache eviction!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "@lru_cache(maxsize=None)",
+              "def get_user_profile(user_id):",
+              "    return db.query_user(user_id)"
+            ],
+            "lang": "python",
+            "file": "cache.py",
+            "fix_line": 1,
+            "after": "@lru_cache(maxsize=1024)",
+            "note": "A fixed maxsize bounds memory and evicts least recently used keys."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Bound your caches or watch your servers choke.",
+            "sfx": [
+              "whoosh"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "lesson": "Always set maxsize on Python lru_cache in production.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Setting maxsize=None on Python's lru_cache creates an unbounded cache that never evicts items. In long-running processes, this causes memory to grow until out-of-memory errors take down the server. Always specify a bounded maxsize.\n\nHave you ever leaked memory with an unbounded cache? Follow @prodmanor for more dev tips!",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#programming",
+          "#webdev",
+          "#codinghumor",
+          "#softwareengineering",
+          "#devops"
+        ],
+        "cover_text": "UNBOUNDED LRU CACHE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 421
+    },
+    "2026-12-07-b": {
+      "status": "pitched",
+      "created": "2026-12-07T07:29:34.172263+05:30",
+      "day": "2026-12-07",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-07-b",
+        "title": "The Blocked Event Loop",
+        "monster": "twins",
+        "concept": "blocking sync call inside asyncio",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This single synchronous request freezes every user on your server.",
+        "logline": "Fork and Join freeze the whole web server because of one synchronous request call.",
+        "builds_on": "",
+        "topic": "blocking requests.get inside async def freezes the event loop",
+        "tech": "Python asyncio",
+        "wake_time": "12:48 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Twelve forty eight P M. The server stopped answering requests.",
+            "sfx": [
+              "pager"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "12:48 PM",
+            "text": "EVENT LOOP FROZEN",
+            "sub": "All concurrent tasks stalled"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "sfx": [
+              "whoosh"
+            ],
+            "camera": {
+              "zoom_from": 1.1,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "text": "The Blocked Event Loop",
+            "sub": "Why synchronous HTTP freezes async Python",
+            "kicker": "PROD MANOR #102",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Synchronous network calls block the single async thread.",
+            "sfx": [
+              "creak"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.05,
+              "focus_x": 0.75
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "Why did all other tasks stop running?"
+              },
+              {
+                "who": "junior",
+                "text": "The whole server is waiting on one request!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "sfx": [
+              "glitch"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.8
+              }
+            ],
+            "lines": [
+              "async def fetch_order(order_id):",
+              "    url = f'https://api/{order_id}'",
+              "    res = requests.get(url)",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "async_api.py",
+            "highlight": [
+              3
+            ],
+            "error": "TimeoutError: Event loop blocked for 5.00s"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Never call blocking I/O functions inside async def.",
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "camera": {
+              "zoom_from": 1.05,
+              "zoom_to": 1.0,
+              "focus_x": 0.25
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "requests dot get blocks until the network finishes!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "async def fetch_order(order_id):",
+              "    url = f'https://api/{order_id}'",
+              "    res = requests.get(url)",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "async_api.py",
+            "fix_line": 3,
+            "after": "    res = await client.get(url)",
+            "note": "Async HTTP clients yield execution to other tasks while waiting."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Keep your event loop unblocked and fast.",
+            "sfx": [
+              "whoosh"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "lesson": "Use httpx or aiohttp for async HTTP calls in Python.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Using blocking functions like requests.get inside an async function blocks the entire asyncio event loop. This stops all concurrent requests from processing until the HTTP call returns. Swap sync libraries for async equivalents like httpx!\n\nHave you ever accidentally blocked the event loop? Let us know below! Follow @prodmanor",
+        "hashtags": [
+          "#python",
+          "#asyncio",
+          "#backend",
+          "#webdevelopment",
+          "#softwareengineering",
+          "#code",
+          "#pythonprogramming"
+        ],
+        "cover_text": "BLOCKED EVENT LOOP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 422
+    },
+    "2026-12-07-c": {
+      "status": "pitched",
+      "created": "2026-12-07T07:29:34.172268+05:30",
+      "day": "2026-12-07",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-07-c",
+        "title": "The Retry Storm",
+        "monster": "caller",
+        "concept": "exponential backoff in retry loops",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Why tight retry loops turn a minor API delay into a full server outage.",
+        "logline": "The Caller multiplies rapid retries until the external API crashes completely.",
+        "builds_on": "",
+        "topic": "retry loop without backoff hammers a failing API (retry storm)",
+        "tech": "Python",
+        "wake_time": "8:11 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Eight eleven A M. Retries are flooding the external API.",
+            "sfx": [
+              "pager"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "8:11 AM",
+            "text": "RETRY STORM WARNING",
+            "sub": "API rate limit 429 Too Many Reque…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "sfx": [
+              "whoosh"
+            ],
+            "camera": {
+              "zoom_from": 1.1,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "text": "The Retry Storm",
+            "sub": "How instant retries knock down failing services",
+            "kicker": "PROD MANOR #103",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Retrying instantly creates a self-inflicted denial of service.",
+            "sfx": [
+              "ring"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.05,
+              "focus_x": 0.75
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Stop calling the API so fast!"
+              },
+              {
+                "who": "caller",
+                "text": "It failed, so I called right back!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "sfx": [
+              "glitch"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.8,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "lines": [
+              "def call_api(url):",
+              "    for i in range(5):",
+              "        try:",
+              "            return api_get(url)",
+              "        except Exception:",
+              "            pass"
+            ],
+            "lang": "python",
+            "file": "retry.py",
+            "highlight": [
+              6
+            ],
+            "error": "HTTPError: 429 Too Many Requests (Rate Limit Exceeded)"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Without delay between attempts, retries crush struggling endpoints.",
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "camera": {
+              "zoom_from": 1.05,
+              "zoom_to": 1.0,
+              "focus_x": 0.25
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Tight loops send thousands of requests per second!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "def call_api(url):",
+              "    for i in range(5):",
+              "        try:",
+              "            return api_get(url)",
+              "        except Exception:",
+              "            pass"
+            ],
+            "lang": "python",
+            "file": "retry.py",
+            "fix_line": 6,
+            "after": "            time.sleep(2 ** i)",
+            "note": "Exponential backoff increases delay exponentially between retries."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Space out your retries to let backend systems recover.",
+            "sfx": [
+              "whoosh"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "lesson": "Always add exponential backoff to network retry loops.",
+            "cta": "Follow before the next one wakes up.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Retrying failed API calls without delay creates a retry storm that hammers downstream services and triggers rate limiting. Implementing exponential backoff increases wait time between attempts and prevents overwhelming struggling systems.\n\nHave you ever caused a retry storm in production? Drop a comment! Follow @prodmanor",
+        "hashtags": [
+          "#python",
+          "#api",
+          "#backend",
+          "#webdev",
+          "#sysadmin",
+          "#devops",
+          "#programming"
+        ],
+        "cover_text": "RETRY STORM BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 423
+    },
+    "2026-12-07-d": {
+      "status": "pitched",
+      "created": "2026-12-07T07:29:34.172273+05:30",
+      "day": "2026-12-07",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-07-d",
+        "title": "The Fake Type Cast",
+        "monster": "null",
+        "concept": "runtime schema validation vs TypeScript type assertions",
+        "level": "intermediate",
+        "language": "typescript",
+        "hook": "TypeScript type assertions do not validate your API data at runtime.",
+        "logline": "The Null ghost crashes the frontend because TypeScript type assertion erased runtime checks.",
+        "builds_on": "",
+        "topic": "TypeScript 'as User' cast trusts unvalidated API JSON",
+        "tech": "TypeScript",
+        "wake_time": "12:24 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Twelve twenty four P M. Undefined properties crashed the UI.",
+            "sfx": [
+              "pager"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "12:24 PM",
+            "text": "UNHANDLED RUNTIME ERROR",
+            "sub": "Cannot read properties of undefin…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "sfx": [
+              "whoosh"
+            ],
+            "camera": {
+              "zoom_from": 1.1,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "text": "The Fake Type Cast",
+            "sub": "Why TypeScript assertions fail at runtime",
+            "kicker": "PROD MANOR #104",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Type assertions lie to the compiler about runtime API responses.",
+            "sfx": [
+              "creak"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.05,
+              "focus_x": 0.75
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The compiler promised user is a valid object!"
+              },
+              {
+                "who": "null",
+                "text": "The API returned null and I took over..."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "sfx": [
+              "glitch"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.8
+              }
+            ],
+            "lines": [
+              "async function get(id: string) {",
+              "  const res = await fetch(url);",
+              "  const data = await res.json();",
+              "  return data as User;",
+              "}"
+            ],
+            "lang": "typescript",
+            "file": "user.ts",
+            "highlight": [
+              4
+            ],
+            "error": "TypeError: Cannot read properties of undefined (reading 'name')"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "TypeScript casts vanish JavaScript compilation leaving zero runtime checks.",
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "camera": {
+              "zoom_from": 1.05,
+              "zoom_to": 1.0,
+              "focus_x": 0.25
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The keyword as is erased completely at runtime!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.0,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "async function get(id: string) {",
+              "  const res = await fetch(url);",
+              "  const data = await res.json();",
+              "  return data as User;",
+              "}"
+            ],
+            "lang": "typescript",
+            "file": "user.ts",
+            "fix_line": 4,
+            "after": "  return UserSchema.parse(data);",
+            "note": "Runtime validation libraries like Zod throw before invalid data breaks app code."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Validate at runtime to keep undefined out of your apps.",
+            "sfx": [
+              "whoosh"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "lesson": "Validate external API responses with Zod instead of type casts.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Using 'as Type' in TypeScript is a type assertion that tells the compiler to trust you. However, type assertions are erased at build time and do zero validation at runtime! Use libraries like Zod to safely validate untrusted API data.\n\nDo you use Zod or type assertions for API data? Tell us below! Follow @prodmanor",
+        "hashtags": [
+          "#typescript",
+          "#javascript",
+          "#webdev",
+          "#reactjs",
+          "#frontend",
+          "#coding",
+          "#fullstack"
+        ],
+        "cover_text": "TS TYPE ASSERTION TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 424
     }
   },
   "telegram": {
@@ -35143,7 +36061,11 @@
       "416": "2026-12-06-a",
       "417": "2026-12-06-b",
       "418": "2026-12-06-c",
-      "419": "2026-12-06-d"
+      "419": "2026-12-06-d",
+      "421": "2026-12-07-a",
+      "422": "2026-12-07-b",
+      "423": "2026-12-07-c",
+      "424": "2026-12-07-d"
     }
   },
   "settings": {
@@ -35412,7 +36334,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-07": {}
+    "2026-12-07": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
