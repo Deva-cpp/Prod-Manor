@@ -35873,6 +35873,752 @@
       },
       "warnings": [],
       "pitch_msg_id": 424
+    },
+    "2026-12-08-a": {
+      "status": "pitched",
+      "created": "2026-12-08T16:49:54.533664+05:30",
+      "day": "2026-12-08",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-08-a",
+        "title": "The Missing Page",
+        "monster": "ollie",
+        "concept": "floor division in pagination calculation",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Why did 10 percent of user invoices vanish from tonight's batch?",
+        "logline": "Junior discovers floor division truncated pagination bounds, silently dropping remainder invoices in production.",
+        "builds_on": "",
+        "topic": "floor division in pagination dropping remainder items",
+        "tech": "Python",
+        "wake_time": "6:17 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Six seventeen A M. Ten percent of tonight's invoices were never exported.",
+            "time": "6:17 AM",
+            "text": "PROD IS DOWN",
+            "sub": "BATCH EXPORT MISSING DATA"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Missing Page",
+            "sub": "Floor division drops the final batch",
+            "kicker": "A PROD MANOR HAUNTING",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Where are the rest of the invoices?"
+              },
+              {
+                "who": "ollie",
+                "text": "I rounded down! Clean and neat!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Integer division truncates the remainder, silently dropping the final partial page.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "def pages(n, limit):",
+              "  return n // limit",
+              "total_p = pages(95, 10)",
+              "print(f\"Pages: {total_p}\")"
+            ],
+            "lang": "python",
+            "file": "exporter.py",
+            "highlight": [
+              2
+            ],
+            "error": "Exported 90 items instead of 95. 5 items dropped."
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.85
+              }
+            ],
+            "title": "DATA LOSS IN PR…",
+            "text": "5 INVOICES UNPAID AND DROPPED"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "neutral",
+                "expr_at": 0.5
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.82
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Ninety-five divided by ten is nine, right?"
+              },
+              {
+                "who": "junior",
+                "text": "We needed ten full pages!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Ceiling division ensures partial remainder items always get their own page.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7
+              }
+            ],
+            "lines": [
+              "def pages(n, limit):",
+              "  return n // limit",
+              "total_p = pages(95, 10)",
+              "print(f\"Pages: {total_p}\")"
+            ],
+            "lang": "python",
+            "file": "exporter.py",
+            "fix_line": 2,
+            "after": "  return (n + limit - 1) // limit",
+            "note": "Ceiling division preserves remainder items in a final page."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never use floor division for pagination bounds.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "caller",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Why did your backend batch job export 90 items instead of 95? Floor division integer math truncates remainders, silently dropping the last page of data! Switch to ceiling division or (n + limit - 1) // limit to include all records.\n\nHave you ever lost prod data to integer division? Mention @prodmanor",
+        "hashtags": [
+          "#coding",
+          "#programming",
+          "#python",
+          "#webdev",
+          "#backend",
+          "#devhumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "MISSING BATCH PAGE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 426
+    },
+    "2026-12-08-b": {
+      "status": "pitched",
+      "created": "2026-12-08T16:49:54.533686+05:30",
+      "day": "2026-12-08",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-08-b",
+        "title": "The Infinite Loopback",
+        "monster": "caller",
+        "concept": "circular structure serialization in JSON.stringify",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This single cyclic object will crash your Node.js API server instantly.",
+        "logline": "A bi-directional object reference causes JSON.stringify to throw an unhandled circular reference TypeError.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "4:26 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Four twenty-six P M. A user profile request took down the API.",
+            "time": "4:26 PM",
+            "text": "PROD IS DOWN",
+            "sub": "EXPRESS ROUTE CRASHED"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Infinite Loopback",
+            "sub": "Circular reference crashes JSON stringify",
+            "kicker": "A PROD MANOR HAUNTING",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 3
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the call stack exploding?"
+              },
+              {
+                "who": "caller",
+                "text": "User points to post, post to user!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "JSON stringify cannot traverse cyclic references and throws an unhandled TypeError.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "const user = { name: \"Alice\" };",
+              "const post = { title: \"Hi\", user };",
+              "user.latestPost = post;",
+              "JSON.stringify(user);"
+            ],
+            "lang": "javascript",
+            "file": "user.js",
+            "highlight": [
+              4
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "title": "TYPEERROR UNCAU…",
+            "text": "EXPRESS WORKER CRASHED"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "It keeps calling back forever!"
+              },
+              {
+                "who": "junior",
+                "text": "Break the cyclic link before serializing!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Store scalar reference IDs instead of circular object pointers.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "const user = { name: \"Alice\" };",
+              "const post = { title: \"Hi\", user };",
+              "user.latestPost = post;",
+              "JSON.stringify(user);"
+            ],
+            "lang": "javascript",
+            "file": "user.js",
+            "fix_line": 3,
+            "after": "user.latestPost = post.title;",
+            "note": "Flatten or omit back-references to avoid infinite recursion during serialization."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never pass cyclic objects to JSON stringify.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "null",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Passing a self-referencing object to JSON.stringify will throw an unhandled TypeError: Converting circular structure to JSON. In Express/Node APIs, bi-directional ORM relations will crash the server process if serialized directly.\n\nHow do you handle cyclic references in your API? Mention @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#backend",
+          "#expressjs",
+          "#codinghumor",
+          "#fullstack"
+        ],
+        "cover_text": "CIRCULAR JSON CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 427
+    },
+    "2026-12-08-c": {
+      "status": "pitched",
+      "created": "2026-12-08T16:49:54.533689+05:30",
+      "day": "2026-12-08",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-08-c",
+        "title": "The Ghost Host",
+        "monster": "null",
+        "concept": "process.env missing variable string coercion",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: You deployed to production and all API calls are hitting undefined.",
+        "logline": "A missing environment variable coerces to 'undefined' inside a string template, causing 404 URL requests.",
+        "builds_on": "",
+        "topic": "missing env var becomes the string 'undefined' inside a URL",
+        "tech": "Node.js",
+        "wake_time": "6:04 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Six zero four A M. Every backend service request is failing with HTTP 404.",
+            "time": "6:04 AM",
+            "text": "PROD IS DOWN",
+            "sub": "HTTP 404 ON ALL OUTBOUND REQUESTS"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Ghost Host",
+            "sub": "Missing env var coerces to string undefined",
+            "kicker": "A PROD MANOR HAUNTING",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Where is our microservice host URL?"
+              },
+              {
+                "who": "null",
+                "text": "I was missing, so JS made me string undefined!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Missing env vars evaluate to undefined, which template literals coerce into strings.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "const host = process.env.API_HOST;",
+              "const url = `http://${host}/v1`;",
+              "await fetch(url);"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "highlight": [
+              2
+            ],
+            "error": "FetchError: Failed to resolve host 'undefined'"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "title": "INVALID URL REQ…",
+            "text": "FETCHED HTTP://UNDEFINED/V1"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "I just wanted to fit into the template..."
+              },
+              {
+                "who": "junior",
+                "text": "Fail fast if required env vars are missing!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Assert environment variables at startup so missing values crash early.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "const host = process.env.API_HOST;",
+              "const url = `http://${host}/v1`;",
+              "await fetch(url);"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "fix_line": 1,
+            "after": "const host = assertEnv(\"API_HOST\");",
+            "note": "Assert required env vars at startup to avoid silent undefined string coercion."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Validate env vars at boot before string coercion masks missing config.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Missing environment variables in Node.js evaluate to undefined, which template string interpolation coerces into the literal string 'undefined'. Your HTTP client then tries to fetch http://undefined/v1 instead of throwing an error!\n\nWhat is your favorite env validation library? Mention @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#backend",
+          "#webdevelopment",
+          "#devops",
+          "#codinglife",
+          "#softwareengineering"
+        ],
+        "cover_text": "UNDEFINED IN URL"
+      },
+      "warnings": [],
+      "pitch_msg_id": 428
+    },
+    "2026-12-08-d": {
+      "status": "pitched",
+      "created": "2026-12-08T16:49:54.533692+05:30",
+      "day": "2026-12-08",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-08-d",
+        "title": "The Double Spend",
+        "monster": "twins",
+        "concept": "non-atomic read-modify-write race condition",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your payment code passes testing, but double-spends under real traffic.",
+        "logline": "Concurrent async handlers execute interleaved read-modify-write steps, corrupting wallet balance.",
+        "builds_on": "",
+        "topic": "non-atomic read-modify-write race condition in concurrent updates",
+        "tech": "Python",
+        "wake_time": "3:33 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Three thirty-three A M. Two concurrent requests double-spent the same balance.",
+            "time": "3:33 AM",
+            "text": "PROD IS DOWN",
+            "sub": "NEGATIVE WALLET BALANCE DETECTED"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Double Spend",
+            "sub": "Read-modify-write race condition in async handlers",
+            "kicker": "A PROD MANOR HAUNTING",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "We both read ten dollars at once!"
+              },
+              {
+                "who": "junior",
+                "text": "And both subtracted ten dollars?!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Interleaved execution between reading and writing creates a classic race condition.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "async def pay(uid, amt):",
+              "  bal = await get_bal(uid)",
+              "  if bal >= amt:",
+              "    await set_bal(uid, bal - amt)"
+            ],
+            "lang": "python",
+            "file": "wallet.py",
+            "highlight": [
+              2,
+              4
+            ],
+            "error": "Balance went negative (-10) after two concurrent requests."
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "CORRUPTED STATE",
+            "text": "WALLET BALANCE DROPPED BELOW ZERO"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "After you! No, after YOU!"
+              },
+              {
+                "who": "junior",
+                "text": "Update atomically in a single database query!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Use atomic database operations to execute concurrent mutations safely.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "async def pay(uid, amt):",
+              "  bal = await get_bal(uid)",
+              "  if bal >= amt:",
+              "    await set_bal(uid, bal - amt)"
+            ],
+            "lang": "python",
+            "file": "wallet.py",
+            "fix_line": 4,
+            "after": "    await dec_bal_atomic(uid, amt)",
+            "note": "Atomic database updates prevent race conditions during concurrent requests."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never perform separate read-then-write steps on shared state under concurrency.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "ollie",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Two concurrent async requests read balance=10, pass the balance check, and write balance=0. Result: double spending and negative balances! Non-atomic read-modify-write patterns cause severe race conditions in production.\n\nHave you ever debugged a payment race condition? Mention @prodmanor",
+        "hashtags": [
+          "#python",
+          "#asyncio",
+          "#backend",
+          "#database",
+          "#concurrency",
+          "#codinghumor",
+          "#softwaredevelopment"
+        ],
+        "cover_text": "RACE CONDITION BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 429
     }
   },
   "telegram": {
@@ -36065,7 +36811,11 @@
       "421": "2026-12-07-a",
       "422": "2026-12-07-b",
       "423": "2026-12-07-c",
-      "424": "2026-12-07-d"
+      "424": "2026-12-07-d",
+      "426": "2026-12-08-a",
+      "427": "2026-12-08-b",
+      "428": "2026-12-08-c",
+      "429": "2026-12-08-d"
     }
   },
   "settings": {
@@ -36339,7 +37089,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-08": {}
+    "2026-12-08": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
