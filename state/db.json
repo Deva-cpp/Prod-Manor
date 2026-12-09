@@ -36619,6 +36619,771 @@
       },
       "warnings": [],
       "pitch_msg_id": 429
+    },
+    "2026-12-09-a": {
+      "status": "pitched",
+      "created": "2026-12-09T12:42:47.369972+05:30",
+      "day": "2026-12-09",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-09-a",
+        "title": "The Eternal Dict",
+        "monster": "leak",
+        "concept": "unbounded module-level dictionary memory leak",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This slime eats your server RAM every single request.",
+        "logline": "Junior discovers why the API worker gets killed by the OOM killer after running for a week.",
+        "builds_on": "",
+        "topic": "module-level dict cache in a long-running server grows forever",
+        "tech": "Python",
+        "wake_time": "11:55 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Eleven fifty five P M. Server memory is climbing into the stratosphere.",
+            "time": "11:55 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Memory limit exceeded on API work…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Eternal Dict",
+            "sub": "When a cache never forgets",
+            "kicker": "PYTHON MEMORY LEAK",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the API worker using four gigabytes?"
+              },
+              {
+                "who": "leak",
+                "text": "I stored every user request!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "A module level dictionary lives forever. Without limits, it grows until the server dies.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "action": "grow",
+                "amount": 1.8
+              }
+            ],
+            "lines": [
+              "CACHE = {}",
+              "",
+              "def get_user(uid):",
+              "    if uid not in CACHE:",
+              "        CACHE[uid] = fetch_user(uid)",
+              "    return CACHE[uid]"
+            ],
+            "lang": "python",
+            "file": "cache.py",
+            "highlight": [
+              1,
+              5
+            ],
+            "error": "MemoryError: Process killed by OOM killer"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.8
+              }
+            ],
+            "title": "OOM KILLED",
+            "text": "Module-level dict consumed 100% host RAM"
+          },
+          {
+            "type": "scene",
+            "dur": 2.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.7,
+                "scale": 1.8
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "I never throw anything away... more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Wrap function returns with lru_cache to bound memory size automatically.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.7,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "CACHE = {}",
+              "",
+              "def get_user(uid):",
+              "    if uid not in CACHE:",
+              "        CACHE[uid] = fetch_user(uid)",
+              "    return CACHE[uid]"
+            ],
+            "lang": "python",
+            "file": "cache.py",
+            "fix_line": 1,
+            "after": "from functools import lru_cache",
+            "note": "Use lru_cache with maxsize to bound memory usage automatically."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Unbounded global dicts in long-running workers eventually crash prod.",
+            "cta": "Follow @prodmanor before your next deploy.",
+            "next_monster": "ollie",
+            "kicker": "NO MORE UNBOUNDED C…"
+          }
+        ],
+        "caption": "Module-level dictionaries in Python servers like FastAPI or Flask stay in memory for the life of the worker process. Every unique key added makes the process grow until the OS OOM killer terminates your worker. Use functools.lru_cache or an explicit TTL cache to bound memory growth. Have you ever checked process RAM after a week in prod? Tell us below! Follow @prodmanor for more bug tales.",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#fastapi",
+          "#coding",
+          "#programming",
+          "#webdev",
+          "#memoryleak",
+          "#codinghumor"
+        ],
+        "cover_text": "ETERNAL DICT"
+      },
+      "warnings": [],
+      "pitch_msg_id": 431
+    },
+    "2026-12-09-b": {
+      "status": "pitched",
+      "created": "2026-12-09T12:42:47.369996+05:30",
+      "day": "2026-12-09",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-09-b",
+        "title": "The Yesterday Date",
+        "monster": "ollie",
+        "concept": "ISO 8601 date-only string UTC parsing offset",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: your user logs in on October 22nd and sees October 21st.",
+        "logline": "Ollie steals a whole calendar day because JavaScript parsed a date-only string as UTC midnight.",
+        "builds_on": "",
+        "topic": "new Date('2026-10-22') is UTC midnight and shows yesterday in the US",
+        "tech": "JavaScript",
+        "wake_time": "3:05 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Three oh five P M. Every user's birthday rendered as yesterday.",
+            "time": "3:05 PM",
+            "text": "PROD IS DOWN",
+            "sub": "User birth dates are off by one d…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Yesterday Date",
+            "sub": "When ISO strings parse in UTC",
+            "kicker": "TIMEZONE OFFSET BUG",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "I selected October 22nd on the calendar!"
+              },
+              {
+                "who": "ollie",
+                "text": "Welcome to October 21st, neighbor."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "normal"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Date strings without time parse as UTC midnight, shifting backward in western timezones.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "lines": [
+              "const s = '2026-10-22';",
+              "const d = new Date(s);",
+              "console.log(d.toDateString());"
+            ],
+            "lang": "javascript",
+            "file": "date.js",
+            "highlight": [
+              2
+            ],
+            "error": "Output in US timezones: Wed Oct 21 2026"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "title": "DATE SHIFTED",
+            "text": "UTC 00:00 becomes 8:00 PM previous day in EST"
+          },
+          {
+            "type": "scene",
+            "dur": 2.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "ISO date-only spec says UTC!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Append T zero zero to parse the string in local time instead of UTC midnight.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.92,
+                "to": {
+                  "x": 0.92
+                }
+              }
+            ],
+            "lines": [
+              "const s = '2026-10-22';",
+              "const d = new Date(s);",
+              "console.log(d.toDateString());"
+            ],
+            "lang": "javascript",
+            "file": "date.js",
+            "fix_line": 2,
+            "after": "const d = new Date(s + 'T00:00');",
+            "note": "Appending local time forces JS to parse in the browser's local timezone."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "YYYY-MM-DD is parsed as UTC in JS, causing off-by-one dates in local time.",
+            "cta": "Follow @prodmanor before your next date bug.",
+            "next_monster": "twins",
+            "kicker": "STOP TIMEZONE SHIFTS"
+          }
+        ],
+        "caption": "In JavaScript, parsing a date-only string like '2026-10-22' follows the ISO 8601 spec and defaults to UTC midnight. If your user is in America/New_York (UTC-4), converting that date to local time yields 8:00 PM on October 21st! Appending T00:00 forces parsing in local browser time. Has timezone math ever broken your UI? Drop a comment! Follow @prodmanor for more dev tips.",
+        "hashtags": [
+          "#javascript",
+          "#frontend",
+          "#webdev",
+          "#reactjs",
+          "#typescript",
+          "#coding",
+          "#programming",
+          "#developer"
+        ],
+        "cover_text": "YESTERDAY DATE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 432
+    },
+    "2026-12-09-c": {
+      "status": "pitched",
+      "created": "2026-12-09T12:42:47.370002+05:30",
+      "day": "2026-12-09",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-09-c",
+        "title": "The Blocked Loop",
+        "monster": "twins",
+        "concept": "synchronous blocking call in async event loop",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "One line of requests code can freeze your entire FastAPI server.",
+        "logline": "Fork and Join freeze the entire server by putting a synchronous HTTP call inside an async route.",
+        "builds_on": "",
+        "topic": "blocking requests.get inside async def freezes the event loop",
+        "tech": "Python asyncio",
+        "wake_time": "4:54 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Four fifty four P M. Async endpoint hangs every incoming request.",
+            "time": "4:54 PM",
+            "text": "PROD IS DOWN",
+            "sub": "FastAPI server locked under concu…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Blocked Loop",
+            "sub": "Sync HTTP inside async routes",
+            "kicker": "ASYNC CONCURRENCY BUG",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "It is an async function, why did all requests stop?"
+              },
+              {
+                "who": "twins",
+                "text": "We blocked the thread. Together!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Synchronous requests inside async def block the single event loop thread completely.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "import requests",
+              "",
+              "async def fetch_data():",
+              "    res = requests.get(URL)",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "api.py",
+            "highlight": [
+              4
+            ],
+            "error": "EventLoopBlocked: Event loop stalled for 5.2 seconds"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "EVENT LOOP FROZ…",
+            "text": "Synchronous socket read held the single asyncio worker thread"
+          },
+          {
+            "type": "scene",
+            "dur": 2.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "No other task gets a turn until we finish."
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Use httpx AsyncClient and await to release the event loop.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "import requests",
+              "",
+              "async def fetch_data():",
+              "    res = requests.get(URL)",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "api.py",
+            "fix_line": 4,
+            "after": "    res = await client.get(URL)",
+            "note": "Use an async HTTP client like httpx with await to yield control."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never call synchronous blocking I/O inside an async function.",
+            "cta": "Follow @prodmanor before your server freezes.",
+            "next_monster": "null",
+            "kicker": "KEEP THE LOOP MOVING"
+          }
+        ],
+        "caption": "Calling synchronous requests.get() inside an async def endpoint blocks Python's single asyncio event loop thread. While one request waits on network I/O, every other concurrent request to your FastAPI or Sanic server hangs! Use httpx.AsyncClient with await to yield control properly. Has a synchronous library ever choked your async app? Let us know! Follow @prodmanor for daily dev horror.",
+        "hashtags": [
+          "#python",
+          "#asyncio",
+          "#fastapi",
+          "#backend",
+          "#concurrency",
+          "#webdev",
+          "#coding",
+          "#programming"
+        ],
+        "cover_text": "BLOCKED LOOP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 433
+    },
+    "2026-12-09-d": {
+      "status": "pitched",
+      "created": "2026-12-09T12:42:47.370006+05:30",
+      "day": "2026-12-09",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-09-d",
+        "title": "The Nil Map Trap",
+        "monster": "null",
+        "concept": "uninitialized map assignment panic in Go",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "Why does this Go web handler crash on the second API call?",
+        "logline": "The Null ghost panics a Go API server when writing to an uninitialized nil map.",
+        "builds_on": "",
+        "topic": "Go nil map write panics in a request handler",
+        "tech": "Go",
+        "wake_time": "9:57 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Nine fifty seven A M. The Go service panicked on a basic map update.",
+            "time": "9:57 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Go API server panic on POST reque…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Nil Map Trap",
+            "sub": "Writing to an unallocated map",
+            "kicker": "GO RUNTIME PANIC",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "I declared the map variable, why did it crash?"
+              },
+              {
+                "who": "null",
+                "text": "I was nil... you cannot put things in nil."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Declaring a map initializes it to nil. Reading works, but writing panics.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "func Init() map[string]int {",
+              "    var m map[string]int",
+              "    m[\"key\"] = 1",
+              "    return m",
+              "}"
+            ],
+            "lang": "go",
+            "file": "stats.go",
+            "highlight": [
+              3
+            ],
+            "error": "panic: assignment to entry in nil map"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "title": "GO PANIC",
+            "text": "goroutine 1 panic: assignment to entry in nil map"
+          },
+          {
+            "type": "scene",
+            "dur": 2.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "You forgot make() before assigning!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Allocate map backing memory using make before setting any values.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "func Init() map[string]int {",
+              "    var m map[string]int",
+              "    m[\"key\"] = 1",
+              "    return m",
+              "}"
+            ],
+            "lang": "go",
+            "file": "stats.go",
+            "fix_line": 2,
+            "after": "    m := make(map[string]int)",
+            "note": "Always allocate map memory with make() before writing keys."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "In Go, writing to a nil map triggers an unrecoverable runtime panic.",
+            "cta": "Follow @prodmanor before your next deploy.",
+            "next_monster": "leak",
+            "kicker": "ALWAYS USE MAKE FOR…"
+          }
+        ],
+        "caption": "In Go, a zero-value map variable is nil. Reading from a nil map safely returns zero values, but writing or assigning to a key triggers an unrecoverable runtime panic! Always allocate maps with make() before writing to them. What was the most surprising runtime panic you shipped to prod? Comment below! Follow @prodmanor for more.",
+        "hashtags": [
+          "#golang",
+          "#backend",
+          "#microservices",
+          "#coding",
+          "#programming",
+          "#webdev",
+          "#codinghumor",
+          "#devops"
+        ],
+        "cover_text": "NIL MAP TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 434
     }
   },
   "telegram": {
@@ -36815,7 +37580,11 @@
       "426": "2026-12-08-a",
       "427": "2026-12-08-b",
       "428": "2026-12-08-c",
-      "429": "2026-12-08-d"
+      "429": "2026-12-08-d",
+      "431": "2026-12-09-a",
+      "432": "2026-12-09-b",
+      "433": "2026-12-09-c",
+      "434": "2026-12-09-d"
     }
   },
   "settings": {
@@ -37094,7 +37863,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-09": {}
+    "2026-12-09": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
