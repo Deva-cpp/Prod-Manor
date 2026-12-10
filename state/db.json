@@ -37384,6 +37384,651 @@
       },
       "warnings": [],
       "pitch_msg_id": 434
+    },
+    "2026-12-10-a": {
+      "status": "pitched",
+      "created": "2026-12-10T16:14:02.973748+05:30",
+      "day": "2026-12-10",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-10-a",
+        "title": "The Infinite Delegator",
+        "monster": "caller",
+        "concept": "Python __getattr__ infinite recursion on missing target attribute",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This phone calls itself until your server runs out of stack space.",
+        "logline": "Junior wraps a service proxy in Python, but a missing attribute causes __getattr__ to call itself until production crashes.",
+        "builds_on": "",
+        "topic": "Python dynamic object wrapper recursive lookup loop",
+        "tech": "Python",
+        "wake_time": "2:41 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Two forty-one A M. Production is stuck in an infinite call loop.",
+            "time": "2:41 AM",
+            "text": "PROD IS DOWN",
+            "sub": "RecursionError in service proxy"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Infinite Delegator",
+            "sub": "When __getattr__ calls __getattr__ forever",
+            "kicker": "PROD MANOR #109",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "The proxy tried to delegate an attribute that didn't exist.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "I was looking for service, so I called myself!"
+              },
+              {
+                "who": "junior",
+                "text": "Stop calling! The stack is falling!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "class ServiceProxy:",
+              "    def __getattr__(self, name):",
+              "        return getattr(",
+              "            self.service, name",
+              "        )"
+            ],
+            "lang": "python",
+            "file": "proxy.py",
+            "highlight": [
+              4
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded while calling a Python object"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "narration": "Because service was missing, looking it up called __getattr__ again.",
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.5,
+                "scale": 1.3
+              }
+            ],
+            "title": "STACK OVERFLOW",
+            "text": "self.service trigger __getattr__ recursively"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Read directly from the instance dictionary to break the cycle.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "class ServiceProxy:",
+              "    def __getattr__(self, name):",
+              "        return getattr(",
+              "            self.service, name",
+              "        )"
+            ],
+            "lang": "python",
+            "file": "proxy.py",
+            "fix_line": 4,
+            "after": "            self.__dict__['service'], na",
+            "note": "Accessing self.__dict__ directly avoids triggering __getattr__ recursively."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never access missing instance attributes inside __getattr__.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "leak",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "POV: Your Python dynamic proxy just blew the stack at 2:41 AM 📞\n\nWhen you override `__getattr__` and try to access `self.service`, Python looks for `service` on the instance. If it isn't set yet, Python calls `__getattr__('service')`, which tries to read `self.service`, triggering an infinite recursion loop until `RecursionError` crashes production!\n\nFix it by bypassing dynamic attribute lookup using `self.__dict__` directly.\n\nHave you ever created an accidental recursion loop in Python? Let us know below!\n\n@prodmanor",
+        "hashtags": [
+          "#python",
+          "#programming",
+          "#backend",
+          "#codinghumor",
+          "#devops",
+          "#webdevelopment",
+          "#softwareengineering"
+        ],
+        "cover_text": "INFINITE RECURSION"
+      },
+      "warnings": [],
+      "pitch_msg_id": 436
+    },
+    "2026-12-10-b": {
+      "status": "pitched",
+      "created": "2026-12-10T16:14:02.973767+05:30",
+      "day": "2026-12-10",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-10-b",
+        "title": "The Slime File",
+        "monster": "leak",
+        "concept": "Streaming large files line by line in Python vs readall memory spikes",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: You loaded a CSV into production and RAM hit 100 percent.",
+        "logline": "Junior reads an entire 5 GB log file into memory with readlines(), swelling the memory leak monster until the process gets OOM killed.",
+        "builds_on": "",
+        "topic": "reading a 5 GB file into memory at once",
+        "tech": "Python",
+        "wake_time": "3:13 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Three thirteen P M. The background worker was killed by the OS.",
+            "time": "3:13 PM",
+            "text": "OOM KILLED",
+            "sub": "Process terminated: Out of Memory"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Slime File",
+            "sub": "When five gigabytes hit RAM all at once",
+            "kicker": "PROD MANOR #110",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Loading an entire huge file into a single list destroys memory.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.8,
+                "action": "grow",
+                "amount": 2.0
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "Tasty five gigabyte string..."
+              },
+              {
+                "who": "junior",
+                "text": "It swallowed all available RAM!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "def process_logs(path):",
+              "    with open(path, 'r') as f:",
+              "        for line in f.readlines():",
+              "            pass"
+            ],
+            "lang": "python",
+            "file": "parser.py",
+            "highlight": [
+              3
+            ],
+            "error": "MemoryError: Unable to allocate 5.00 GiB for array"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "narration": "readlines loads every single line into memory simultaneously.",
+            "shake": true,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.5,
+                "scale": 2.0
+              }
+            ],
+            "title": "OUT OF MEMORY",
+            "text": "f.readlines() buffer exceeded host RAM"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Stream line by line directly from the file iterator instead.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.8,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "def process_logs(path):",
+              "    with open(path, 'r') as f:",
+              "        for line in f.readlines():",
+              "            pass"
+            ],
+            "lang": "python",
+            "file": "parser.py",
+            "fix_line": 3,
+            "after": "        for line in f:",
+            "note": "Iterating over the file generator streams line by line with O(1) memory."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never call readlines() on large files in production.",
+            "cta": "Save this before your next file parser deploy.",
+            "next_monster": "ollie",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "POV: You tried parsing a 5GB CSV in production using readlines() 🧪\n\nCalling `f.readlines()` forces Python to load all lines into a memory list at once, triggering memory spikes and process crashes.\n\nIterating over `f` directly streams line by line lazily, keeping memory consumption near zero regardless of file size!\n\nWhat is the biggest file you ever accidentally loaded into RAM? Tell us in the comments!\n\n@prodmanor",
+        "hashtags": [
+          "#python",
+          "#dataengineering",
+          "#backend",
+          "#coding",
+          "#softwareengineering",
+          "#pythonprogramming",
+          "#devlife"
+        ],
+        "cover_text": "5GB MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 437
+    },
+    "2026-12-10-c": {
+      "status": "pitched",
+      "created": "2026-12-10T16:14:02.973772+05:30",
+      "day": "2026-12-10",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-10-c",
+        "title": "The Stringy Leaderboard",
+        "monster": "ollie",
+        "concept": "JavaScript Array.prototype.sort lexicographical string sorting gotcha",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Why does 100 come before 25 in your JavaScript leaderboard?",
+        "logline": "Ollie One-Off reorders the gaming leaderboard because JavaScript sort() converts numbers to strings by default.",
+        "builds_on": "",
+        "topic": "Array.sort() sorts numbers as strings in a leaderboard",
+        "tech": "JavaScript",
+        "wake_time": "1:00 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "One P M. The gaming leaderboard put score twenty-five ahead of score one hundred.",
+            "time": "1:00 PM",
+            "text": "CORRUPTED RANKINGS",
+            "sub": "Score 100 ranked below score 25"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Stringy Leaderboard",
+            "sub": "When default sort converts numbers to strings",
+            "kicker": "PROD MANOR #111",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Ollie sorted the scores alphabetically instead of numerically.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "One comes before two, neighbor! So one hundred is smaller!"
+              },
+              {
+                "who": "junior",
+                "text": "These are numbers, not words!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "function sortScores(nums) {",
+              "  nums.sort();",
+              "  return nums;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "leaderboard.js",
+            "highlight": [
+              2
+            ],
+            "error": "Output: [100, 25, 5, 80] (Lexicographical order)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "narration": "Array dot sort coerces every element to a string before comparing.",
+            "shake": true,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "title": "ALPHABETICAL SO…",
+            "text": "'100' < '25' in string comparison"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Provide a comparator subtraction function for true numeric sorting.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "function sortScores(nums) {",
+              "  nums.sort();",
+              "  return nums;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "leaderboard.js",
+            "fix_line": 2,
+            "after": "  nums.sort((a, b) => a - b);",
+            "note": "Pass a comparator function to compare numeric values explicitly."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Always pass a comparator to Array.prototype.sort() for numbers.",
+            "cta": "Share this with a JS developer today.",
+            "next_monster": "null",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Why does `[100, 25, 5].sort()` output `[100, 25, 5]` in JavaScript? 🚪\n\nBy default, JavaScript's `Array.prototype.sort()` converts elements into UTF-16 strings. Since string `'100'` starts with `'1'`, it comes BEFORE `'25'`!\n\nTo sort numbers correctly, always pass a comparator function like `(a, b) => a - b`.\n\nHas default JS sort ever bitten you in production? Drop your story in the comments!\n\n@prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#coding",
+          "#reactjs",
+          "#jsbugs",
+          "#fullstack"
+        ],
+        "cover_text": "JS SORT TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 438
+    },
+    "2026-12-10-d": {
+      "status": "pitched",
+      "created": "2026-12-10T16:14:02.973777+05:30",
+      "day": "2026-12-10",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-10-d",
+        "title": "The Typed Nil Phantom",
+        "monster": "null",
+        "concept": "Go typed nil pointer assigned to interface return value",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "This Go bug makes valid requests fail because nil isn't actually nil.",
+        "logline": "Junior returns a typed nil error pointer from a function, causing Go's error interface to evaluate as non-nil.",
+        "builds_on": "",
+        "topic": "Go typed nil pointer returned as error interface",
+        "tech": "Go",
+        "wake_time": "7:40 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Seven forty A M. Every single API request is failing validation.",
+            "time": "7:40 AM",
+            "text": "500 SERVER ERROR",
+            "sub": "err != nil evaluated to true on s…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Typed Nil Phantom",
+            "sub": "When a nil pointer is NOT a nil interface",
+            "kicker": "PROD MANOR #112",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "In Go, an interface holding a typed nil pointer is not nil.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "I am nil inside, but wrapped in an interface!"
+              },
+              {
+                "who": "junior",
+                "text": "Why does err != nil return true?!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flicker"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "func validate(id int) error {",
+              "    var err *AppErr",
+              "    if id < 0 { err = &AppErr{} }",
+              "    return err",
+              "}"
+            ],
+            "lang": "go",
+            "file": "validator.go",
+            "highlight": [
+              2,
+              4
+            ],
+            "error": "err != nil is true (interface value: (*AppErr)(nil))"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "narration": "An interface is only nil if both its type and value are nil.",
+            "shake": true,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.5,
+                "scale": 1.2
+              }
+            ],
+            "title": "NON-NIL INTERFA…",
+            "text": "Interface tuple: (type=*AppErr, value=nil) != nil"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Declare the variable directly as the error interface type.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "func validate(id int) error {",
+              "    var err *AppErr",
+              "    if id < 0 { err = &AppErr{} }",
+              "    return err",
+              "}"
+            ],
+            "lang": "go",
+            "file": "validator.go",
+            "fix_line": 2,
+            "after": "    var err error",
+            "note": "Declare the explicit interface type so unassigned returns remain true nil."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never return a concrete nil pointer as an error interface in Go.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "The most dangerous nil bug in Go microservices 👻\n\nIn Go, an interface value consists of two components: dynamic type and value. An interface is `nil` ONLY if type AND value are `nil`.\n\nWhen you return a concrete pointer `var err *AppErr = nil` as the `error` interface, Go wraps it into `(*AppErr, nil)`. Checking `err != nil` evaluates to `true`, breaking caller checks!\n\nFix it by declaring `var err error` explicitly.\n\nHave you been caught by typed nil interfaces in Go? Let us know in the comments!\n\n@prodmanor",
+        "hashtags": [
+          "#golang",
+          "#backend",
+          "#goprogramming",
+          "#coding",
+          "#microservices",
+          "#softwareengineering",
+          "#devops"
+        ],
+        "cover_text": "GO TYPED NIL TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 439
     }
   },
   "telegram": {
@@ -37584,7 +38229,11 @@
       "431": "2026-12-09-a",
       "432": "2026-12-09-b",
       "433": "2026-12-09-c",
-      "434": "2026-12-09-d"
+      "434": "2026-12-09-d",
+      "436": "2026-12-10-a",
+      "437": "2026-12-10-b",
+      "438": "2026-12-10-c",
+      "439": "2026-12-10-d"
     }
   },
   "settings": {
@@ -37868,7 +38517,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-10": {}
+    "2026-12-10": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
