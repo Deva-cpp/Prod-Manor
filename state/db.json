@@ -38029,6 +38029,652 @@
       },
       "warnings": [],
       "pitch_msg_id": 439
+    },
+    "2026-12-11-a": {
+      "status": "pitched",
+      "created": "2026-12-11T09:26:05.060088+05:30",
+      "day": "2026-12-11",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-11-a",
+        "title": "The Stalled Event Loop",
+        "monster": "twins",
+        "concept": "asyncio sync blocking call prevention with httpx",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: your high-concurrency async API freezes every time traffic lands.",
+        "logline": "Fork & Join freeze Junior's async web server when a synchronous requests.get blocks Python's single-threaded event loop.",
+        "builds_on": "",
+        "topic": "blocking requests.get inside async def freezes the event loop",
+        "tech": "Python asyncio",
+        "wake_time": "11:16 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Eleven sixteen A M. Production is frozen completely solid.",
+            "time": "11:16 AM",
+            "text": "PROD IS DOWN",
+            "sub": "API FREEZING UNDER LOAD"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Stalled Event Loop",
+            "sub": "When Async Isn't Async",
+            "kicker": "PROD MANOR #109",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "narration": "The twins stand frozen in place.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "expr_to": "scared",
+                "expr_at": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the async event loop stuck?"
+              },
+              {
+                "who": "twins",
+                "text": "We are waiting for your request!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Synchronous requests dot get blocks the single event loop thread.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "import requests",
+              "",
+              "async def get_user(uid):",
+              "    res = requests.get(f\"/u/{uid}\")",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "user_api.py",
+            "highlight": [
+              4
+            ],
+            "error": "Task freeze: requests.get blocks event loop execution thread"
+          },
+          {
+            "type": "crash",
+            "dur": 3.2,
+            "shake": true,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.5,
+                "scale": 1.2
+              }
+            ],
+            "title": "LOOP BLOCKED",
+            "text": "All concurrent coroutines paused while waiting for network I/O"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Await an asynchronous HTTP client like httpx instead.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "import requests",
+              "",
+              "async def get_user(uid):",
+              "    res = requests.get(f\"/u/{uid}\")",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "user_api.py",
+            "fix_line": 4,
+            "after": "    res = await client.get(f\"/u/{uid}\")",
+            "note": "Use async client to yield control during HTTP requests."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Never run synchronous blocking network calls in async def routines.",
+            "cta": "Save this before your next async deploy.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Blocking synchronous HTTP requests inside Python async def functions halts the entire event loop thread! Switch to httpx or execute blocking calls in a thread pool executor. What async bugs have hit your backend? Tag a dev who needs this and follow @prodmanor!",
+        "hashtags": [
+          "#python",
+          "#asyncio",
+          "#webdev",
+          "#backend",
+          "#programming",
+          "#codinghumor",
+          "#prodmanor"
+        ],
+        "cover_text": "ASYNC LOOP FREEZE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 441
+    },
+    "2026-12-11-b": {
+      "status": "pitched",
+      "created": "2026-12-11T09:26:05.060107+05:30",
+      "day": "2026-12-11",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-11-b",
+        "title": "The Request Slime",
+        "monster": "leak",
+        "concept": "Express route handler EventEmitter listener leak",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This cute slime memory leak will crash your server at midnight.",
+        "logline": "The Leak grows infinitely because Junior registers event listeners inside an Express route handler on every incoming HTTP request.",
+        "builds_on": "",
+        "topic": "EventEmitter listener added per request: MaxListenersExceededWarning",
+        "tech": "Node.js",
+        "wake_time": "1:25 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "One twenty five A M. Memory usage is climbing fast.",
+            "time": "1:25 AM",
+            "text": "MEMORY SPIKE",
+            "sub": "MAX LISTENERS EXCEEDED"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Request Slime",
+            "sub": "EventEmitter Memory Leak",
+            "kicker": "PROD MANOR #110",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "narration": "The magenta slime grows with every request.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.1,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why are you taking over the room?"
+              },
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Adding event listeners inside requests leaks memory forever.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "app.get('/events', (req, res) => {",
+              "  bus.on('data', (msg) => {",
+              "    res.write(msg);",
+              "  });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "(node:1204) MaxListenersExceededWarning: 11 data listeners added"
+          },
+          {
+            "type": "crash",
+            "dur": 3.2,
+            "shake": true,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.6,
+                "scale": 1.6
+              }
+            ],
+            "title": "MAX LISTENERS E…",
+            "text": "11 data listeners added to [EventEmitter]. Memory leak detected."
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use bus dot once or remove listeners when the stream ends.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.8,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "app.get('/events', (req, res) => {",
+              "  bus.on('data', (msg) => {",
+              "    res.write(msg);",
+              "  });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  bus.once('data', (msg) => {",
+            "note": "Use bus.once or clean up listeners on response close."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Never add persistent event listeners inside request handlers.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Registering long-lived EventEmitter listeners inside Express route handlers leaks memory on every single request! Use `.once()` or explicitly clean up with `.removeListener()`. Has Node.js memory leaked on you? Tag a friend and follow @prodmanor!",
+        "hashtags": [
+          "#nodejs",
+          "#javascript",
+          "#backend",
+          "#expressjs",
+          "#softwareengineering",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "NODE MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 442
+    },
+    "2026-12-11-c": {
+      "status": "pitched",
+      "created": "2026-12-11T09:26:05.060114+05:30",
+      "day": "2026-12-11",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-11-c",
+        "title": "The Midnight Shift",
+        "monster": "ollie",
+        "concept": "ISO 8601 date-only parsing timezone offset",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Why does JavaScript think October 22nd was yesterday?",
+        "logline": "Ollie One-Off shows up because date-only strings in JavaScript parse as UTC midnight, displaying the previous day in local US timezones.",
+        "builds_on": "",
+        "topic": "new Date('2026-10-22') is UTC midnight and shows yesterday in the US",
+        "tech": "JavaScript",
+        "wake_time": "11:14 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Eleven fourteen P M. User birthdates are off by one day.",
+            "time": "11:14 PM",
+            "text": "DATE CORRUPT",
+            "sub": "USER AGE IS OFF BY ONE"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Midnight Shift",
+            "sub": "UTC Date Parsing Trap",
+            "kicker": "PROD MANOR #111",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "narration": "Ollie stands exactly one day off.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the date formatted as yesterday?"
+              },
+              {
+                "who": "ollie",
+                "text": "October twenty-first, as requested!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Date-only strings parse as UTC midnight, shifting back locally.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "function formatDate(dateStr) {",
+              "  // dateStr = '2026-10-22'",
+              "  const d = new Date(dateStr);",
+              "  return d.toLocaleDateString();",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "dates.js",
+            "highlight": [
+              3
+            ],
+            "error": "Output in US timezone: \"10/21/2026\" instead of \"10/22/2026\""
+          },
+          {
+            "type": "crash",
+            "dur": 3.2,
+            "shake": true,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.8,
+                "scale": 1.1
+              }
+            ],
+            "title": "TIMEZONE SHIFT",
+            "text": "2026-10-22T00:00:00Z becomes 10/21/2026 7:00 PM in UTC-5"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Append local time T zero zero to parse in local timezone.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "function formatDate(dateStr) {",
+              "  // dateStr = '2026-10-22'",
+              "  const d = new Date(dateStr);",
+              "  return d.toLocaleDateString();",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "dates.js",
+            "fix_line": 3,
+            "after": "  const d = new Date(`${dateStr}T00:00:0",
+            "note": "Appending local time forces local timezone constructor parsing."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "ISO date-only strings parse as UTC, creating off-by-one dates.",
+            "cta": "Save this before your next frontend deploy.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Parsing YYYY-MM-DD date strings in JavaScript defaults to UTC midnight, displaying yesterday's date in negative timezone offsets! Append local time string or split date components explicitly. Have dates bitten your frontend? Drop a comment and follow @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#typescript",
+          "#coding",
+          "#programmerlife",
+          "#prodmanor"
+        ],
+        "cover_text": "DATE TIMEZONE TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 443
+    },
+    "2026-12-11-d": {
+      "status": "pitched",
+      "created": "2026-12-11T09:26:05.060118+05:30",
+      "day": "2026-12-11",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-11-d",
+        "title": "The Infinite Tree",
+        "monster": "caller",
+        "concept": "depth-first tree traversal stack overflow prevention",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Recursive tree parsing will break your backend the moment data grows.",
+        "logline": "The Caller stacks phones to infinity when Junior tries to count nodes in a deep nested category tree using recursion.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "12:28 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Twelve twenty eight P M. Deep category trees crash the API.",
+            "time": "12:28 PM",
+            "text": "STACK OVERFLOW",
+            "sub": "RECURSION LIMIT EXCEEDED"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Infinite Tree",
+            "sub": "Deep Recursion Stack Crash",
+            "kicker": "PROD MANOR #112",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "narration": "The call stack towers dangerously high.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Stop calling more sub-nodes!"
+              },
+              {
+                "who": "caller",
+                "text": "Just one more recursive branch!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Deep recursive recursion hits Python's default stack frame limit.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "def count_nodes(node):",
+              "    # Recursive tree traversal",
+              "    sub = sum(count_nodes(c) for c in no",
+              "    return 1 + sub"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "highlight": [
+              3
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded in comparison"
+          },
+          {
+            "type": "crash",
+            "dur": 3.2,
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.6,
+                "scale": 1.3
+              }
+            ],
+            "title": "RECURSION ERROR",
+            "text": "RecursionError: maximum recursion depth exceeded"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Traverse iteratively with an explicit loop and stack array.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "def count_nodes(node):",
+              "    # Recursive tree traversal",
+              "    sub = sum(count_nodes(c) for c in no",
+              "    return 1 + sub"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "fix_line": 3,
+            "after": "    # Replace with explicit stack loop",
+            "note": "Use an explicit stack array and loop instead of recursion."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Replace unbounded recursive tree traversals with iterative stack loops.",
+            "cta": "Follow before your next stack overflow.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Recursive functions over deep production trees can easily exceed Python's recursion depth limit! Rewrite tree walks using an explicit stack list and an iterative while loop. Have you ever crashed the call stack in production? Tell us in the comments and follow @prodmanor!",
+        "hashtags": [
+          "#python",
+          "#algorithms",
+          "#datastructures",
+          "#backend",
+          "#coding",
+          "#devlife",
+          "#prodmanor"
+        ],
+        "cover_text": "RECURSION STACK CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 444
     }
   },
   "telegram": {
@@ -38233,7 +38879,11 @@
       "436": "2026-12-10-a",
       "437": "2026-12-10-b",
       "438": "2026-12-10-c",
-      "439": "2026-12-10-d"
+      "439": "2026-12-10-d",
+      "441": "2026-12-11-a",
+      "442": "2026-12-11-b",
+      "443": "2026-12-11-c",
+      "444": "2026-12-11-d"
     }
   },
   "settings": {
@@ -38518,6 +39168,11 @@
       "note": ""
     },
     "2026-12-10": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    },
+    "2026-12-11": {
       "pitched": true,
       "brain": "gemini",
       "note": ""
