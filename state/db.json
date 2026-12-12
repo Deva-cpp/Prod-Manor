@@ -38675,6 +38675,754 @@
       },
       "warnings": [],
       "pitch_msg_id": 444
+    },
+    "2026-12-12-a": {
+      "status": "pitched",
+      "created": "2026-12-12T16:16:01.498350+05:30",
+      "day": "2026-12-12",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-12-a",
+        "title": "The Hammering Phone",
+        "monster": "caller",
+        "concept": "exponential backoff with jitter",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This phone calls your server a thousand times a second when an API drops.",
+        "logline": "Junior's immediate retry loop crashes the external API with a retry storm until exponential backoff with jitter is added.",
+        "builds_on": "",
+        "topic": "retry loop without backoff hammers a failing API (retry storm)",
+        "tech": "Python",
+        "wake_time": "5:25 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Five twenty five P M. The payment gateway dropped.",
+            "sfx": [
+              "pager"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "5:25 PM",
+            "text": "ALERT: API DOWN",
+            "sub": "500 Internal Server Error"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "sfx": [
+              "ring"
+            ],
+            "text": "The Hammering Phone",
+            "sub": "When retries turn into an attack",
+            "kicker": "Prod Manor Ep 1",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Junior wrote a retry loop without delays.",
+            "sfx": [
+              "ring"
+            ],
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.05,
+              "focus_x": 0.5
+            },
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 3
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why are you calling so fast?!"
+              },
+              {
+                "who": "caller",
+                "text": "If at first you don't succeed, redial!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "A tight loop hammers the recovering upstream service immediately.",
+            "sfx": [
+              "glitch"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "def call_api(url):",
+              "    for i in range(5):",
+              "        try:",
+              "            return req.get(url)",
+              "        except Exception:",
+              "            pass"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "highlight": [
+              2,
+              5,
+              6
+            ],
+            "error": "HTTP 429 Too Many Requests: Rate limit exceeded"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.3,
+                "action": "stack",
+                "copies": 5
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "title": "RETRY STORM DET…",
+            "text": "429 Rate Limit Exceeded - 10,000 req/sec"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Add exponential delays with random jitter between attempts.",
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "def call_api(url):",
+              "    for i in range(5):",
+              "        try:",
+              "            return req.get(url)",
+              "        except Exception:",
+              "            pass"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "fix_line": 6,
+            "after": "            sleep(2**i + rnd())",
+            "note": "Exponential backoff with jitter prevents retry thundering herds."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "sfx": [
+              "whoosh"
+            ],
+            "lesson": "Never retry in a tight loop. Back off and add jitter.",
+            "cta": "Follow before the next outage wakes up.",
+            "next_monster": "twins",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Retrying instantly when an external API fails seems smart, until 1,000 servers do it at once. That's a retry storm, and it will keep down upstream services indefinitely. Always multiply delays exponentially and add random jitter. Have you ever accidentally DDOSed your own service? Follow @prodmanor for daily dev horror stories.",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#devops",
+          "#microservices",
+          "#webdev",
+          "#programming",
+          "#codinghumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "RETRY STORM"
+      },
+      "warnings": [],
+      "pitch_msg_id": 446
+    },
+    "2026-12-12-b": {
+      "status": "pitched",
+      "created": "2026-12-12T16:16:01.498372+05:30",
+      "day": "2026-12-12",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-12-b",
+        "title": "The Event Loop Freeze",
+        "monster": "twins",
+        "concept": "non-blocking async HTTP client with httpx",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: your async server freezes for all users whenever one user makes a request.",
+        "logline": "Junior uses synchronous requests inside an async def endpoint, blocking Python's event loop until replaced with httpx.",
+        "builds_on": "",
+        "topic": "blocking requests.get inside async def freezes the event loop",
+        "tech": "Python asyncio",
+        "wake_time": "4:59 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Four fifty nine A M. The async web server stopped responding.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "4:59 AM",
+            "text": "ALERT: EVENT LOOP BLOCK…",
+            "sub": "Latency spike: 30000ms"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Event Loop Freeze",
+            "sub": "When sync blocks async",
+            "kicker": "Prod Manor Ep 2",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Junior put synchronous code inside an async endpoint.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is the whole server waiting?"
+              },
+              {
+                "who": "twins",
+                "text": "We locked the single thread. Nobody moves!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "requests.get blocks the entire thread during network I O.",
+            "sfx": [
+              "glitch"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "@app.get('/data')",
+              "async def get_data():",
+              "    res = requests.get(URL)",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "main.py",
+            "highlight": [
+              3
+            ],
+            "error": "WARNING: Event loop blocked for 5.02 seconds"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "title": "EVENT LOOP STAL…",
+            "text": "All concurrent connections timed out"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use an async HTTP client with await to yield control.",
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "@app.get('/data')",
+              "async def get_data():",
+              "    res = requests.get(URL)",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "main.py",
+            "fix_line": 3,
+            "after": "    res = await client.get(URL)",
+            "note": "httpx.AsyncClient yields execution to other tasks while waiting."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "sfx": [
+              "whoosh"
+            ],
+            "lesson": "Never call synchronous blocking I/O in async def routes.",
+            "cta": "Save this before your next async deploy.",
+            "next_monster": "leak",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Async Python (FastAPI/asyncio) handles high concurrency on a single thread—unless you call a blocking synchronous library like requests. That halts the entire event loop for every single user! Swap requests for httpx or aiohttp inside async routes. What's your favorite async python library? Tag @prodmanor with your picks.",
+        "hashtags": [
+          "#fastapi",
+          "#python",
+          "#asyncio",
+          "#backend",
+          "#webdev",
+          "#programming",
+          "#code",
+          "#softwareengineering"
+        ],
+        "cover_text": "ASYNC BLOCK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 447
+    },
+    "2026-12-12-c": {
+      "status": "pitched",
+      "created": "2026-12-12T16:16:01.498378+05:30",
+      "day": "2026-12-12",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-12-c",
+        "title": "The Leaky Listener",
+        "monster": "leak",
+        "concept": "EventEmitter per-request listener cleanup",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Why does Node.js throw MaxListenersExceededWarning under traffic?",
+        "logline": "Attaching an event listener inside an Express handler causes memory leak slime until moved outside.",
+        "builds_on": "",
+        "topic": "EventEmitter listener added per request: MaxListenersExceededWarning",
+        "tech": "Node.js",
+        "wake_time": "5:50 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Five fifty A M. The Node process memory keeps climbing.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "5:50 AM",
+            "text": "WARN: MEMORY LEAK",
+            "sub": "MaxListenersExceededWarning"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Leaky Listener",
+            "sub": "Every request adds a ghost listener",
+            "kicker": "Prod Manor Ep 3",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Junior registered an event listener inside the route.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Where are all these listeners coming from?!"
+              },
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Every request attaches a new listener that stays in memory forever.",
+            "sfx": [
+              "glitch"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "app.get('/events', (req, res) => {",
+              "  bus.on('data', (msg) => {",
+              "    res.write(msg);",
+              "  });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 data listeners added."
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "slurp"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.8,
+                "action": "grow"
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "title": "HEAP MEMORY EXH…",
+            "text": "FATAL ERROR: Reached heap limit"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use bus.once or explicitly unbind listeners when requests complete.",
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 0.9
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.8,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "app.get('/events', (req, res) => {",
+              "  bus.on('data', (msg) => {",
+              "    res.write(msg);",
+              "  });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  bus.once('data', (msg) => {",
+            "note": "bus.once automatically removes the listener after it fires."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "sfx": [
+              "whoosh"
+            ],
+            "lesson": "Never attach permanent event listeners inside request handlers.",
+            "cta": "Follow @prodmanor before your server leaks memory.",
+            "next_monster": "null",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Adding bus.on() inside an Express handler creates a permanent reference that holds onto the response object long after the request ends. Result? Memory leaks and MaxListenersExceededWarning. Use bus.once() or remove the listener on response close. Ever hunted a memory leak in Node? Follow @prodmanor for weekly fixes.",
+        "hashtags": [
+          "#nodejs",
+          "#javascript",
+          "#expressjs",
+          "#backend",
+          "#webdev",
+          "#programming",
+          "#coding",
+          "#devcommunity"
+        ],
+        "cover_text": "MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 448
+    },
+    "2026-12-12-d": {
+      "status": "pitched",
+      "created": "2026-12-12T16:16:01.498382+05:30",
+      "day": "2026-12-12",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-12-d",
+        "title": "The Empty Response",
+        "monster": "null",
+        "concept": "checking response status before parsing json",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "A 204 No Content status will crash your fetch call every single time.",
+        "logline": "Calling res.json() on an HTTP 204 No Content response throws SyntaxError when Null appears.",
+        "builds_on": "",
+        "topic": "API returns 204 No Content and res.json() throws",
+        "tech": "JavaScript",
+        "wake_time": "4:38 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Four thirty eight A M. Delete user API crashed the frontend.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "4:38 AM",
+            "text": "ALERT: UNHANDLED REJECT…",
+            "sub": "SyntaxError: Unexpected end of JS…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Empty Response",
+            "sub": "When 204 No Content meets res.json()",
+            "kicker": "Prod Manor Ep 4",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "The API returned success 204 with no body content.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did fetch fail? Status was 204!"
+              },
+              {
+                "who": "null",
+                "text": "There was no body... Nobody checked me."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "res.json throws an error when trying to parse empty strings.",
+            "sfx": [
+              "glitch"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "async function parse(res) {",
+              "  let empty = res.status === 204;",
+              "  return res.json();",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "highlight": [
+              3
+            ],
+            "error": "SyntaxError: Unexpected end of JSON input"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "title": "JSON PARSE FAIL…",
+            "text": "Unexpected end of JSON input at Response.json"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Check status === 204 before attempting to parse JSON bodies.",
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 0.9
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "async function parse(res) {",
+              "  let empty = res.status === 204;",
+              "  return res.json();",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "fix_line": 3,
+            "after": "  return empty ? null : res.json()",
+            "note": "HTTP 204 explicitly has no response body. Skip res.json()."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "sfx": [
+              "whoosh"
+            ],
+            "lesson": "Never call res.json() on empty HTTP 204 responses.",
+            "cta": "Follow @prodmanor before the next bug strikes.",
+            "next_monster": "caller",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "HTTP 204 No Content is standard for DELETE and PUT operations, but calling res.json() on it throws a SyntaxError: Unexpected end of JSON input. Always check res.status === 204 before parsing body JSON in fetch. Has this empty response bug bit your web app? Let @prodmanor know in the comments!",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#reactjs",
+          "#api",
+          "#programming",
+          "#code",
+          "#softwareengineering"
+        ],
+        "cover_text": "204 NO CONTENT"
+      },
+      "warnings": [],
+      "pitch_msg_id": 449
     }
   },
   "telegram": {
@@ -38883,7 +39631,11 @@
       "441": "2026-12-11-a",
       "442": "2026-12-11-b",
       "443": "2026-12-11-c",
-      "444": "2026-12-11-d"
+      "444": "2026-12-11-d",
+      "446": "2026-12-12-a",
+      "447": "2026-12-12-b",
+      "448": "2026-12-12-c",
+      "449": "2026-12-12-d"
     }
   },
   "settings": {
@@ -39177,7 +39929,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-12": {}
+    "2026-12-12": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
