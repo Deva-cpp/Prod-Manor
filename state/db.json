@@ -39423,6 +39423,782 @@
       },
       "warnings": [],
       "pitch_msg_id": 449
+    },
+    "2026-12-13-a": {
+      "status": "pitched",
+      "created": "2026-12-13T07:56:29.421451+05:30",
+      "day": "2026-12-13",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-13-a",
+        "title": "The Immediate Timeout",
+        "monster": "ollie",
+        "concept": "setTimeout 32-bit integer overflow limit",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Setting a 30-day timeout in Node fires it instantly.",
+        "logline": "Junior sets a 30-day delay for user digests, but Node's 32-bit integer limit wraps it to 1ms.",
+        "builds_on": "",
+        "topic": "setTimeout longer than 24.8 days fires immediately",
+        "tech": "Node.js",
+        "wake_time": "4:21 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Four twenty one A M. A thirty day email reminder just sent instantly.",
+            "time": "4:21 AM",
+            "text": "PROD ALERT",
+            "sub": "EMAIL SENT TO ALL USERS INSTANTLY"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Immediate Timeout",
+            "sub": "32-bit integer overflow in setTimeout",
+            "kicker": "OLLIE ONE-OFF BIKES IN",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "to": {
+                  "x": 0.75
+                }
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did the thirty day email send now?!"
+              },
+              {
+                "who": "ollie",
+                "text": "Thirty days is twenty-five hundred million milliseconds!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Node stores delay as a signed thirty-two bit integer. Overflow wraps to one.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "const THIRTY_DAYS = 30*24*60*60*1000;",
+              "setTimeout(() => {",
+              "  sendMonthlyDigest(user);",
+              "}, THIRTY_DAYS);"
+            ],
+            "lang": "javascript",
+            "file": "reminder.js",
+            "highlight": [
+              4
+            ],
+            "error": "TimeoutOverflowWarning: 2592000000 does not fit into a 32-bit signed integer. Timeout set to 1."
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "32-BIT OVERFLOW",
+            "text": "Delay wrapped to 1 ms! Digest sent immediately!"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The max timeout is twenty-one forty-seven million ms?!"
+              },
+              {
+                "who": "ollie",
+                "text": "Over twenty-four point eight days? I jump to zero!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "const THIRTY_DAYS = 30*24*60*60*1000;",
+              "setTimeout(() => {",
+              "  sendMonthlyDigest(user);",
+              "}, THIRTY_DAYS);"
+            ],
+            "lang": "javascript",
+            "file": "reminder.js",
+            "fix_line": 1,
+            "after": "const MAX_DELAY = 2147483647; // use cro",
+            "note": "setTimeout caps at 2^31-1 ms. Use a database job queue for long delays."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never pass delays over 24.8 days to setTimeout.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "leak",
+            "kicker": "SAVE FOR DEPLOY"
+          }
+        ],
+        "caption": "Ever set a long timeout in Node.js only to find it executing instantly? 😅 Node stores `setTimeout` delays in a signed 32-bit integer. The maximum value is 2,147,483,647 ms (approx 24.8 days). Any larger number causes integer overflow and defaults to 1ms!\n\nFor scheduled tasks beyond 24 days, use a proper job queue like BullMQ or a cron system.\n\nHave you ever accidentally triggered a 30-day cron immediately? Let us know below!\n\n@prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#programming",
+          "#codinghumor",
+          "#devops",
+          "#backend",
+          "#fullstack"
+        ],
+        "cover_text": "SETTIMEOUT OVERFLOW BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 451
+    },
+    "2026-12-13-b": {
+      "status": "pitched",
+      "created": "2026-12-13T07:56:29.421475+05:30",
+      "day": "2026-12-13",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-13-b",
+        "title": "The Serial Slime",
+        "monster": "leak",
+        "concept": "concurrent async promises with Promise.all vs sequential loop await",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: your batch script takes 45 minutes instead of 4 seconds.",
+        "logline": "Junior awaits inside a sequential loop, making 100 API calls run strictly one after another.",
+        "builds_on": "",
+        "topic": "await inside a for loop makes 100 API calls run one by one",
+        "tech": "JavaScript",
+        "wake_time": "12:50 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "POV: Your batch import is running one hundred API calls in serial sequence.",
+            "time": "12:50 PM",
+            "text": "LATENCY ALERT",
+            "sub": "BATCH USER SYNC TAKING 45 MINUTES"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Serial Slime",
+            "sub": "Sequential await in loops blocks concurrency",
+            "kicker": "THE LEAK DROOLS",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 1.3
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is fetching one hundred users taking an hour?!"
+              },
+              {
+                "who": "leak",
+                "text": "...one by one... delicious latency..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Awaiting inside a for loop waits for each promise to resolve before starting the next.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "async function fetchAll(ids) {",
+              "  const res = [];",
+              "  for (const id of ids) res.push(await f",
+              "  return res;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "batch.js",
+            "highlight": [
+              3
+            ],
+            "error": "Transaction Timeout: Loop executed 100 sequential requests in 45,000ms"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 1.8
+              }
+            ],
+            "title": "SERIAL EXECUTIO…",
+            "text": "100 requests x 500ms = 50 seconds blocked!"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "We could fetch all of them at once!"
+              },
+              {
+                "who": "leak",
+                "text": "...more... slow...?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "async function fetchAll(ids) {",
+              "  const res = [];",
+              "  for (const id of ids) res.push(await f",
+              "  return res;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "batch.js",
+            "fix_line": 3,
+            "after": "  return Promise.all(ids.map(fetchUser))",
+            "note": "Promise.all fires requests concurrently instead of waiting for each loop iteration."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Don't await inside sequential loops for independent API calls.",
+            "cta": "Save this before your next batch script.",
+            "next_monster": "twins",
+            "kicker": "FOLLOW FOR MORE"
+          }
+        ],
+        "caption": "Using `await` inside a standard `for` loop executes asynchronous operations sequentially, not concurrently! 🐢 If each request takes 500ms, 100 requests will take 50 full seconds instead of half a second.\n\nUse `Promise.all(ids.map(...))` to initiate all network requests in parallel.\n\nWhat is the longest batch job you've accidentally slowed down? Tell us in the comments!\n\n@prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#async",
+          "#webdev",
+          "#codeoptimization",
+          "#softwareengineering",
+          "#frontend",
+          "#backend",
+          "#js"
+        ],
+        "cover_text": "SLOW FOR LOOP AWAIT"
+      },
+      "warnings": [],
+      "pitch_msg_id": 452
+    },
+    "2026-12-13-c": {
+      "status": "pitched",
+      "created": "2026-12-13T07:56:29.421479+05:30",
+      "day": "2026-12-13",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-13-c",
+        "title": "The Unhandled Rejection",
+        "monster": "twins",
+        "concept": "unhandled promise rejection process crash in Node.js",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "An uncaught async error will silently kill your entire Node server.",
+        "logline": "Junior triggers a background promise without awaiting or handling errors, crashing the process.",
+        "builds_on": "",
+        "topic": "unhandled promise rejection crashes the Node process",
+        "tech": "Node.js",
+        "wake_time": "4:06 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "An uncaught async error will silently kill your entire Node server.",
+            "time": "4:06 PM",
+            "text": "CRASH ALERT",
+            "sub": "NODE PROCESS TERMINATED UNEXPECTE…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Unhandled Rejection",
+            "sub": "UnhandledPromiseRejectionWarning crashes Node process",
+            "kicker": "TWINS APPEAR IN UNISON",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "We launched an async task!"
+              },
+              {
+                "who": "twins",
+                "text": "And forgot to catch the rejection!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "dark"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Fire and forget promises reject silently until Node terminates the process.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "app.get('/audit', (req, res) => {",
+              "  logActivity(req.user); // Async promis",
+              "  res.send({ status: 'ok' });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "UnhandledPromiseRejection: Node process exited with code 1"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "PROCESS EXITED…",
+            "text": "UnhandledPromiseRejectionTriggered! Server is down!"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did the whole server crash?!"
+              },
+              {
+                "who": "twins",
+                "text": "No await! No catch!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "app.get('/audit', (req, res) => {",
+              "  logActivity(req.user); // Async promis",
+              "  res.send({ status: 'ok' });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  logActivity(req.user).catch(console.er",
+            "note": "Always attach .catch() or await background promises to prevent fatal crashes."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never leave floating promises unhandled in Node.js.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "null",
+            "kicker": "SAVE FOR ON-CALL"
+          }
+        ],
+        "caption": "In modern Node.js versions, an unhandled promise rejection terminates the entire Node process by default! 💥 When you fire off a background async call without `await` or a `.catch()` handler, any database drop or network error will bring down your whole backend web server.\n\nAlways attach `.catch()` to background promises or use void handlers!\n\nHas an unhandled rejection taken down your production pod? Drop a comment!\n\n@prodmanor",
+        "hashtags": [
+          "#nodejs",
+          "#expressjs",
+          "#backend",
+          "#javascript",
+          "#webdev",
+          "#devops",
+          "#oncall",
+          "#serverless"
+        ],
+        "cover_text": "UNHANDLED PROMISE CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 453
+    },
+    "2026-12-13-d": {
+      "status": "pitched",
+      "created": "2026-12-13T07:56:29.421482+05:30",
+      "day": "2026-12-13",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-13-d",
+        "title": "The Phantom Cast",
+        "monster": "null",
+        "concept": "TypeScript type assertions vs runtime validation",
+        "level": "intermediate",
+        "language": "typescript",
+        "hook": "TypeScript type assertions do literally zero runtime validation.",
+        "logline": "Junior casts raw JSON using 'as User', but undefined fields crash the frontend at runtime.",
+        "builds_on": "",
+        "topic": "TypeScript 'as User' cast trusts unvalidated API JSON",
+        "tech": "TypeScript",
+        "wake_time": "8:44 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "TypeScript type assertions do literally zero runtime validation.",
+            "time": "8:44 PM",
+            "text": "PROD CRASH",
+            "sub": "CANNOT READ PROPERTIES OF UNDEFIN…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Phantom Cast",
+            "sub": "Type assertion 'as User' fails at runtime",
+            "kicker": "THE NULL GHOST FLOATS IN",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "I cast the API response to User!"
+              },
+              {
+                "who": "null",
+                "text": "Nobody ever checks what is inside me..."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "The 'as' keyword is erased at compile time. Runtime JSON can be anything.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "const res = await fetch('/api/user');",
+              "const data = await res.json();",
+              "const user = data as User;",
+              "console.log(user.profile.name);"
+            ],
+            "lang": "typescript",
+            "file": "profile.ts",
+            "highlight": [
+              3,
+              4
+            ],
+            "error": "TypeError: Cannot read properties of undefined (reading 'name')"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "TYPE ERROR AT R…",
+            "text": "user.profile is undefined! App crashed!"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "TypeScript said it was a User!"
+              },
+              {
+                "who": "null",
+                "text": "TypeScript left at compile time..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "const res = await fetch('/api/user');",
+              "const data = await res.json();",
+              "const user = data as User;",
+              "console.log(user.profile.name);"
+            ],
+            "lang": "typescript",
+            "file": "profile.ts",
+            "fix_line": 3,
+            "after": "const user = UserSchema.parse(data);",
+            "note": "Use Zod schema parsing to validate API responses at runtime."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never trust external JSON with type assertions alone.",
+            "cta": "Follow before your next API integration.",
+            "next_monster": "ollie",
+            "kicker": "SHARE WITH DEVS"
+          }
+        ],
+        "caption": "TypeScript types are completely stripped away during compilation! 👻 Writing `data as User` tells the compiler to shut up, but if the backend API returns `null` or omits a field, your app will crash with an unhandled TypeError at runtime.\n\nAlways validate untrusted API payloads using runtime validation tools like Zod or Valibot.\n\nDo you use runtime validation for your API responses, or do you just use `as Type`? Be honest below!\n\n@prodmanor",
+        "hashtags": [
+          "#typescript",
+          "#webdev",
+          "#frontend",
+          "#reactjs",
+          "#javascript",
+          "#zod",
+          "#fullstack",
+          "#softwareengineering"
+        ],
+        "cover_text": "TYPESCRIPT 'AS' LIE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 454
     }
   },
   "telegram": {
@@ -39635,7 +40411,11 @@
       "446": "2026-12-12-a",
       "447": "2026-12-12-b",
       "448": "2026-12-12-c",
-      "449": "2026-12-12-d"
+      "449": "2026-12-12-d",
+      "451": "2026-12-13-a",
+      "452": "2026-12-13-b",
+      "453": "2026-12-13-c",
+      "454": "2026-12-13-d"
     }
   },
   "settings": {
@@ -39930,6 +40710,11 @@
       "note": ""
     },
     "2026-12-12": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    },
+    "2026-12-13": {
       "pitched": true,
       "brain": "gemini",
       "note": ""
