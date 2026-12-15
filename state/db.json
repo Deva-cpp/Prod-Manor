@@ -40903,6 +40903,821 @@
       },
       "warnings": [],
       "pitch_msg_id": 459
+    },
+    "2026-12-15-a": {
+      "status": "pitched",
+      "created": "2026-12-15T08:21:27.693051+05:30",
+      "day": "2026-12-15",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-15-a",
+        "title": "The Uninitialized Map",
+        "monster": "null",
+        "concept": "Go nil map assignment panic",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "POV: You wrote to a map without checking if it exists.",
+        "logline": "Junior's Go status checker panics in production because writing to a nil map crashes the runtime.",
+        "builds_on": "",
+        "topic": "Go nil map write panics in a request handler",
+        "tech": "Go",
+        "wake_time": "2:25 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "sfx": [
+              "pager"
+            ],
+            "time": "2:25 AM",
+            "text": "PROD IS DOWN",
+            "sub": "panic: assignment to entry in nil…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Uninitialized Map",
+            "sub": "Reading nil is zero. Writing nil is death.",
+            "kicker": "GO RUNTIME PANIC",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 4.5,
+            "narration": "A nil Go map accepts reads safely, but any write triggers an instant panic.",
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did our Go status checker panic?"
+              },
+              {
+                "who": "null",
+                "text": "You can read my void... but writing breaks me."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "The zero value of a map is nil, causing writes to panic.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "var counts map[string]int",
+              "",
+              "func Record(id string) {",
+              "  counts[id]++",
+              "}"
+            ],
+            "lang": "go",
+            "file": "tracker.go",
+            "highlight": [
+              4
+            ],
+            "error": "panic: assignment to entry in nil map"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "title": "NIL MAP WRITE P…",
+            "text": "Writing to an uninitialized nil map panics the Go process."
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "var counts map[string]int",
+              "",
+              "func Record(id string) {",
+              "  counts[id]++",
+              "}"
+            ],
+            "lang": "go",
+            "file": "tracker.go",
+            "fix_line": 1,
+            "after": "var counts = make(map[string]int)",
+            "note": "Initialize Go maps with make before writing to avoid runtime panics."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Never write to an uninitialized map in Go.",
+            "lesson": "Initialize Go maps with make before writing to them.",
+            "cta": "Follow before the next panic hits prod.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Reading from a nil map in Go returns zero values safely, but writing to one panics instantly. Always initialize maps with make() before setting keys. Have you ever shipped a nil map panic to prod? Follow @prodmanor for daily dev bugs.",
+        "hashtags": [
+          "#golang",
+          "#backend",
+          "#programming",
+          "#codinghumor",
+          "#webdev",
+          "#softwareengineering"
+        ],
+        "cover_text": "NIL MAP PANIC"
+      },
+      "warnings": [],
+      "pitch_msg_id": 461
+    },
+    "2026-12-15-b": {
+      "status": "pitched",
+      "created": "2026-12-15T08:21:27.693070+05:30",
+      "day": "2026-12-15",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-15-b",
+        "title": "The Stalled Goroutine",
+        "monster": "leak",
+        "concept": "Unbuffered channel goroutine leak",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "This slime eats your server memory every time a request times out.",
+        "logline": "A timeout context cancels early, leaving worker goroutines blocked on unbuffered channel sends forever.",
+        "builds_on": "",
+        "topic": "Go goroutine leak: goroutine blocked forever on a channel nobody reads",
+        "tech": "Go",
+        "wake_time": "9:39 AM",
+        "beats": [
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Stalled Goroutine",
+            "sub": "Unbuffered channels block senders forever after timeouts.",
+            "kicker": "GO MEMORY LEAK",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 4.5,
+            "narration": "This slime eats your server memory every time a request times out.",
+            "sfx": [
+              "slurp"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.4,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Memory rises ten megabytes on every timeout!"
+              },
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "dark"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.4
+              }
+            ],
+            "lines": [
+              "func Worker(ctx context.Context) {",
+              "  ch := make(chan int)",
+              "  go func() { ch <- 42 }()",
+              "  select { case <-ch: case <-ctx.Done():",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "highlight": [
+              2,
+              3
+            ],
+            "error": "goroutine stack count steadily increasing (leak)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "When context cancels early, the worker goroutine blocks on send forever.",
+            "sfx": [
+              "glitch"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.4
+              }
+            ],
+            "title": "GOROUTINE LEAK…",
+            "text": "The sender goroutine blocks indefinitely because no receiver exists."
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The goroutine is blocked on an unbuffered send!"
+              },
+              {
+                "who": "leak",
+                "text": "I live here forever."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "func Worker(ctx context.Context) {",
+              "  ch := make(chan int)",
+              "  go func() { ch <- 42 }()",
+              "  select { case <-ch: case <-ctx.Done():",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "fix_line": 2,
+            "after": "  ch := make(chan int, 1)",
+            "note": "Channel buffer size 1 prevents sender goroutines from blocking on cancellation."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Always buffer channel sends when receivers might exit early.",
+            "lesson": "Use buffered channels or context cancellation to prevent goroutine leaks.",
+            "cta": "Save this before your next Go concurrency deploy.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "When a Go request times out via context cancellation, background goroutines writing to unbuffered channels block forever. Adding a buffer size of 1 allows worker goroutines to send without hanging. How do you monitor goroutine leaks? Follow @prodmanor for more.",
+        "hashtags": [
+          "#golang",
+          "#concurrency",
+          "#backend",
+          "#devops",
+          "#webdev",
+          "#softwareengineering"
+        ],
+        "cover_text": "GOROUTINE LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 462
+    },
+    "2026-12-15-c": {
+      "status": "pitched",
+      "created": "2026-12-15T08:21:27.693073+05:30",
+      "day": "2026-12-15",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-15-c",
+        "title": "The Deep Tree Stack",
+        "monster": "caller",
+        "concept": "Iterative list extension over deep trees",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Why does deep JSON nesting break Python servers?",
+        "logline": "A customer uploads a 2000-level deep nested JSON object and crashes Python with a RecursionError.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "2:45 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "sfx": [
+              "ring"
+            ],
+            "time": "2:45 AM",
+            "text": "CALL STACK OVERFLOW",
+            "sub": "RecursionError: maximum recursion…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Deep Tree Stack",
+            "sub": "Why does deep JSON nesting break Python servers?",
+            "kicker": "PYTHON STACK OVERFLOW",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 4.5,
+            "narration": "Deep tree structures cause Python recursion limits to blow up your call stack.",
+            "sfx": [
+              "ring"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "A user uploaded a 2000 level deep nested tree!"
+              },
+              {
+                "who": "caller",
+                "text": "Ring ring... every level opens another call!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "def traverse(node):",
+              "  nodes = [node]",
+              "  for c in node.children: nodes.extend(t",
+              "  return nodes"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "highlight": [
+              3
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "Python caps call stack recursion at 1000 frames by default.",
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "title": "STACK OVERFLOW",
+            "text": "Deep recursion fills Python's call stack and crashes the process."
+          },
+          {
+            "type": "scene",
+            "dur": 4.5,
+            "sfx": [
+              "ring"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "It overflowed the stack at frame one thousand!"
+              },
+              {
+                "who": "caller",
+                "text": "Calling frame one thousand and one..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "def traverse(node):",
+              "  nodes = [node]",
+              "  for c in node.children: nodes.extend(t",
+              "  return nodes"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "fix_line": 3,
+            "after": "  for n in nodes: nodes.extend(n.childre",
+            "note": "Iterate over a growing list instead of recursive function calls."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Iterative loops protect your call stack from deep recursion panics.",
+            "lesson": "Replace deep tree recursion with iterative list extension in Python.",
+            "cta": "Follow before your next nested data payload hits prod.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Python sets a strict recursion limit of 1000 stack frames. Traversing deeply nested production data recursively will crash your worker process. Convert tree walks into iterative list processing to keep your call stack safe. Have you hit RecursionError in prod? Follow @prodmanor for daily dev tips.",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#algorithms",
+          "#webdevelopment",
+          "#codinghumor",
+          "#tech"
+        ],
+        "cover_text": "PYTHON RECURSION ERROR"
+      },
+      "warnings": [],
+      "pitch_msg_id": 463
+    },
+    "2026-12-15-d": {
+      "status": "pitched",
+      "created": "2026-12-15T08:21:27.693076+05:30",
+      "day": "2026-12-15",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-15-d",
+        "title": "The Unanchored Match",
+        "monster": "ollie",
+        "concept": "re.fullmatch complete string validation",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your Python regex validation is letting malicious inputs right through.",
+        "logline": "Junior uses Python's re.match without end anchors, accidentally letting SQL injection payloads pass username validation.",
+        "builds_on": "",
+        "topic": "re.match without anchors accepts 'abc123evil'",
+        "tech": "Python",
+        "wake_time": "5:15 AM",
+        "beats": [
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Unanchored Match",
+            "sub": "re.match ignores unmatched trailing characters.",
+            "kicker": "PYTHON REGEX BUG",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 4.5,
+            "narration": "Your Python regex validation might be letting malicious trailing inputs right through.",
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "How did SQL injection pass our string validation?"
+              },
+              {
+                "who": "ollie",
+                "text": "I matched the front! The rest is extra."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "import re",
+              "",
+              "def validate(name):",
+              "  return bool(re.match(r\"[a-z]+\", name))"
+            ],
+            "lang": "python",
+            "file": "auth.py",
+            "highlight": [
+              4
+            ],
+            "error": "Validation passed for: 'admin; DROP TABLE users;'"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "re match only checks the start of your input string.",
+            "sfx": [
+              "glitch"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "title": "SECURITY VALIDA…",
+            "text": "re.match returns a match if prefix fits, ignoring extra characters."
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "It matched admin and ignored the attack payload!"
+              },
+              {
+                "who": "ollie",
+                "text": "Always off by a few extra characters..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "import re",
+              "",
+              "def validate(name):",
+              "  return bool(re.match(r\"[a-z]+\", name))"
+            ],
+            "lang": "python",
+            "file": "auth.py",
+            "fix_line": 4,
+            "after": "  return bool(re.fullmatch(r\"[a-z]+\", na",
+            "note": "re.fullmatch ensures the pattern matches the entire string end-to-end."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Use re fullmatch to lock down regex validation end to end.",
+            "lesson": "Use re.fullmatch in Python to validate entire string inputs.",
+            "cta": "Save this before your next security audit.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Python's re.match only anchors the beginning of a string! Inputs like 'admin; DROP TABLE users;' will pass string validation if you don't use re.fullmatch. Have you checked your regex validators lately? Follow @prodmanor for daily code fixes.",
+        "hashtags": [
+          "#python",
+          "#cybersecurity",
+          "#appsec",
+          "#backend",
+          "#programming",
+          "#webdev"
+        ],
+        "cover_text": "REGEX SECURITY BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 464
     }
   },
   "telegram": {
@@ -41123,7 +41938,11 @@
       "456": "2026-12-14-a",
       "457": "2026-12-14-b",
       "458": "2026-12-14-c",
-      "459": "2026-12-14-d"
+      "459": "2026-12-14-d",
+      "461": "2026-12-15-a",
+      "462": "2026-12-15-b",
+      "463": "2026-12-15-c",
+      "464": "2026-12-15-d"
     }
   },
   "settings": {
@@ -41428,6 +42247,11 @@
       "note": ""
     },
     "2026-12-14": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    },
+    "2026-12-15": {
       "pitched": true,
       "brain": "gemini",
       "note": ""
