@@ -41718,6 +41718,723 @@
       },
       "warnings": [],
       "pitch_msg_id": 464
+    },
+    "2026-12-16-a": {
+      "status": "pitched",
+      "created": "2026-12-16T15:37:36.100264+05:30",
+      "day": "2026-12-16",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-16-a",
+        "title": "The Zero Impostor",
+        "monster": "null",
+        "concept": "PHP strict string search comparison",
+        "level": "intermediate",
+        "language": "php",
+        "hook": "POV: your admin login breaks when the username starts at character zero.",
+        "logline": "Junior discovers why strpos returning index zero gets treated as false under loose equality.",
+        "builds_on": "",
+        "topic": "PHP strpos returns 0 and == false treats it as not found",
+        "tech": "PHP",
+        "wake_time": "3:52 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "shake": true,
+            "time": "3:52 PM",
+            "text": "3:52 PM - PROD IS DOWN",
+            "sub": "Admin search failing for exact pr…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Zero Impostor",
+            "sub": "When position zero looks like false",
+            "kicker": "PHP LOOSE EQUALITY BUG",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "narration": "A quiet spirit haunts the authorization module.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did admin access fail for admin_user?"
+              },
+              {
+                "who": "null",
+                "text": "I was at index zero... so PHP said goodbye."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "$pos = strpos($user, 'admin');",
+              "if ($pos == false) {",
+              "    deny_access();",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "highlight": [
+              2
+            ],
+            "error": "Access denied for user 'admin_user'"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.5
+              }
+            ],
+            "title": "Loose Check Fai…",
+            "text": "Integer 0 evaluated to boolean false"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "narration": "In PHP, loose double equals converts zero into false.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Loose equality turns position zero into missing."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "$pos = strpos($user, 'admin');",
+              "if ($pos == false) {",
+              "    deny_access();",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "fix_line": 2,
+            "after": "if ($pos === false) {",
+            "note": "Use strict comparison === false because index 0 is falsy."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Always check strpos with strict equality === or !== false.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "NO MORE ZERO FAILS"
+          }
+        ],
+        "caption": "PHP's strpos returning 0 means the substring was found right at the start! But double-equals treats 0 as false, triggering your fallback path. Always use strict inequality !== false or str_contains() in modern PHP. Have you shipped this exact bug? Tag a PHP dev and follow @prodmanor!",
+        "hashtags": [
+          "#php",
+          "#backend",
+          "#webdev",
+          "#programming",
+          "#codinghumor",
+          "#prodmanor",
+          "#devops"
+        ],
+        "cover_text": "PHP ZERO BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 466
+    },
+    "2026-12-16-b": {
+      "status": "pitched",
+      "created": "2026-12-16T15:37:36.100282+05:30",
+      "day": "2026-12-16",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-16-b",
+        "title": "All Or Nothing",
+        "monster": "twins",
+        "concept": "Promise resolution under partial failure",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "One failed API call will destroy all your parallel data.",
+        "logline": "Fork & Join show Junior how Promise.all discards successful API responses when a single call rejects.",
+        "builds_on": "",
+        "topic": "Promise.all drops every result when one request fails",
+        "tech": "JavaScript",
+        "wake_time": "2:20 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "shake": true,
+            "time": "2:20 AM",
+            "text": "2:20 AM - PROD IS DOWN",
+            "sub": "Dashboard failing completely on s…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "All Or Nothing",
+            "sub": "When one reject kills five successes",
+            "kicker": "PARALLEL ASYNC BUG",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "narration": "Twin gremlins block the user dashboard load.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "The avatar call threw a four-oh-four!"
+              },
+              {
+                "who": "junior",
+                "text": "Where did the user data go?"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "const results = await Promise.all([",
+              "  fetchUser(),",
+              "  fetchAvatar(),",
+              "  fetchBadge()",
+              "]);"
+            ],
+            "lang": "javascript",
+            "file": "dashboard.js",
+            "highlight": [
+              1
+            ],
+            "error": "UnhandledPromiseRejection: HTTP 404"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.5
+              }
+            ],
+            "title": "Batch Rejected",
+            "text": "Promise.all fail-fast behavior aborted all results"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "narration": "Promise.all rejects immediately if any promise fails.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "expr_to": "scared",
+                "expr_at": 0.4
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "If one drops, we throw them all out!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "const results = await Promise.all([",
+              "  fetchUser(),",
+              "  fetchAvatar(),",
+              "  fetchBadge()",
+              "]);"
+            ],
+            "lang": "javascript",
+            "file": "dashboard.js",
+            "fix_line": 1,
+            "after": "const results = await Promise.allSettled",
+            "note": "Promise.allSettled preserves fulfillment states for every promise."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Use Promise.allSettled when partial failure is acceptable.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "caller",
+            "kicker": "PRESERVE YOUR DATA"
+          }
+        ],
+        "caption": "Promise.all is fail-fast: if a single request rejects, the entire returned promise rejects immediately and throws away your successful responses! Swap to Promise.allSettled to handle partial failures gracefully. Has Promise.all ever nuked your UI? Let us know below and follow @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#typescript",
+          "#webdev",
+          "#frontend",
+          "#async",
+          "#prodmanor",
+          "#coding"
+        ],
+        "cover_text": "PROMISE ALL TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 467
+    },
+    "2026-12-16-c": {
+      "status": "pitched",
+      "created": "2026-12-16T15:37:36.100286+05:30",
+      "day": "2026-12-16",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-16-c",
+        "title": "The Infinite Stringify",
+        "monster": "caller",
+        "concept": "JSON circular structure serialization",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Why does stringifying a user object trigger a stack overflow?",
+        "logline": "The Caller creates an infinite serialization loop when user objects reference each other bidirectionally.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "10:49 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "shake": true,
+            "time": "10:49 AM",
+            "text": "10:49 AM - PROD IS DOWN",
+            "sub": "Session store crashing on user pa…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Infinite Stringify",
+            "sub": "Circular references crash stringify",
+            "kicker": "SERIALIZATION RECURSION B…",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "narration": "A ringing phone echoes through the backend logs.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "User points to profile, profile points to user!"
+              },
+              {
+                "who": "junior",
+                "text": "And JSON stringify rang itself forever!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "user.profile = profile;",
+              "profile.user = user;",
+              "const json = JSON.stringify(user);"
+            ],
+            "lang": "javascript",
+            "file": "session.js",
+            "highlight": [
+              3
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.5
+              }
+            ],
+            "title": "Circular Struct…",
+            "text": "JSON.stringify cannot serialize bidirectional references"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "narration": "JSON cannot represent objects that reference themselves in a loop.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "expr_to": "scared",
+                "expr_at": 0.3
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Break the circle before dialing stringify."
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "user.profile = profile;",
+              "profile.user = user;",
+              "const json = JSON.stringify(user);"
+            ],
+            "lang": "javascript",
+            "file": "session.js",
+            "fix_line": 2,
+            "after": "delete profile.user;",
+            "note": "Remove back-references before serializing objects to JSON."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Remove circular back-references before serializing to JSON.",
+            "cta": "Follow before the next one wakes up.",
+            "next_monster": "ollie",
+            "kicker": "BREAK THE LOOP"
+          }
+        ],
+        "caption": "JSON.stringify walks object trees recursively. If Object A references Object B and Object B points back to Object A, stringify throws a TypeError instantly! Clean up back-references or pass a custom replacer function. What's the weirdest JSON bug you've shipped? Drop a comment and follow @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#programming",
+          "#bugs",
+          "#prodmanor",
+          "#code"
+        ],
+        "cover_text": "CIRCULAR JSON BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 468
+    },
+    "2026-12-16-d": {
+      "status": "pitched",
+      "created": "2026-12-16T15:37:36.100290+05:30",
+      "day": "2026-12-16",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-16-d",
+        "title": "The Missing Page",
+        "monster": "ollie",
+        "concept": "Ceiling division for page calculation",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Your pagination formula is silently dropping the last page of data.",
+        "logline": "Ollie One-Off shows Junior how Math.floor drops remaining items on the final pagination page.",
+        "builds_on": "",
+        "topic": "total pages computed with integer division misses the last page",
+        "tech": "JavaScript",
+        "wake_time": "5:09 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "shake": true,
+            "time": "5:09 AM",
+            "text": "5:09 AM - PROD IS DOWN",
+            "sub": "Customers missing last 5 items in…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Missing Page",
+            "sub": "Truncated division drops the remainder",
+            "kicker": "PAGINATION OFF-BY-ONE",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "narration": "A polite neighbor counts pages from the shadows.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Fifty-five items, ten per page... five pages total!"
+              },
+              {
+                "who": "junior",
+                "text": "What happened to the remaining five items?"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "const total = 55;",
+              "const size = 10;",
+              "const pages = Math.floor(total / size);"
+            ],
+            "lang": "javascript",
+            "file": "pagination.js",
+            "highlight": [
+              3
+            ],
+            "error": "Symptom: 5 items truncated from last page"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "title": "Page Truncated",
+            "text": "55 / 10 rounded down to 5 instead of 6"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "narration": "Math.floor rounds down, discarding the remaining page.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "expr_to": "scared",
+                "expr_at": 0.4
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Floor rounds down, so five items got left behind!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7
+              }
+            ],
+            "lines": [
+              "const total = 55;",
+              "const size = 10;",
+              "const pages = Math.floor(total / size);"
+            ],
+            "lang": "javascript",
+            "file": "pagination.js",
+            "fix_line": 3,
+            "after": "const pages = Math.ceil(total / size);",
+            "note": "Math.ceil rounds up so leftover items get their own page."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Use Math.ceil for page counts so remainders get a page.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "null",
+            "kicker": "COUNT EVERY ITEM"
+          }
+        ],
+        "caption": "When computing total pages, division with truncation (like Math.floor or integer division) ignores remaining items whenever total is not evenly divisible by page size. Use Math.ceil to give those leftover items page 6! Ever lost rows to integer division? Comment below and follow @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#math",
+          "#fullstack",
+          "#webdevelopment",
+          "#codinglife",
+          "#prodmanor",
+          "#softwareengineering"
+        ],
+        "cover_text": "PAGINATION BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 469
     }
   },
   "telegram": {
@@ -41942,7 +42659,11 @@
       "461": "2026-12-15-a",
       "462": "2026-12-15-b",
       "463": "2026-12-15-c",
-      "464": "2026-12-15-d"
+      "464": "2026-12-15-d",
+      "466": "2026-12-16-a",
+      "467": "2026-12-16-b",
+      "468": "2026-12-16-c",
+      "469": "2026-12-16-d"
     }
   },
   "settings": {
@@ -42256,7 +42977,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-16": {}
+    "2026-12-16": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
