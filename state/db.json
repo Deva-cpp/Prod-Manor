@@ -42435,6 +42435,664 @@
       },
       "warnings": [],
       "pitch_msg_id": 469
+    },
+    "2026-12-17-a": {
+      "status": "pitched",
+      "created": "2026-12-17T13:09:37.346786+05:30",
+      "day": "2026-12-17",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-17-a",
+        "title": "The Growing Request",
+        "monster": "leak",
+        "concept": "EventEmitter per-request leaks",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: every API request makes your server slightly slower.",
+        "logline": "Junior registers an event listener inside an Express route, causing Node.js to leak memory until the process crashes.",
+        "builds_on": "",
+        "topic": "EventEmitter listener added per request: MaxListenersExceededWarning",
+        "tech": "Node.js",
+        "wake_time": "4:31 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Four thirty-one A M. Memory is climbing.",
+            "time": "4:31 AM",
+            "text": "PROD IS DOWN",
+            "sub": "PagerDuty · Severity 1"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Growing Request",
+            "sub": "POV: every API request makes your server slightly slower.",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.1,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why does memory jump on every request?"
+              },
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Each HTTP request attaches a new permanent listener to the emitter.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.15,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "app.get('/order', (req, res) => {",
+              "  events.on('shipped', (d) => {",
+              "    res.write(d);",
+              "  });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 shipped listeners added."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.6
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Old listeners never get cleaned up!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.9,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "app.get('/order', (req, res) => {",
+              "  events.on('shipped', (d) => {",
+              "    res.write(d);",
+              "  });",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  events.once('shipped', (d) => {",
+            "note": "events.once automatically removes the listener after it fires."
+          },
+          {
+            "type": "outro",
+            "dur": 3.8,
+            "narration": "Use once or clean up your listeners manually.",
+            "lesson": "",
+            "cta": "Follow before the next bug wakes up",
+            "next_monster": "null"
+          }
+        ],
+        "caption": "Attaching EventEmitter listeners inside Express or Next.js route handlers is a classic memory leak. Every request adds another callback that stays in memory forever. Use `.once()` or unregister on response completion! Have you seen this warning in production? Drop a comment below. @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#backend",
+          "#webdev",
+          "#programming",
+          "#codinghumor",
+          "#expressjs"
+        ],
+        "cover_text": "NODE MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 471
+    },
+    "2026-12-17-b": {
+      "status": "pitched",
+      "created": "2026-12-17T13:09:37.346806+05:30",
+      "day": "2026-12-17",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-17-b",
+        "title": "Room Zero Missing",
+        "monster": "null",
+        "concept": "PHP strpos strict equality",
+        "level": "intermediate",
+        "language": "php",
+        "hook": "This ghost turns position zero into complete nothingness.",
+        "logline": "Junior's PHP auth check fails for admin URLs starting at position zero because loose equality treats index 0 as false.",
+        "builds_on": "",
+        "topic": "PHP strpos returns 0 and == false treats it as not found",
+        "tech": "PHP",
+        "wake_time": "1:26 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "One twenty-six A M. Admin accounts locked.",
+            "time": "1:26 AM",
+            "text": "PROD IS DOWN",
+            "sub": "PagerDuty · Severity 1"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "Room Zero Missing",
+            "sub": "This ghost turns position zero into complete nothingness.",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The route starts with admin! Why deny it?"
+              },
+              {
+                "who": "null",
+                "text": "I am index zero... so I am false."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "When strpos finds a match at index zero, loose equality coercion evaluates zero as false.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.15,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "$pos = strpos($url, 'admin');",
+              "if ($pos == false) {",
+              "    return 'Access Denied';",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "highlight": [
+              2
+            ],
+            "error": "strpos returns int(0), but (0 == false) evaluates to true."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Position zero got treated as missing!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "dark"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "$pos = strpos($url, 'admin');",
+              "if ($pos == false) {",
+              "    return 'Access Denied';",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "fix_line": 2,
+            "after": "if ($pos === false) {",
+            "note": "Strict comparison checking type and value prevents index zero from coercing to false."
+          },
+          {
+            "type": "outro",
+            "dur": 3.8,
+            "narration": "Always use strict equality when checking substring positions.",
+            "lesson": "",
+            "cta": "Follow before the next bug wakes up",
+            "next_monster": "caller"
+          }
+        ],
+        "caption": "In PHP, `strpos()` returns `0` when a match occurs at the very start of a string. If you check with `== false`, PHP's loose type coercion treats `0` as `false`, causing logic bugs! Always use `=== false` or `str_contains()`. What's the weirdest type coercion bug you've shipped? Tell us below! @prodmanor",
+        "hashtags": [
+          "#php",
+          "#backend",
+          "#webdeveloper",
+          "#codingbugs",
+          "#softwareengineering",
+          "#devhumor",
+          "#php8"
+        ],
+        "cover_text": "PHP ZERO BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 472
+    },
+    "2026-12-17-c": {
+      "status": "pitched",
+      "created": "2026-12-17T13:09:37.346812+05:30",
+      "day": "2026-12-17",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-17-c",
+        "title": "The Twin Collision",
+        "monster": "twins",
+        "concept": "Go concurrent map access protection",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "Why does concurrent traffic instantly crash your Go app?",
+        "logline": "Gremlin twins Fork and Join write to a Go map from separate goroutines at the same millisecond, triggering a unrecoverable fatal runtime error.",
+        "builds_on": "",
+        "topic": "Go goroutines write the same map: concurrent map writes fatal error",
+        "tech": "Go",
+        "wake_time": "9:27 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Nine twenty-seven P M. Production process down.",
+            "time": "9:27 PM",
+            "text": "PROD IS DOWN",
+            "sub": "PagerDuty · Severity 1"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Twin Collision",
+            "sub": "Why does concurrent traffic instantly crash your Go app?",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "We are updating stats at the exact same microsecond!"
+              },
+              {
+                "who": "junior",
+                "text": "Wait! Maps in Go are not concurrency safe!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Standard Go maps cannot handle concurrent reads and writes without synchronization.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.15,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "func track(m map[string]int, k string) {",
+              "    go func() { m[k]++ }()",
+              "    go func() { m[k]++ }()",
+              "}"
+            ],
+            "lang": "go",
+            "file": "tracker.go",
+            "highlight": [
+              2,
+              3
+            ],
+            "error": "fatal error: concurrent map writes"
+          },
+          {
+            "type": "crash",
+            "dur": 3.2,
+            "title": "CRASH!",
+            "text": "Uncaught Error"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "func track(m map[string]int, k string) {",
+              "    go func() { m[k]++ }()",
+              "    go func() { m[k]++ }()",
+              "}"
+            ],
+            "lang": "go",
+            "file": "tracker.go",
+            "fix_line": 2,
+            "after": "    go func() { mu.Lock(); m[k]++; mu.Un",
+            "note": "Locking with a sync.Mutex protects shared map memory from concurrent writes."
+          },
+          {
+            "type": "outro",
+            "dur": 3.8,
+            "narration": "Never let multiple goroutines write to a standard map concurrently.",
+            "lesson": "",
+            "cta": "Follow before the next bug wakes up",
+            "next_monster": "null"
+          }
+        ],
+        "caption": "In Go, writing to a map simultaneously from multiple goroutines causes a non-recoverable runtime panic: `fatal error: concurrent map writes`. You cannot catch this with `recover()`! Always protect map access with `sync.Mutex` or use `sync.Map`. Have you ran into this under high traffic? Let us know! @prodmanor",
+        "hashtags": [
+          "#golang",
+          "#backend",
+          "#concurrency",
+          "#goroutines",
+          "#goprogramming",
+          "#devlife",
+          "#systemdesign"
+        ],
+        "cover_text": "GO MAP CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 473
+    },
+    "2026-12-17-d": {
+      "status": "pitched",
+      "created": "2026-12-17T13:09:37.346816+05:30",
+      "day": "2026-12-17",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-17-d",
+        "title": "The Stacked Tree",
+        "monster": "caller",
+        "concept": "Iterative stack tree traversal",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your clean recursive tree parser will crash at scale.",
+        "logline": "The Caller stacks recursive calls higher and higher on a deep tree until Python hits its maximum recursion limit.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "7:18 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Seven eighteen A M. Stack frame overflowed.",
+            "time": "7:18 AM",
+            "text": "PROD IS DOWN",
+            "sub": "PagerDuty · Severity 1"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Stacked Tree",
+            "sub": "Your clean recursive tree parser will crash at scale.",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The tree structure is thousands of levels deep!"
+              },
+              {
+                "who": "caller",
+                "text": "Every level opens another phone call!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Python defaults to a maximum recursion depth limit of one thousand frames.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.15,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "def walk(root):",
+              "    stack = [root]",
+              "    for n in root.children: walk(n)"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "highlight": [
+              3
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded in comparison"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The call stack collapsed under production scale!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "dark"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "def walk(root):",
+              "    stack = [root]",
+              "    for n in root.children: walk(n)"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "fix_line": 3,
+            "after": "    for n in stack: stack.extend(n.child",
+            "note": "Iterating over an explicit heap stack avoids call stack exhaustion."
+          },
+          {
+            "type": "outro",
+            "dur": 3.8,
+            "narration": "Use explicit heap loops instead of call-stack recursion for deep trees.",
+            "lesson": "",
+            "cta": "Follow before the next bug wakes up",
+            "next_monster": "null"
+          }
+        ],
+        "caption": "Recursion in Python looks clean on small test datasets, but in production, deeply nested JSON or hierarchy trees trigger `RecursionError: maximum recursion depth exceeded`. Swap your recursive call stack for an explicit iterative list stack! Do you prefer recursion or loops? Share your thoughts! @prodmanor",
+        "hashtags": [
+          "#python",
+          "#algorithms",
+          "#backend",
+          "#datascience",
+          "#coding",
+          "#softwareengineering",
+          "#pythoncode"
+        ],
+        "cover_text": "PYTHON STACK OVERFLOW"
+      },
+      "warnings": [],
+      "pitch_msg_id": 474
     }
   },
   "telegram": {
@@ -42663,7 +43321,11 @@
       "466": "2026-12-16-a",
       "467": "2026-12-16-b",
       "468": "2026-12-16-c",
-      "469": "2026-12-16-d"
+      "469": "2026-12-16-d",
+      "471": "2026-12-17-a",
+      "472": "2026-12-17-b",
+      "473": "2026-12-17-c",
+      "474": "2026-12-17-d"
     }
   },
   "settings": {
@@ -42982,7 +43644,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-17": {}
+    "2026-12-17": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
