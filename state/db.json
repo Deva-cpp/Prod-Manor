@@ -43815,6 +43815,718 @@
       },
       "warnings": [],
       "pitch_msg_id": 479
+    },
+    "2026-12-19-a": {
+      "status": "pitched",
+      "created": "2026-12-19T08:04:36.455173+05:30",
+      "day": "2026-12-19",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-19-a",
+        "title": "The Instant Retry Storm",
+        "monster": "caller",
+        "concept": "API retry storm mitigation with exponential backoff delay",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: your payment gateway fell over and your code made it ten times worse.",
+        "logline": "Junior's infinite retry loop without delay turns an API outage into a full-scale self-DDoS storm.",
+        "builds_on": "",
+        "topic": "retry loop without backoff hammers a failing API (retry storm)",
+        "tech": "Python",
+        "wake_time": "10:34 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Ten thirty four P M. The payment service blinked, and Junior unleashed the storm.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "10:34 PM",
+            "text": "ALERT: API DOWN",
+            "sub": "50,000 retries per second"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Instant Retry Storm",
+            "sub": "When retries turn into a self DDoS",
+            "kicker": "Python API Client",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "sfx": [
+              "ring"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.1,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is our client firing continuous requests?!"
+              },
+              {
+                "who": "caller",
+                "text": "If at first you fail, call again instantly!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "A tight try except loop with no delay hammers the server until rate limits trigger.",
+            "lines": [
+              "from requests import get",
+              "def fetch(url):",
+              "    while True:",
+              "        try:",
+              "            return get(url)",
+              "        except Exception: pass"
+            ],
+            "lang": "python",
+            "file": "api_client.py",
+            "highlight": [
+              3,
+              6
+            ],
+            "error": "HTTP 503 Service Unavailable: Too Many Requests (Rate limit hit)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "title": "503 SERVICE UNA…",
+            "text": "Server crushed under 50,000 unthrottled retries per second."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.1,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "I can dial five thousand times a second!"
+              },
+              {
+                "who": "junior",
+                "text": "Give the server time to recover!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Add backoff delay between attempts so failing services can breathe.",
+            "sfx": [
+              "ding"
+            ],
+            "lines": [
+              "from requests import get",
+              "def fetch(url):",
+              "    while True:",
+              "        try:",
+              "            return get(url)",
+              "        except Exception: pass"
+            ],
+            "lang": "python",
+            "file": "api_client.py",
+            "fix_line": 6,
+            "after": "        except Exception: time.sleep(1)",
+            "note": "Backoff delays retries so failing servers can recover cleanly."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never retry in a tight loop without backoff delay.",
+            "cta": "Follow before the next outage wakes you up.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "When an external API goes down, a naive retry loop turns your client into a DDoS machine. Without backoff delay, thousands of instant retries lock up the remote server and trigger aggressive rate limits. Always add exponential backoff with jitter to give failing APIs room to recover. Have you ever accidentally self-DDoS'd a service? Drop a comment below and tag @prodmanor!",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#api",
+          "#devops",
+          "#codinghumor",
+          "#softwareengineering",
+          "#prodmanor"
+        ],
+        "cover_text": "RETRY STORM"
+      },
+      "warnings": [],
+      "pitch_msg_id": 481
+    },
+    "2026-12-19-b": {
+      "status": "pitched",
+      "created": "2026-12-19T08:04:36.455196+05:30",
+      "day": "2026-12-19",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-19-b",
+        "title": "The Listener Leak",
+        "monster": "leak",
+        "concept": "Node.js EventEmitter request handler memory leaks",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This slime eats your server's memory every single request.",
+        "logline": "Attaching EventEmitter listeners inside Express route handlers causes node RAM to expand endlessly.",
+        "builds_on": "",
+        "topic": "EventEmitter listener added per request: MaxListenersExceededWarning",
+        "tech": "Node.js",
+        "wake_time": "11:45 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Eleven forty five A M. The Node server process is quietly swelling up.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "11:45 AM",
+            "text": "WARN: MEMORY LEAK",
+            "sub": "MaxListenersExceededWarning"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Listener Leak",
+            "sub": "Adding event listeners inside request handlers",
+            "kicker": "Node.js Express",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "sfx": [
+              "slurp"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is node using three gigabytes of RAM?"
+              },
+              {
+                "who": "leak",
+                "text": "Every request gives me another listener..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Calling emitter.on inside a request handler registers a new callback on every single hit.",
+            "lines": [
+              "app.get('/user', (req, res) => {",
+              "  emitter.on('data', (d) => {",
+              "    res.send(d);",
+              "  });",
+              "  emitter.emit('data', 'ok');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "(node:1204) MaxListenersExceededWarning: 11 data listeners added to [EventEmitter]"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "title": "MAX LISTENERS E…",
+            "text": "Memory footprint ballooned from uncleaned event handlers."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.6,
+                "action": "grow",
+                "expr_to": "scared",
+                "expr_at": 0.6
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "...more listeners?"
+              },
+              {
+                "who": "junior",
+                "text": "Use once so it removes itself!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Switch to emitter.once so the listener unbinds immediately after firing.",
+            "sfx": [
+              "ding"
+            ],
+            "lines": [
+              "app.get('/user', (req, res) => {",
+              "  emitter.on('data', (d) => {",
+              "    res.send(d);",
+              "  });",
+              "  emitter.emit('data', 'ok');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  emitter.once('data', (d) => {",
+            "note": "emitter.once auto-removes the listener after firing once."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never bind persistent event listeners inside request handlers.",
+            "cta": "Save this before your next Node deploy.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Registering an EventEmitter listener inside an Express request handler adds a new function reference every time a user hits the endpoint. Node.js eventually throws a MaxListenersExceededWarning as RAM slowly leaks away. Replace .on with .once or register handlers globally at startup. What is the sneakiest memory leak you have caught in Node? Let us know and tag @prodmanor!",
+        "hashtags": [
+          "#nodejs",
+          "#javascript",
+          "#expressjs",
+          "#webdev",
+          "#memoryleak",
+          "#programming",
+          "#prodmanor"
+        ],
+        "cover_text": "LISTENER LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 482
+    },
+    "2026-12-19-c": {
+      "status": "pitched",
+      "created": "2026-12-19T08:04:36.455200+05:30",
+      "day": "2026-12-19",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-19-c",
+        "title": "The Precision Robbery",
+        "monster": "ollie",
+        "concept": "JSON float64 64-bit integer precision loss",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Why did customer 9007199254740993 get the wrong invoice?",
+        "logline": "JavaScript double-precision floats silently round 64-bit database IDs parsed from JSON numbers.",
+        "builds_on": "",
+        "topic": "64-bit IDs from the API lose precision in JSON.parse",
+        "tech": "JavaScript",
+        "wake_time": "9:51 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Nine fifty one P M. A customer account fetched data for someone else.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "9:51 PM",
+            "text": "ALERT: WRONG RECORD",
+            "sub": "ID ...993 mutated to ...992"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Precision Robbery",
+            "sub": "64-bit integers truncated by JavaScript numbers",
+            "kicker": "JavaScript JSON",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.1
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The database queried ID ending in two, not three!"
+              },
+              {
+                "who": "ollie",
+                "text": "I shaved off just one digit. Neighborly favor."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "JSON.parse converts unquoted numbers into double-precision floats, rounding large IDs.",
+            "lines": [
+              "const s = '{\"id\":9007199254740993}';",
+              "const data = JSON.parse(s);",
+              "await db.findUser(data.id);"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "highlight": [
+              1,
+              2
+            ],
+            "error": "Query executed: SELECT * FROM users WHERE id = 9007199254740992"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "title": "PRECISION CORRU…",
+            "text": "Number exceeds MAX_SAFE_INTEGER (2^53 - 1) and loses precision."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92,
+                "scale": 1.1,
+                "to": {
+                  "x": 0.75,
+                  "scale": 1.1
+                },
+                "expr_to": "scared",
+                "expr_at": 0.6
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "It was off by only one!"
+              },
+              {
+                "who": "junior",
+                "text": "64-bit IDs must be strings in JSON!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Pass big integers as strings so JSON.parse keeps every digit exact.",
+            "sfx": [
+              "ding"
+            ],
+            "lines": [
+              "const s = '{\"id\":9007199254740993}';",
+              "const data = JSON.parse(s);",
+              "await db.findUser(data.id);"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "fix_line": 1,
+            "after": "const s = '{\"id\":\"9007199254740993\"}';",
+            "note": "String quotes preserve exact 64-bit database keys in JSON."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Always send 64-bit database IDs as strings in JSON APIs.",
+            "cta": "Share this with your backend team.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "JavaScript numbers use IEEE 754 double-precision floats, which only accurately represent integers up to 2^53 - 1 (9007199254740991). When APIs return 64-bit database IDs as raw numbers, JSON.parse silently rounds the last digits, mutating your primary keys! Always pass big integers as strings. Has a precision bug ever corrupted your database data? Comment below and follow @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#fullstack",
+          "#json",
+          "#webdev",
+          "#bugs",
+          "#codehumor",
+          "#prodmanor"
+        ],
+        "cover_text": "JSON PRECISION"
+      },
+      "warnings": [],
+      "pitch_msg_id": 483
+    },
+    "2026-12-19-d": {
+      "status": "pitched",
+      "created": "2026-12-19T08:04:36.455202+05:30",
+      "day": "2026-12-19",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-19-d",
+        "title": "The Zero Impostor",
+        "monster": "null",
+        "concept": "PHP strpos loose type comparison index zero",
+        "level": "intermediate",
+        "language": "php",
+        "hook": "This single equals sign cost a dev team their entire weekend.",
+        "logline": "PHP strpos returning position 0 evaluates to false under double equals comparison.",
+        "builds_on": "",
+        "topic": "PHP strpos returns 0 and == false treats it as not found",
+        "tech": "PHP",
+        "wake_time": "1:20 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "One twenty P M. The admin portal rejected every authorized request.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "1:20 PM",
+            "text": "SECURITY ALERT",
+            "sub": "Admin route locked out"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Zero Impostor",
+            "sub": "Why strpos at position zero breaks loose equality",
+            "kicker": "PHP Standard Library",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "sfx": [
+              "whoosh"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did slash admin get marked missing?!"
+              },
+              {
+                "who": "null",
+                "text": "Position zero feels just like false to me..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "strpos returns integer zero for matches at index zero, which double equals treats as false.",
+            "lines": [
+              "$path = \"/admin/users\";",
+              "$pos = strpos($path, \"/admin\");",
+              "if ($pos == false) {",
+              "    deny_access();",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "highlight": [
+              2,
+              3
+            ],
+            "error": "strpos returned int(0). Evaluation: (0 == false) is TRUE. Access Denied."
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "title": "FALSE LOCKOUT",
+            "text": "Sub-string found at start (0), but 0 == false evaluated to TRUE."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.7
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "I was at index zero, so I vanished."
+              },
+              {
+                "who": "junior",
+                "text": "Use triple equals to check false!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use strict triple equals comparison so integer zero is never confused with false.",
+            "sfx": [
+              "ding"
+            ],
+            "lines": [
+              "$path = \"/admin/users\";",
+              "$pos = strpos($path, \"/admin\");",
+              "if ($pos == false) {",
+              "    deny_access();",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "fix_line": 3,
+            "after": "if ($pos === false) {",
+            "note": "Strict comparison !== false prevents integer 0 from being treated as boolean false."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never use loose equality with functions that return zero on success.",
+            "cta": "Follow before the next bug takes down prod.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In PHP, strpos returns the integer 0 when a substring is found at the very start of a string. Because double equals performs type coercion, 0 == false evaluates to true, making your code think the string was not found at all! Always use strict comparison !== false or str_contains(). What PHP type coercion quirk has hurt you the most? Share your stories with @prodmanor!",
+        "hashtags": [
+          "#php",
+          "#backend",
+          "#laravel",
+          "#webdev",
+          "#programminghumor",
+          "#codefail",
+          "#prodmanor"
+        ],
+        "cover_text": "PHP STRPOS TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 484
     }
   },
   "telegram": {
@@ -44051,7 +44763,11 @@
       "476": "2026-12-18-a",
       "477": "2026-12-18-b",
       "478": "2026-12-18-c",
-      "479": "2026-12-18-d"
+      "479": "2026-12-18-d",
+      "481": "2026-12-19-a",
+      "482": "2026-12-19-b",
+      "483": "2026-12-19-c",
+      "484": "2026-12-19-d"
     }
   },
   "settings": {
@@ -44380,7 +45096,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-19": {}
+    "2026-12-19": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
