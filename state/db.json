@@ -44527,6 +44527,832 @@
       },
       "warnings": [],
       "pitch_msg_id": 484
+    },
+    "2026-12-20-a": {
+      "status": "pitched",
+      "created": "2026-12-20T11:13:39.006526+05:30",
+      "day": "2026-12-20",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-20-a",
+        "title": "The Self Calling Object",
+        "monster": "caller",
+        "concept": "WeakSet replacer for circular JSON serialization",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This rotary phone will crash your node API just by calling itself.",
+        "logline": "Junior tries to stringify a user object containing a circular reference, causing Node to throw a fatal TypeError.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "10:31 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Ten thirty one A M. Production crashes on profile load.",
+            "sfx": [
+              "pager"
+            ],
+            "shake": true,
+            "time": "10:31 AM",
+            "text": "PROD IS DOWN",
+            "sub": "API server crashing on profile re…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "narration": "The Self Calling Object.",
+            "text": "The Self Calling Object",
+            "sub": "When serializing a circular graph destroys the server",
+            "kicker": "PROD MANOR #101",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "sfx": [
+              "ring"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 3
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "I called myself, so I called myself back!"
+              },
+              {
+                "who": "junior",
+                "text": "Wait, the user points to their own organization?!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "JSON stringify hits a circular reference and throws a fatal error.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "function send(data) {",
+              "  return JSON.stringify(data);",
+              "}",
+              "const user = { id: 1 };",
+              "user.self = user;",
+              "send(user);"
+            ],
+            "lang": "javascript",
+            "file": "user-api.js",
+            "highlight": [
+              2,
+              5
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 5
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "title": "TYPE ERROR",
+            "text": "Converting circular structure to JSON"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "copies": 1
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "You need to filter seen objects, dear boy."
+              },
+              {
+                "who": "junior",
+                "text": "A WeakSet replacer breaks the infinite loop!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Pass a replacer function to omit repeated object references.",
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "function send(data) {",
+              "  return JSON.stringify(data);",
+              "}",
+              "const user = { id: 1 };",
+              "user.self = user;",
+              "send(user);"
+            ],
+            "lang": "javascript",
+            "file": "user-api.js",
+            "fix_line": 2,
+            "after": "  return JSON.stringify(data, omit);",
+            "note": "Pass a replacer function with a WeakSet to skip circular back-references."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never JSON.stringify unknown objects without handling circular references.",
+            "cta": "Follow @prodmanor before the next bug wakes up.",
+            "next_monster": "null",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "JSON.stringify throws a fatal TypeError whenever an object contains a circular reference to itself. When working with complex ORM entities or parent-child structures in Express or Node, use a custom replacer function powered by a WeakSet to detect and prune cyclic branches before serializing.\n\nHave you ever crashed production with a circular reference? Mention @prodmanor with your horror story!",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#programming",
+          "#backend",
+          "#codinghumor",
+          "#fullstack"
+        ],
+        "cover_text": "CIRCULAR STRUCTURE CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 486
+    },
+    "2026-12-20-b": {
+      "status": "pitched",
+      "created": "2026-12-20T11:13:39.006546+05:30",
+      "day": "2026-12-20",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-20-b",
+        "title": "The Fake Type",
+        "monster": "null",
+        "concept": "runtime schema validation over type assertions",
+        "level": "intermediate",
+        "language": "typescript",
+        "hook": "POV: you used type assertion on API JSON and prod crashed.",
+        "logline": "Junior casts incoming API JSON using 'as User', but missing fields cause a runtime null pointer crash.",
+        "builds_on": "",
+        "topic": "TypeScript 'as User' cast trusts unvalidated API JSON",
+        "tech": "TypeScript",
+        "wake_time": "12:58 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Twelve fifty eight P M. User dashboard white-screened.",
+            "sfx": [
+              "pager"
+            ],
+            "shake": true,
+            "time": "12:58 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Uncaught TypeError: Cannot read p…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "narration": "The Fake Type.",
+            "text": "The Fake Type",
+            "sub": "Type assertions cannot stop runtime missing data",
+            "kicker": "PROD MANOR #102",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Your type said I existed... but I'm not here."
+              },
+              {
+                "who": "junior",
+                "text": "TypeScript passed at compile time!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Type assertions lie to the compiler when the API returns missing data.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "interface User { name: string; }",
+              "async function load(req: Request) {",
+              "  const data = await req.json();",
+              "  const u = data as User;",
+              "  return u.name.toUpperCase();",
+              "}"
+            ],
+            "lang": "typescript",
+            "file": "profile.ts",
+            "highlight": [
+              4,
+              5
+            ],
+            "error": "TypeError: Cannot read properties of undefined (reading 'toUpperCase')"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "title": "RUNTIME CRASH",
+            "text": "Cannot read properties of undefined"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Validate me with Zod before reading my properties!"
+              },
+              {
+                "who": "junior",
+                "text": "Runtime schema parsing guarantees the shape!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Parse incoming network data with Zod runtime validation instead of casting.",
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "interface User { name: string; }",
+              "async function load(req: Request) {",
+              "  const data = await req.json();",
+              "  const u = data as User;",
+              "  return u.name.toUpperCase();",
+              "}"
+            ],
+            "lang": "typescript",
+            "file": "profile.ts",
+            "fix_line": 4,
+            "after": "  const u = UserSchema.parse(data);",
+            "note": "TypeScript types are erased at runtime. Parse network payloads with Zod."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never trust external JSON with type assertions; validate at the boundary.",
+            "cta": "Save this before your next deploy with @prodmanor.",
+            "next_monster": "twins",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "TypeScript type assertions (`as User`) completely vanish when compiled to JavaScript. If an external API returns null, undefined, or missing fields, your app will crash at runtime with a classic TypeError. Always use runtime validation like Zod schema parsing at the network boundary.\n\nDo you still use type assertions for API responses? Let @prodmanor know in the comments!",
+        "hashtags": [
+          "#typescript",
+          "#webdev",
+          "#frontend",
+          "#zod",
+          "#javascript",
+          "#programming",
+          "#softwareengineering"
+        ],
+        "cover_text": "TYPESCRIPT IS LYING"
+      },
+      "warnings": [],
+      "pitch_msg_id": 487
+    },
+    "2026-12-20-c": {
+      "status": "pitched",
+      "created": "2026-12-20T11:13:39.006551+05:30",
+      "day": "2026-12-20",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-20-c",
+        "title": "The Blocked Loop",
+        "monster": "twins",
+        "concept": "non-blocking async HTTP clients in asyncio",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Why does one sync request freeze all your async Python routes?",
+        "logline": "Junior calls synchronous requests.get inside a FastAPI async handler, locking up the single asyncio thread.",
+        "builds_on": "",
+        "topic": "blocking requests.get inside async def freezes the event loop",
+        "tech": "Python asyncio",
+        "wake_time": "7:27 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Seven twenty seven P M. Async API endpoint unresponsive.",
+            "sfx": [
+              "pager"
+            ],
+            "shake": true,
+            "time": "7:27 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Worker timeout: event loop blocke…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "narration": "The Blocked Loop.",
+            "text": "The Blocked Loop",
+            "sub": "Synchronous calls inside async def freeze the thread",
+            "kicker": "PROD MANOR #103",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "sfx": [
+              "heartbeat"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "We are both stuck waiting for requests.get!"
+              },
+              {
+                "who": "junior",
+                "text": "Why is the whole async server frozen?!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Calling synchronous requests dot get blocks the entire asyncio event loop.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "import requests",
+              "@app.get('/data')",
+              "async def fetch():",
+              "    res = requests.get(URL)",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "api.py",
+            "highlight": [
+              3,
+              4
+            ],
+            "error": "Worker timeout: event loop blocked for 30.0s"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "title": "EVENT LOOP FROZ…",
+            "text": "Worker timeout: event loop blocked"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "Use httpx AsyncClient so we can both run!"
+              },
+              {
+                "who": "junior",
+                "text": "Non-blocking HTTP lets other tasks proceed!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Switch to an async HTTP client like httpx with await to yield control.",
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "import requests",
+              "@app.get('/data')",
+              "async def fetch():",
+              "    res = requests.get(URL)",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "api.py",
+            "fix_line": 4,
+            "after": "    res = await client.get(URL)",
+            "note": "Synchronous requests block the event loop thread. Use httpx.AsyncClient with await."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never call blocking synchronous I/O inside Python async def handlers.",
+            "cta": "Follow @prodmanor before the next bug wakes up.",
+            "next_monster": "leak",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Python asyncio relies on a single thread to run all concurrent tasks. Calling a blocking library like `requests.get()` inside an `async def` route stops the entire event loop, freezing all other incoming user requests until the HTTP call completes! Use an async client like `httpx.AsyncClient` or `aiohttp` instead.\n\nHave you ever frozen FastAPI with synchronous HTTP calls? Tell @prodmanor below!",
+        "hashtags": [
+          "#python",
+          "#fastapi",
+          "#asyncio",
+          "#backend",
+          "#pythonprogramming",
+          "#devops",
+          "#webdevelopment"
+        ],
+        "cover_text": "PYTHON EVENT LOOP FROZE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 488
+    },
+    "2026-12-20-d": {
+      "status": "pitched",
+      "created": "2026-12-20T11:13:39.006554+05:30",
+      "day": "2026-12-20",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-20-d",
+        "title": "The Growing Listener",
+        "monster": "leak",
+        "concept": "per-request event listener memory leak",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Adding event listeners inside route handlers will destroy your server memory.",
+        "logline": "Junior attaches a persistent event listener inside an Express route, causing memory consumption to explode under traffic.",
+        "builds_on": "",
+        "topic": "EventEmitter listener added per request: MaxListenersExceededWarning",
+        "tech": "Node.js",
+        "wake_time": "5:49 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Five forty nine A M. Node memory usage spiking exponentially.",
+            "sfx": [
+              "pager"
+            ],
+            "shake": true,
+            "time": "5:49 AM",
+            "text": "PROD IS DOWN",
+            "sub": "MaxListenersExceededWarning: 11 d…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "narration": "The Growing Listener.",
+            "text": "The Growing Listener",
+            "sub": "Attaching listeners per request drains heap memory",
+            "kicker": "PROD MANOR #104",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "sfx": [
+              "slurp"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 1.8
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "Every request feeds me another listener... more?"
+              },
+              {
+                "who": "junior",
+                "text": "The heap size doubled after a hundred requests!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Registering an event listener inside a request handler leaks memory.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "const bus = require('./bus');",
+              "app.get('/pay', (req, res) => {",
+              "  bus.on('done', () => log());",
+              "  res.send('processing');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              3
+            ],
+            "error": "MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 done listeners added."
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 2.2
+              },
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "title": "MEMORY LEAK",
+            "text": "MaxListenersExceededWarning: 11 done listeners added"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "shrink"
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "Register listeners once at startup... not inside routes!"
+              },
+              {
+                "who": "junior",
+                "text": "Or use bus.once if it only runs once!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use bus dot once to automatically remove the listener after execution.",
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "const bus = require('./bus');",
+              "app.get('/pay', (req, res) => {",
+              "  bus.on('done', () => log());",
+              "  res.send('processing');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 3,
+            "after": "  bus.once('done', () => log());",
+            "note": "Use bus.once to automatically remove the listener after it triggers once."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never attach persistent event listeners inside HTTP route handlers.",
+            "cta": "Share this before your team deploys today with @prodmanor.",
+            "next_monster": "ollie",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "In Node.js, calling `emitter.on()` inside an HTTP request handler creates a new event listener on every single web request. Because global event emitters hold strong references to callbacks, those closures are never garbage collected! Use `emitter.once()` for one-time request listeners or initialize global handlers at startup.\n\nHave you ever seen MaxListenersExceededWarning in your Node logs? Mention @prodmanor!",
+        "hashtags": [
+          "#nodejs",
+          "#javascript",
+          "#expressjs",
+          "#backend",
+          "#webdev",
+          "#memoryleak",
+          "#programming"
+        ],
+        "cover_text": "NODE MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 489
     }
   },
   "telegram": {
@@ -44767,7 +45593,11 @@
       "481": "2026-12-19-a",
       "482": "2026-12-19-b",
       "483": "2026-12-19-c",
-      "484": "2026-12-19-d"
+      "484": "2026-12-19-d",
+      "486": "2026-12-20-a",
+      "487": "2026-12-20-b",
+      "488": "2026-12-20-c",
+      "489": "2026-12-20-d"
     }
   },
   "settings": {
@@ -45101,7 +45931,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-20": {}
+    "2026-12-20": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
