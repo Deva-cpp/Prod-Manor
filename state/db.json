@@ -45353,6 +45353,636 @@
       },
       "warnings": [],
       "pitch_msg_id": 489
+    },
+    "2026-12-21-a": {
+      "status": "pitched",
+      "created": "2026-12-21T08:13:10.442045+05:30",
+      "day": "2026-12-21",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-21-a",
+        "title": "The Corrupted Time",
+        "monster": "twins",
+        "concept": "SimpleDateFormat thread safety",
+        "level": "intermediate",
+        "language": "java",
+        "hook": "This date formatter quietly corrupts customer invoices under heavy traffic.",
+        "logline": "Junior investigates why concurrent API calls are generating random invalid invoice dates in Java.",
+        "builds_on": "",
+        "topic": "concurrent threads mutating shared date formatter state",
+        "tech": "Java / Spring Boot",
+        "wake_time": "12:26 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "High traffic just turned order timestamps into pure chaos.",
+            "time": "12:26 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Invoice dates changing randomly!"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Corrupted Time",
+            "sub": "When shared formatters scramble dates",
+            "kicker": "JAVA THREAD SAFETY",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.72
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "We share everything! Even your date parsing state!"
+              },
+              {
+                "who": "junior",
+                "text": "Wait... you are overwriting each other!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "SimpleDateFormat is not thread safe and mutates internal state.",
+            "lines": [
+              "public Date parse(String s)",
+              "    throws Exception {",
+              "  return FMT.parse(s);",
+              "}"
+            ],
+            "lang": "java",
+            "file": "InvoiceService.java",
+            "highlight": [
+              3
+            ],
+            "error": "java.lang.NumberFormatException: For input string: \"\""
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "title": "MUTABLE STATE C…",
+            "text": "Concurrent threads overwrite internal Calendar fields"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "neutral",
+                "expr_at": 0.5
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.72,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "Use thread-safe java.time formatters instead!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "LocalDate is immutable and safe across concurrent requests.",
+            "lines": [
+              "public Date parse(String s)",
+              "    throws Exception {",
+              "  return FMT.parse(s);",
+              "}"
+            ],
+            "lang": "java",
+            "file": "InvoiceService.java",
+            "fix_line": 3,
+            "after": "  return LocalDate.parse(s);",
+            "note": "LocalDate and DateTimeFormatter are immutable and thread safe."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never share SimpleDateFormat across threads",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Sharing SimpleDateFormat across incoming HTTP requests causes silent date corruption under load because it mutates internal state during parsing. Switch to Java 8+ java.time classes like LocalDate or DateTimeFormatter. Have you ever seen date bugs hit production? Tag a Java dev! @prodmanor",
+        "hashtags": [
+          "#java",
+          "#springboot",
+          "#backend",
+          "#concurrency",
+          "#programming",
+          "#codinghumor",
+          "#webdev"
+        ],
+        "cover_text": "JAVA DATE CORRUPTION"
+      },
+      "warnings": [],
+      "pitch_msg_id": 491
+    },
+    "2026-12-21-b": {
+      "status": "pitched",
+      "created": "2026-12-21T08:13:10.442068+05:30",
+      "day": "2026-12-21",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-21-b",
+        "title": "The Ghost Cent",
+        "monster": "ollie",
+        "concept": "IEEE 754 float binary representation in currency",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Never use standard floating point numbers for customer billing.",
+        "logline": "Ollie One-Off shows up when Python floating point addition adds extra fractions of a cent to invoice totals.",
+        "builds_on": "",
+        "topic": "floating point math causing off-by-one cent billing errors",
+        "tech": "Python",
+        "wake_time": "8:55 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "The billing system charged a customer extra fractions of a cent.",
+            "time": "8:55 AM",
+            "text": "INVOICE DISCREPANCY",
+            "sub": "Total bill says $0.30000000000000…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Ghost Cent",
+            "sub": "Floating point binary math strikes again",
+            "kicker": "PYTHON PRECISION",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Knock knock! Your invoice total is off by a tiny fraction!"
+              },
+              {
+                "who": "junior",
+                "text": "Point one plus point two is not point three?!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.2,
+            "narration": "Floating point numbers cannot represent base ten decimals exactly.",
+            "lines": [
+              "from decimal import Decimal as D",
+              "total = 0.10 + 0.20",
+              "print(f\"Total: {total}\")"
+            ],
+            "lang": "python",
+            "file": "checkout.py",
+            "highlight": [
+              2
+            ],
+            "error": "Total: 0.30000000000000004"
+          },
+          {
+            "type": "crash",
+            "dur": 2.2,
+            "shake": true,
+            "title": "PRECISION FAILU…",
+            "text": "0.1 + 0.2 != 0.3 in IEEE 754 floating point"
+          },
+          {
+            "type": "scene",
+            "dur": 2.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "neutral",
+                "expr_at": 0.4
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92,
+                "to": {
+                  "x": 0.75
+                },
+                "expr_to": "scared",
+                "expr_at": 0.6
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Use Decimal strings or integer cents to banish me!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Decimal strings preserve exact precision for currency calculations.",
+            "lines": [
+              "from decimal import Decimal as D",
+              "total = 0.10 + 0.20",
+              "print(f\"Total: {total}\")"
+            ],
+            "lang": "python",
+            "file": "checkout.py",
+            "fix_line": 2,
+            "after": "total = D(\"0.10\") + D(\"0.20\")",
+            "note": "Use Decimal strings or store money as integer cents."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Always use Decimal or integer cents for money",
+            "cta": "Save this before your next checkout deploy.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Binary floating-point arithmetic causes subtle rounding errors like 0.1 + 0.2 = 0.30000000000000004. In production financial systems, always use the Decimal module with string inputs or store money in integer cents! Have you ever caught a float precision bug in billing? @prodmanor",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#webdev",
+          "#softwareengineering",
+          "#pythonprogramming",
+          "#codinghumor",
+          "#devcommunity"
+        ],
+        "cover_text": "PYTHON FLOAT BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 492
+    },
+    "2026-12-21-c": {
+      "status": "pitched",
+      "created": "2026-12-21T08:13:10.442071+05:30",
+      "day": "2026-12-21",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-21-c",
+        "title": "The Infinite Cache",
+        "monster": "leak",
+        "concept": "unbounded lru_cache memory leak",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your server runs fine for hours... then Docker silently kills it.",
+        "logline": "The Leak grows infinitely because Junior decorated an API endpoint with an unbounded cache.",
+        "builds_on": "",
+        "topic": "Python @lru_cache maxsize=None causing OOM crashes in web services",
+        "tech": "Python / FastAPI",
+        "wake_time": "9:08 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "The server process was terminated by the operating system.",
+            "time": "9:08 AM",
+            "text": "CONTAINER KILLED",
+            "sub": "Out Of Memory (OOM) error in prod"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Infinite Cache",
+            "sub": "When unbounded caches eat RAM",
+            "kicker": "PYTHON MEMORY LEAK",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "...more?"
+              },
+              {
+                "who": "junior",
+                "text": "Why is the cache keeping every unique user query forever?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.2,
+            "narration": "Setting maxsize to None creates an unbounded cache that never evicts.",
+            "lines": [
+              "from functools import lru_cache",
+              "",
+              "@lru_cache(maxsize=None)",
+              "def get_user_data(user_id: str):",
+              "    return fetch_from_db(user_id)"
+            ],
+            "lang": "python",
+            "file": "services.py",
+            "highlight": [
+              3
+            ],
+            "error": "MemoryError: Out of memory (Process killed by OOM killer)"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "title": "OOM KILLER STRI…",
+            "text": "Unbounded cache consumes all host RAM"
+          },
+          {
+            "type": "scene",
+            "dur": 2.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "neutral",
+                "expr_at": 0.4
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "shrink",
+                "expr_to": "scared",
+                "expr_at": 0.6
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "If I cap maxsize, old entries get evicted!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Setting an explicit maxsize enables automatic cache eviction.",
+            "lines": [
+              "from functools import lru_cache",
+              "",
+              "@lru_cache(maxsize=None)",
+              "def get_user_data(user_id: str):",
+              "    return fetch_from_db(user_id)"
+            ],
+            "lang": "python",
+            "file": "services.py",
+            "fix_line": 3,
+            "after": "@lru_cache(maxsize=1024)",
+            "note": "Setting a maxsize limit enables LRU eviction and caps RAM."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never use maxsize=None in web applications",
+            "cta": "Follow before your next deploy.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Using @lru_cache(maxsize=None) on web endpoints with high-cardinality arguments (like user IDs) creates a cache that grows forever until the Linux OOM killer terminates your container. Always specify a bounded maxsize! How do you handle cache eviction in Python? @prodmanor",
+        "hashtags": [
+          "#python",
+          "#fastapi",
+          "#docker",
+          "#backend",
+          "#devops",
+          "#programming",
+          "#webdevelopment"
+        ],
+        "cover_text": "PYTHON RAM LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 493
+    },
+    "2026-12-21-d": {
+      "status": "pitched",
+      "created": "2026-12-21T08:13:10.442073+05:30",
+      "day": "2026-12-21",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-21-d",
+        "title": "The Empty Query",
+        "monster": "null",
+        "concept": "SQL NOT IN null evaluation",
+        "level": "intermediate",
+        "language": "sql",
+        "hook": "POV: Your production query returned zero rows and nobody knows why.",
+        "logline": "The Null appears inside a subquery, causing SQL NOT IN to return zero records across the entire database.",
+        "builds_on": "",
+        "topic": "SQL NOT IN returning zero rows when subquery contains NULL",
+        "tech": "PostgreSQL / SQL",
+        "wake_time": "1:40 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "The active users report suddenly returned zero records.",
+            "time": "1:40 AM",
+            "text": "EMPTY DASHBOARD",
+            "sub": "Active user query returns 0 rows!"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Empty Query",
+            "sub": "When NULL destroys NOT IN subqueries",
+            "kicker": "SQL NULL THREE-VALUED LOG…",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "I slipped into your subquery... now everything is UNKNOWN."
+              },
+              {
+                "who": "junior",
+                "text": "One NULL in the subquery wiped out all results?!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "If a NOT IN subquery yields even one NULL, the condition evaluates to UNKNOWN for all rows.",
+            "lines": [
+              "SELECT * FROM users",
+              "WHERE id NOT IN (",
+              "  SELECT user_id FROM bans",
+              "  WHERE active = true",
+              ");"
+            ],
+            "lang": "sql",
+            "file": "users.sql",
+            "highlight": [
+              2,
+              3
+            ],
+            "error": "Query OK, 0 rows returned (Expected 14,200 rows)"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "title": "ZERO ROWS RETUR…",
+            "text": "NOT IN (NULL) evaluates to UNKNOWN for all records"
+          },
+          {
+            "type": "scene",
+            "dur": 2.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "neutral",
+                "expr_at": 0.4
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "expr_to": "happy",
+                "expr_at": 0.6
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Filter out NULL values to save your query!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "narration": "Filtering NULL values allows NOT IN to evaluate correctly.",
+            "lines": [
+              "SELECT * FROM users",
+              "WHERE id NOT IN (",
+              "  SELECT user_id FROM bans",
+              "  WHERE active = true",
+              ");"
+            ],
+            "lang": "sql",
+            "file": "users.sql",
+            "fix_line": 4,
+            "after": "  WHERE user_id IS NOT NULL",
+            "note": "Filtering NULL values prevents NOT IN from evaluating to UNKNOWN."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never use NOT IN with nullable subqueries in SQL",
+            "cta": "Save this before writing your next SQL migration.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In SQL three-valued logic, expression NOT IN (NULL) evaluates to UNKNOWN, causing the outer query to return zero rows. Use NOT EXISTS or explicitly filter IS NOT NULL in your subqueries! Has SQL three-valued logic ever surprised you in production? @prodmanor",
+        "hashtags": [
+          "#sql",
+          "#postgresql",
+          "#database",
+          "#backend",
+          "#dataengineering",
+          "#programming",
+          "#codinghumor"
+        ],
+        "cover_text": "SQL NOT IN TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 494
     }
   },
   "telegram": {
@@ -45597,7 +46227,11 @@
       "486": "2026-12-20-a",
       "487": "2026-12-20-b",
       "488": "2026-12-20-c",
-      "489": "2026-12-20-d"
+      "489": "2026-12-20-d",
+      "491": "2026-12-21-a",
+      "492": "2026-12-21-b",
+      "493": "2026-12-21-c",
+      "494": "2026-12-21-d"
     }
   },
   "settings": {
@@ -45936,7 +46570,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-21": {}
+    "2026-12-21": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
