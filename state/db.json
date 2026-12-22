@@ -45983,6 +45983,785 @@
       },
       "warnings": [],
       "pitch_msg_id": 494
+    },
+    "2026-12-22-a": {
+      "status": "pitched",
+      "created": "2026-12-22T07:24:42.740730+05:30",
+      "day": "2026-12-22",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-22-a",
+        "title": "The Infinite Call Stack",
+        "monster": "caller",
+        "concept": "Python recursion stack depth limit",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This phone call will crash your production server.",
+        "logline": "Junior traverses a deep category tree using recursion and hits Python's call stack limit.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "11:27 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Eleven twenty seven A M. Category tree traversal hit a wall.",
+            "shake": true,
+            "time": "11:27 AM",
+            "text": "RECURSION ERROR",
+            "sub": "Category tree traversal crashed A…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Infinite Call Stack",
+            "sub": "Recursion max depth exceeded",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "I keep calling myself to find child nodes!"
+              },
+              {
+                "who": "junior",
+                "text": "Stop phoning before the stack explodes!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Python limits call stack depth to one thousand frames by default.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.8,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "lines": [
+              "def walk(root):",
+              "    stack, ids = [root], []",
+              "    while stack:",
+              "        n = stack.pop()",
+              "        ids += walk(n)",
+              "    return ids"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "highlight": [
+              5
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded in comparison"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "STACK OVERFLOW",
+            "text": "RecursionError in category tree walk"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Can we use an explicit stack array instead?"
+              },
+              {
+                "who": "junior",
+                "text": "Iterative stack processing uses heap memory!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "def walk(root):",
+              "    stack, ids = [root], []",
+              "    while stack:",
+              "        n = stack.pop()",
+              "        ids += walk(n)",
+              "    return ids"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "fix_line": 5,
+            "after": "        ids.append(n.id)\n        stack.e",
+            "note": "Use an explicit stack list instead of recursive function calls."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Deep recursive calls overflow Python's stack. Walk deep trees iteratively.",
+            "cta": "Follow @prodmanor before the next call stack overflows.",
+            "next_monster": "ollie",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Python caps recursion at 1000 stack frames by default. When traversing deep production tree data (like nested categories or org charts), recursive calls blow past sys.getrecursionlimit and throw RecursionError. The fix is converting recursion into an explicit stack loop on the heap.\n\nHave you ever hit a stack overflow in Python production? Follow @prodmanor for daily dev bugs!",
+        "hashtags": [
+          "#python",
+          "#programming",
+          "#backend",
+          "#codinghumor",
+          "#softwareengineering",
+          "#devlife",
+          "#algorithms"
+        ],
+        "cover_text": "STACK OVERFLOW"
+      },
+      "warnings": [],
+      "pitch_msg_id": 496
+    },
+    "2026-12-22-b": {
+      "status": "pitched",
+      "created": "2026-12-22T07:24:42.740751+05:30",
+      "day": "2026-12-22",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-22-b",
+        "title": "The Thirty Day Glitch",
+        "monster": "ollie",
+        "concept": "setTimeout 32-bit signed integer overflow",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: You scheduled a delay for next month and Node fired it right now.",
+        "logline": "Junior sets a 30-day timeout in Node.js, triggering a 32-bit integer overflow that runs the task instantly.",
+        "builds_on": "",
+        "topic": "setTimeout longer than 24.8 days fires immediately",
+        "tech": "Node.js",
+        "wake_time": "1:17 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "One seventeen A M. The thirty day renewal timer just fired immediately.",
+            "shake": true,
+            "time": "1:17 AM",
+            "text": "TIMER FIRED EARLY",
+            "sub": "Monthly billing triggered immedia…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Thirty Day Glitch",
+            "sub": "setTimeout 32-bit overflow",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Thirty days is two billion milliseconds! Too big!"
+              },
+              {
+                "who": "junior",
+                "text": "Why did my monthly job run in one millisecond?!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Node timers cap delays at thirty-two bit signed integer max value.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "lines": [
+              "const DAYS = 30 * 86400 * 1000;",
+              "setTimeout(() => {",
+              "  renewSubscriptions();",
+              "}, DAYS);"
+            ],
+            "lang": "javascript",
+            "file": "scheduler.js",
+            "highlight": [
+              4
+            ],
+            "error": "TimeoutOverflowWarning: 2592000000 does not fit into a 32-bit signed integer"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "title": "OVERFLOW TRIGGER",
+            "text": "2,592,000,000 ms wraps around to 1 ms"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92,
+                "to": {
+                  "x": 0.7
+                },
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Max setTimeout is twenty four point eight days!"
+              },
+              {
+                "who": "junior",
+                "text": "Cap at max signed 32-bit int or use cron!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7
+              }
+            ],
+            "lines": [
+              "const DAYS = 30 * 86400 * 1000;",
+              "setTimeout(() => {",
+              "  renewSubscriptions();",
+              "}, DAYS);"
+            ],
+            "lang": "javascript",
+            "file": "scheduler.js",
+            "fix_line": 4,
+            "after": "}, Math.min(DAYS, 2147483647));",
+            "note": "Cap delay at 2,147,483,647 ms (24.8 days) or use job scheduler."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Node setTimeout delay overflows 32-bit signed int max. Use cron or job queues for long de…",
+            "cta": "Follow @prodmanor before your timers trigger early.",
+            "next_monster": "null",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "In Node.js and browsers, setTimeout stores delays as 32-bit signed integers. The maximum delay value is 2,147,483,647 ms (about 24.8 days). Passing any larger value causes a TimeoutOverflowWarning and defaults the delay to 1 ms, executing your function instantly!\n\nHas an overflow bug ever surprised you in production? Follow @prodmanor for more dev horror stories!",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#backend",
+          "#programming",
+          "#codinghumor",
+          "#fullstack"
+        ],
+        "cover_text": "TIMER OVERFLOW"
+      },
+      "warnings": [],
+      "pitch_msg_id": 497
+    },
+    "2026-12-22-c": {
+      "status": "pitched",
+      "created": "2026-12-22T07:24:42.740755+05:30",
+      "day": "2026-12-22",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-22-c",
+        "title": "The Unchecked Ghost",
+        "monster": "null",
+        "concept": "Java Optional.get() on empty Optional",
+        "level": "intermediate",
+        "language": "java",
+        "hook": "Why does Java optional throw NullPointerException's cousin?",
+        "logline": "Junior assumes wrapping a value in Optional prevents crashes, but Optional.get() on empty value throws NoSuchElementException.",
+        "builds_on": "",
+        "topic": "Java Optional.get() on an empty Optional in a service",
+        "tech": "Java",
+        "wake_time": "12:48 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Twelve forty eight P M. Optional dot get crashed the user service.",
+            "shake": true,
+            "time": "12:48 PM",
+            "text": "NO VALUE PRESENT",
+            "sub": "User service crashed on empty Opt…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Unchecked Ghost",
+            "sub": "Optional.get() on empty value",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "You wrapped me in Optional but didn't check me..."
+              },
+              {
+                "who": "junior",
+                "text": "I thought Optional protected me from crashes!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Calling dot get on an empty Optional throws NoSuchElementException.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.8
+              }
+            ],
+            "lines": [
+              "Optional<User> opt = repo.find(id);",
+              "// Unsafe get on empty Optional",
+              "User user = opt.get();",
+              "String name = user.getName();"
+            ],
+            "lang": "java",
+            "file": "UserService.java",
+            "highlight": [
+              3
+            ],
+            "error": "java.util.NoSuchElementException: No value present"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "title": "UNHANDLED EMPTY…",
+            "text": "NoSuchElementException in user API"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Use orElseThrow to handle missing values safely!"
+              },
+              {
+                "who": "junior",
+                "text": "Never call dot get without checking presence!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "Optional<User> opt = repo.find(id);",
+              "// Unsafe get on empty Optional",
+              "User user = opt.get();",
+              "String name = user.getName();"
+            ],
+            "lang": "java",
+            "file": "UserService.java",
+            "fix_line": 3,
+            "after": "User user = opt.orElseThrow();",
+            "note": "Use orElseThrow() to safely extract or raise an explicit error."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Optional.get() on an empty Optional throws NoSuchElementException. Use orElse or orElseTh…",
+            "cta": "Save this before your next Java deploy with @prodmanor.",
+            "next_monster": "leak",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Java Optional was created to express missing return values safely. But directly calling Optional.get() without checking isPresent() defeats the entire safety mechanism, throwing NoSuchElementException whenever the value is absent. Use orElse, orElseGet, or orElseThrow instead.\n\nDo you use Optional in your codebase? Tag a dev and follow @prodmanor!",
+        "hashtags": [
+          "#java",
+          "#springboot",
+          "#backend",
+          "#programming",
+          "#softwareengineering",
+          "#codinghumor",
+          "#javadeveloper"
+        ],
+        "cover_text": "EMPTY OPTIONAL"
+      },
+      "warnings": [],
+      "pitch_msg_id": 498
+    },
+    "2026-12-22-d": {
+      "status": "pitched",
+      "created": "2026-12-22T07:24:42.740757+05:30",
+      "day": "2026-12-22",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-22-d",
+        "title": "The Blocked Channel",
+        "monster": "leak",
+        "concept": "Go unbuffered channel goroutine leak",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "Your Go goroutine is silently eating RAM right now.",
+        "logline": "A goroutine sends to an unbuffered channel after the receiver timed out, blocking forever and leaking memory.",
+        "builds_on": "",
+        "topic": "Go goroutine leak: goroutine blocked forever on a channel nobody reads",
+        "tech": "Go",
+        "wake_time": "3:54 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Three fifty four P M. Memory is climbing on the API workers.",
+            "shake": true,
+            "time": "3:54 PM",
+            "text": "GOROUTINE LEAK",
+            "sub": "Memory climbing continuously in G…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Blocked Channel",
+            "sub": "Goroutine leaked on unbuffered send",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "grow",
+                "amount": 1.5
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "Nobody is reading my channel... more?"
+              },
+              {
+                "who": "junior",
+                "text": "The worker timed out and left you blocked forever!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "An unbuffered channel send blocks forever if no receiver reads it.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.8
+              }
+            ],
+            "lines": [
+              "ch := make(chan string)",
+              "go func() {",
+              "    ch <- fetchData()",
+              "}()",
+              "return <-ch"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "highlight": [
+              1
+            ],
+            "error": "goroutine stack count growing endlessly in pprof"
+          },
+          {
+            "type": "crash",
+            "dur": 2.5,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "MEMORY LEAK",
+            "text": "Leaked goroutines hold allocated stack memory"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "shrink"
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "A channel buffer of one lets me send cleanly!"
+              },
+              {
+                "who": "junior",
+                "text": "Buffered channels prevent blocked goroutine leaks!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "ch := make(chan string)",
+              "go func() {",
+              "    ch <- fetchData()",
+              "}()",
+              "return <-ch"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "fix_line": 1,
+            "after": "ch := make(chan string, 1)",
+            "note": "Use a buffered channel of size 1 so the sender doesn't block."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Unbuffered channel sends block if receivers exit early. Use buffered channels or context…",
+            "cta": "Follow @prodmanor to keep your Go apps leak-free.",
+            "next_monster": "twins",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "In Go, writing to an unbuffered channel blocks until another goroutine reads from it. If the receiving function exits early (like on a timeout or context cancellation), the sending goroutine blocks indefinitely. It stays allocated on the heap forever, leading to a goroutine leak!\n\nHow do you inspect goroutine leaks in production? Follow @prodmanor for more Go tricks!",
+        "hashtags": [
+          "#golang",
+          "#go",
+          "#backend",
+          "#concurrency",
+          "#programming",
+          "#codinghumor",
+          "#devops"
+        ],
+        "cover_text": "GOROUTINE LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 499
     }
   },
   "telegram": {
@@ -46231,7 +47010,11 @@
       "491": "2026-12-21-a",
       "492": "2026-12-21-b",
       "493": "2026-12-21-c",
-      "494": "2026-12-21-d"
+      "494": "2026-12-21-d",
+      "496": "2026-12-22-a",
+      "497": "2026-12-22-b",
+      "498": "2026-12-22-c",
+      "499": "2026-12-22-d"
     }
   },
   "settings": {
@@ -46575,7 +47358,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-22": {}
+    "2026-12-22": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
