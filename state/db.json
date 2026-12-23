@@ -46762,6 +46762,741 @@
       },
       "warnings": [],
       "pitch_msg_id": 499
+    },
+    "2026-12-23-a": {
+      "status": "pitched",
+      "created": "2026-12-23T07:17:40.425851+05:30",
+      "day": "2026-12-23",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-23-a",
+        "title": "The Lost Count",
+        "monster": "twins",
+        "concept": "ConcurrentHashMap compute for atomic updates",
+        "level": "intermediate",
+        "language": "java",
+        "hook": "POV: your counter works in local tests, but drops half your user data in produc…",
+        "logline": "Junior uses ConcurrentHashMap but gets burnt by non-atomic update logic when Fork and Join step in.",
+        "builds_on": "",
+        "topic": "Java HashMap shared across threads loses updates",
+        "tech": "Java",
+        "wake_time": "12:41 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Twelve forty-one P M. Two threads enter, only one write survives.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "12:41 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Analytics count dropping requests"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Lost Count",
+            "sub": "When two threads update one map",
+            "kicker": "Prod Manor",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is our request count going backwards?"
+              },
+              {
+                "who": "twins",
+                "text": "We both updated key user at once!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "Map<String, Integer> m =",
+              "  new ConcurrentHashMap<>();",
+              "void add(String k) {",
+              "  m.put(k, m.getOrDefault(k,0)+1);",
+              "}"
+            ],
+            "lang": "java",
+            "file": "Metrics.java",
+            "highlight": [
+              4
+            ],
+            "error": "Data race: lost updates under concurrent access"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "narration": "Even inside ConcurrentHashMap, get plus put is not atomic.",
+            "sfx": [
+              "glitch"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "After you! No, after you!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "Map<String, Integer> m =",
+              "  new ConcurrentHashMap<>();",
+              "void add(String k) {",
+              "  m.put(k, m.getOrDefault(k,0)+1);",
+              "}"
+            ],
+            "lang": "java",
+            "file": "Metrics.java",
+            "fix_line": 4,
+            "after": "  m.merge(k, 1, Integer::sum);",
+            "note": "merge is atomic in ConcurrentHashMap"
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Use atomic operations like merge for concurrent map updates.",
+            "cta": "Follow @prodmanor before the next bug wakes up.",
+            "next_monster": "caller",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "ConcurrentHashMap alone won't protect you from race conditions if your get-and-put sequence isn't atomic! When multiple threads read and write, updates get dropped. Use map.merge() or compute() for thread-safe counters. Have you ever lost data to a race condition in prod? Follow @prodmanor for more daily bugs.",
+        "hashtags": [
+          "#java",
+          "#concurrency",
+          "#multithreading",
+          "#backend",
+          "#softwareengineering",
+          "#codinghumor",
+          "#devops"
+        ],
+        "cover_text": "LOST UPDATES"
+      },
+      "warnings": [],
+      "pitch_msg_id": 501
+    },
+    "2026-12-23-b": {
+      "status": "pitched",
+      "created": "2026-12-23T07:17:40.425870+05:30",
+      "day": "2026-12-23",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-23-b",
+        "title": "The Ringing Storm",
+        "monster": "caller",
+        "concept": "exponential backoff with jitter in API retries",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This caller will crash your backend during a payment outage.",
+        "logline": "The Caller multiplies exponentially during an API hiccup because Junior forgot exponential backoff.",
+        "builds_on": "",
+        "topic": "retry loop without backoff hammers a failing API (retry storm)",
+        "tech": "Python",
+        "wake_time": "8:29 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Eight twenty-nine A M. A single failed request just spawned a thousand retries.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "8:29 AM",
+            "text": "PROD IS DOWN",
+            "sub": "5000 requests per second to downs…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Ringing Storm",
+            "sub": "When retries hammer a dying API",
+            "kicker": "Prod Manor",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "ring"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why call the payment gateway five times a second?!"
+              },
+              {
+                "who": "caller",
+                "text": "It didn't answer, so I called back instantly!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "for attempt in range(5):",
+              "  try:",
+              "    return fetch_user()",
+              "  except Exception:",
+              "    time.sleep(0.1)",
+              "raise Exception(\"Failed\")"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "highlight": [
+              5
+            ],
+            "error": "HTTP 503 Service Unavailable (Retry Storm Detected)"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "narration": "Without exponential backoff, temporary glitches turn into total outages.",
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "If you don't succeed, ring fifty more times!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "for attempt in range(5):",
+              "  try:",
+              "    return fetch_user()",
+              "  except Exception:",
+              "    time.sleep(0.1)",
+              "raise Exception(\"Failed\")"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "fix_line": 5,
+            "after": "    time.sleep(2 ** attempt)",
+            "note": "exponential backoff gives the downstream service time to recover"
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Always add exponential backoff and jitter to API retry loops.",
+            "cta": "Save this before your next deploy. @prodmanor",
+            "next_monster": "ollie",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Immediate retries turn a slight backend hiccup into a full-blown self-inflicted DDoS attack! Adding exponential backoff gives failing services breath room to recover. Do your HTTP clients use exponential backoff and jitter? Follow @prodmanor for daily dev tips.",
+        "hashtags": [
+          "#python",
+          "#api",
+          "#microservices",
+          "#systemdesign",
+          "#backend",
+          "#programming",
+          "#devops"
+        ],
+        "cover_text": "RETRY STORM"
+      },
+      "warnings": [],
+      "pitch_msg_id": 502
+    },
+    "2026-12-23-c": {
+      "status": "pitched",
+      "created": "2026-12-23T07:17:40.425876+05:30",
+      "day": "2026-12-23",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-23-c",
+        "title": "The Premature Alarm",
+        "monster": "ollie",
+        "concept": "setTimeout 32-bit signed integer max delay overflow",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Why did a reminder scheduled for next month trigger three seconds after deploy?",
+        "logline": "Ollie One-Off triggers a 30-day scheduled job instantly because Node's setTimeout overflows at 24.8 days.",
+        "builds_on": "",
+        "topic": "setTimeout longer than 24.8 days fires immediately",
+        "tech": "Node.js",
+        "wake_time": "3:39 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Three thirty-nine A M. A reminder scheduled for next month just fired in three seconds.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "3:39 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Monthly billing emails sent to al…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Premature Alarm",
+            "sub": "When setTimeout integer overflows",
+            "kicker": "Prod Manor",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "creak"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Ollie! Why did the thirty day cleanup run right now?!"
+              },
+              {
+                "who": "ollie",
+                "text": "Thirty days is twenty-five days too far, neighbor!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "const DELAY = 30 * 86400 * 1000;",
+              "setTimeout(() => {",
+              "  runMonthlyCleanup();",
+              "}, DELAY);"
+            ],
+            "lang": "javascript",
+            "file": "scheduler.js",
+            "highlight": [
+              1
+            ],
+            "error": "TimeoutOverflowWarning: 2592000000 does not fit into 32-bit signed int"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "narration": "Delays over twenty-four point eight days overflow to one millisecond.",
+            "sfx": [
+              "glitch"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Node stores timeouts in a signed thirty-two bit integer!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "to": {
+                  "x": 0.92,
+                  "scale": 1.0
+                }
+              }
+            ],
+            "lines": [
+              "const DELAY = 30 * 86400 * 1000;",
+              "setTimeout(() => {",
+              "  runMonthlyCleanup();",
+              "}, DELAY);"
+            ],
+            "lang": "javascript",
+            "file": "scheduler.js",
+            "fix_line": 1,
+            "after": "const DELAY = 20 * 86400 * 1000;",
+            "note": "Node setTimeout max is 2^31-1 ms (24.8 days). Use job queues for longer."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Node setTimeout caps at 24.8 days. Use cron or job queues for longer delays.",
+            "cta": "Follow @prodmanor before the next bug wakes up.",
+            "next_monster": "null",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "In Node.js, setTimeout delays are stored as 32-bit signed integers (max 2,147,483,647 ms, or ~24.8 days). Passing 30 days causes integer overflow, so Node defaults the delay to 1 ms and fires immediately! Have you ever triggered a timer bug in production? Follow @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#backend",
+          "#fullstack",
+          "#bugs",
+          "#codinghumor"
+        ],
+        "cover_text": "30-DAY OVERFLOW"
+      },
+      "warnings": [],
+      "pitch_msg_id": 503
+    },
+    "2026-12-23-d": {
+      "status": "pitched",
+      "created": "2026-12-23T07:17:40.425881+05:30",
+      "day": "2026-12-23",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-23-d",
+        "title": "The Unwrapped Ghost",
+        "monster": "null",
+        "concept": "Java Optional orElseThrow vs un-checked get",
+        "level": "intermediate",
+        "language": "java",
+        "hook": "Calling get on a Java Optional without checking is just a null pointer with ext…",
+        "logline": "The Null haunts a Java service when Junior calls .get() directly on an empty Optional container.",
+        "builds_on": "",
+        "topic": "Java Optional.get() on an empty Optional in a service",
+        "tech": "Java",
+        "wake_time": "5:43 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Five forty-three A M. You wrapped your object in an Optional, but forgot to check it.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "5:43 AM",
+            "text": "PROD IS DOWN",
+            "sub": "NoSuchElementException in UserPro…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Unwrapped Ghost",
+            "sub": "When Optional.get fails on missing values",
+            "kicker": "Prod Manor",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "sfx": [
+              "whoosh"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "I used Optional to stop NullPointerExceptions!"
+              },
+              {
+                "who": "null",
+                "text": "I am still empty inside..."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "Optional<User> opt = findUser(id);",
+              "User user = opt.get();",
+              "return user.getEmail();"
+            ],
+            "lang": "java",
+            "file": "UserService.java",
+            "highlight": [
+              2
+            ],
+            "error": "java.util.NoSuchElementException: No value present"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "narration": "Calling get directly on an Optional is just NullPointerException with a different name.",
+            "sfx": [
+              "thud"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Nobody checked if I was present before get..."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "normal"
+          },
+          {
+            "type": "fix",
+            "dur": 4.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "Optional<User> opt = findUser(id);",
+              "User user = opt.get();",
+              "return user.getEmail();"
+            ],
+            "lang": "java",
+            "file": "UserService.java",
+            "fix_line": 2,
+            "after": "User user = opt.orElseThrow();",
+            "note": "orElseThrow explicitly handles missing values instead of crashing silently"
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never call Optional.get() without checking or using orElse methods.",
+            "cta": "Share this with a developer who loves Optionals. @prodmanor",
+            "next_monster": "twins",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Wrapping a return value in Java's Optional doesn't magically prevent crashes if you immediately call .get() on it! If the optional is empty, it throws NoSuchElementException. Use .orElseThrow() or .map() instead. What's your favourite way to handle empty Optionals? Follow @prodmanor for more!",
+        "hashtags": [
+          "#java",
+          "#springboot",
+          "#backend",
+          "#cleanarchitecture",
+          "#softwareengineering",
+          "#codequality",
+          "#devhumor"
+        ],
+        "cover_text": "OPTIONAL GET CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 504
     }
   },
   "telegram": {
@@ -47014,7 +47749,11 @@
       "496": "2026-12-22-a",
       "497": "2026-12-22-b",
       "498": "2026-12-22-c",
-      "499": "2026-12-22-d"
+      "499": "2026-12-22-d",
+      "501": "2026-12-23-a",
+      "502": "2026-12-23-b",
+      "503": "2026-12-23-c",
+      "504": "2026-12-23-d"
     }
   },
   "settings": {
@@ -47363,7 +48102,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-23": {}
+    "2026-12-23": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
