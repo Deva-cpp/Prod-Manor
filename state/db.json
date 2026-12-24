@@ -47497,6 +47497,699 @@
       },
       "warnings": [],
       "pitch_msg_id": 504
+    },
+    "2026-12-24-a": {
+      "status": "pitched",
+      "created": "2026-12-24T07:03:04.186337+05:30",
+      "day": "2026-12-24",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-24-a",
+        "title": "The Dropped Batch",
+        "monster": "twins",
+        "concept": "Promise.allSettled for partial batch resilience",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: You fetched 10 user profiles and 1 failed...",
+        "logline": "Junior's batch request crashes completely because Promise.all fails fast on a single rejected API call.",
+        "builds_on": "",
+        "topic": "Promise.all drops every result when one request fails",
+        "tech": "JavaScript",
+        "wake_time": "5:29 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Five twenty nine PM. One microservice flaked, and every user lost their dashboard.",
+            "time": "5:29 PM",
+            "text": "PROD IS DOWN",
+            "sub": "POV: One failing API call just nu…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The All Or Nothing Gremlins",
+            "sub": "When one reject ruins the whole party",
+            "kicker": "PROD MANOR #021",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Nine requests succeeded! Why did everything fail?"
+              },
+              {
+                "who": "twins",
+                "text": "One of us fell! So we drop everything!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "const fetchAll = async (ids) => {",
+              "  const promises = ids.map(fetchUser);",
+              "  return await Promise.all(promises);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "batch.js",
+            "highlight": [
+              3
+            ],
+            "error": "UnhandledPromiseRejection: Request failed with status 500"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "title": "PROMISE REJECTED",
+            "text": "Promise.all fails fast on the first rejection, ignoring 9 successful responses."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.7,
+                "expr_to": "scared",
+                "expr_at": 0.3
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "We reject all when one fails... unless you settle us!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "const fetchAll = async (ids) => {",
+              "  const promises = ids.map(fetchUser);",
+              "  return await Promise.all(promises);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "batch.js",
+            "fix_line": 3,
+            "after": "  return await Promise.allSettled(promis",
+            "note": "Promise.allSettled waits for all promises, returning status and results for each."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Use Promise.allSettled when partial success is acceptable.",
+            "cta": "Follow @prodmanor before the next bug wakes up.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "When fetching independent resources in parallel, Promise.all will throw away every successful response if just one single request rejects! Switch to Promise.allSettled so your app handles partial failures gracefully. Has Promise.all ever taken down your production endpoints? Drop a comment below and follow @prodmanor for more survival tips!",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#coding",
+          "#programming",
+          "#frontend",
+          "#async",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "PROMISE.ALL TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 506
+    },
+    "2026-12-24-b": {
+      "status": "pitched",
+      "created": "2026-12-24T07:03:04.186358+05:30",
+      "day": "2026-12-24",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-24-b",
+        "title": "The Infinite Loop Serializer",
+        "monster": "caller",
+        "concept": "circular JSON serialization handling",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This function throws an uncaught error if your objects talk to each other...",
+        "logline": "Junior tries to log a parent object with child back-references, causing JSON.stringify to explode with a TypeError.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "4:48 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Four forty eight AM. Junior tried to log an event, and the log serializer died.",
+            "time": "4:48 AM",
+            "text": "PROD IS DOWN",
+            "sub": "This function throws an uncaught…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Call That Never Ends",
+            "sub": "TypeError: Converting circular structure to JSON",
+            "kicker": "PROD MANOR #022",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "I just wanted to log the user profile!"
+              },
+              {
+                "who": "caller",
+                "text": "The child points to the parent! We ring forever!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "function serializeLog(user) {",
+              "  user.profile.parent = user;",
+              "  return JSON.stringify(user);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "logger.js",
+            "highlight": [
+              3
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.7,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "title": "STACK COLLAPSE",
+            "text": "JSON.stringify walks infinite object cycles until it throws a fatal TypeError."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Pass a replacer function to filter out circular references!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "function serializeLog(user) {",
+              "  user.profile.parent = user;",
+              "  return JSON.stringify(user);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "logger.js",
+            "fix_line": 3,
+            "after": "  return JSON.stringify(user, replacer);",
+            "note": "A custom replacer function strips circular parent links before stringifying."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Sanitize circular object structures before passing them to JSON.stringify.",
+            "cta": "Save this before your next deploy. Follow @prodmanor!",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "JSON.stringify explodes with a TypeError whenever an object references itself directly or through a nested property! Use a custom replacer function or WeakSet cycle-checker to clean up cyclic trees before serialization. What is your go-to pattern for logging complex state? Let us know below and follow @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#fullstack",
+          "#backend",
+          "#programming",
+          "#webdeveloper",
+          "#codinglife",
+          "#prodmanor"
+        ],
+        "cover_text": "CIRCULAR JSON BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 507
+    },
+    "2026-12-24-c": {
+      "status": "pitched",
+      "created": "2026-12-24T07:03:04.186363+05:30",
+      "day": "2026-12-24",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-24-c",
+        "title": "The Precision Robbery",
+        "monster": "ollie",
+        "concept": "64-bit BigInt precision in JSON parsing",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Why does database ID 9007199254740993 turn into 9007199254740992 in JS?",
+        "logline": "Ollie One-Off silently alters 64-bit database IDs because standard JSON.parse converts numbers into double-precision floats.",
+        "builds_on": "",
+        "topic": "64-bit IDs from the API lose precision in JSON.parse",
+        "tech": "JavaScript",
+        "wake_time": "11:04 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Eleven zero four AM. The API sent user 993, but the front end fetched user 992.",
+            "time": "11:04 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Why does database ID 900719925474…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Neighbors Next Door",
+            "sub": "When JS numbers silently lose precision",
+            "kicker": "PROD MANOR #023",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Where did my last digit go?!"
+              },
+              {
+                "who": "ollie",
+                "text": "I rounded it down! IEEE 754 sent me!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "function parseOrder(jsonStr) {",
+              "  const data = JSON.parse(jsonStr);",
+              "  return data.id;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "highlight": [
+              2
+            ],
+            "error": "Parsed id: 9007199254740992 (Expected: 9007199254740993)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7,
+                "to": {
+                  "x": 0.7
+                }
+              }
+            ],
+            "title": "PRECISION LOSS",
+            "text": "JavaScript double-precision floats lose integer precision past Number.MAX_SAFE_INTEGER."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Pass a custom reviver or send IDs as strings!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "function parseOrder(jsonStr) {",
+              "  const data = JSON.parse(jsonStr);",
+              "  return data.id;",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "fix_line": 2,
+            "after": "  const data = JSON.parse(jsonStr, reviv",
+            "note": "Parse large integers with a custom BigInt reviver or transmit IDs as strings."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always transmit 64-bit database IDs as strings in API responses.",
+            "cta": "Follow @prodmanor before the next bug strikes.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "JavaScript numbers are IEEE 754 64-bit floats, which can only accurately represent integers up to 2^53 - 1 (9,007,199,254,740,991). When backend APIs return raw 64-bit integer IDs (like SQL BIGINT or Snowflake IDs), JSON.parse quietly truncates them! Have you ever had a mystery 404 from ID precision loss? Comment your horror story and follow @prodmanor!",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#api",
+          "#backend",
+          "#frontend",
+          "#code",
+          "#softwareengineering",
+          "#prodmanor"
+        ],
+        "cover_text": "CORRUPTED BIGINT IDS"
+      },
+      "warnings": [],
+      "pitch_msg_id": 508
+    },
+    "2026-12-24-d": {
+      "status": "pitched",
+      "created": "2026-12-24T07:03:04.186367+05:30",
+      "day": "2026-12-24",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-24-d",
+        "title": "The Silent Goroutine",
+        "monster": "leak",
+        "concept": "goroutine leak prevention with channel buffering",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "Your Go server is leaking memory right now and pprof won't save you.",
+        "logline": "The Leak grows infinitely because a background goroutine is blocked forever trying to write to an unbuffered channel.",
+        "builds_on": "",
+        "topic": "Go goroutine leak: goroutine blocked forever on a channel nobody reads",
+        "tech": "Go",
+        "wake_time": "3:01 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Three zero one AM. Memory usage is climbing continuously on the Go API cluster.",
+            "time": "3:01 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Your Go server is leaking memory…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Slime That Never Dies",
+            "sub": "Goroutines blocked forever on unread channels",
+            "kicker": "PROD MANOR #024",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why are thousands of goroutines still running?!"
+              },
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "func fetchFirst(ctx context.Context) str",
+              "  ch := make(chan string)",
+              "  go func() { ch <- doWork() }()",
+              "  return <-ch",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "highlight": [
+              2
+            ],
+            "error": "goroutine stack leak: 42,100 goroutines waiting on channel send"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.6,
+                "action": "grow"
+              }
+            ],
+            "title": "MEMORY EXHAUSTI…",
+            "text": "Unbuffered channels block writer goroutines indefinitely if the receiver leaves early."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.7,
+                "scale": 1.6
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "...buffer... channel?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "func fetchFirst(ctx context.Context) str",
+              "  ch := make(chan string)",
+              "  go func() { ch <- doWork() }()",
+              "  return <-ch",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "fix_line": 2,
+            "after": "  ch := make(chan string, 1)",
+            "note": "A channel buffer allows the goroutine to finish and exit without blocking."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always use buffered channels or context cancellation for background goroutines.",
+            "cta": "The next bug is awake. Follow @prodmanor for more Go tips!",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In Go, writing to an unbuffered channel blocks until another goroutine receives from it. If the receiving function exits early or times out, the writer goroutine stays blocked in memory forever! Always use buffered channels or select statements with context cancellation. How do you catch goroutine leaks in CI? Tag a Gopher and follow @prodmanor!",
+        "hashtags": [
+          "#golang",
+          "#backend",
+          "#concurrency",
+          "#microservices",
+          "#programming",
+          "#devlife",
+          "#softwareengineering",
+          "#prodmanor"
+        ],
+        "cover_text": "GO MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 509
     }
   },
   "telegram": {
@@ -47753,7 +48446,11 @@
       "501": "2026-12-23-a",
       "502": "2026-12-23-b",
       "503": "2026-12-23-c",
-      "504": "2026-12-23-d"
+      "504": "2026-12-23-d",
+      "506": "2026-12-24-a",
+      "507": "2026-12-24-b",
+      "508": "2026-12-24-c",
+      "509": "2026-12-24-d"
     }
   },
   "settings": {
@@ -48107,7 +48804,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-24": {}
+    "2026-12-24": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
