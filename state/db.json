@@ -48190,6 +48190,735 @@
       },
       "warnings": [],
       "pitch_msg_id": 509
+    },
+    "2026-12-25-a": {
+      "status": "pitched",
+      "created": "2026-12-25T13:12:16.769316+05:30",
+      "day": "2026-12-25",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-25-a",
+        "title": "The Vanishing User",
+        "monster": "null",
+        "concept": "Optional.orElseThrow",
+        "level": "intermediate",
+        "language": "java",
+        "hook": "This silent ghost crashes production every time a user is missing.",
+        "logline": "Junior calls get on an empty Optional, awakening The Null to crash the user service.",
+        "builds_on": "",
+        "topic": "Java Optional.get() on an empty Optional in a service",
+        "tech": "Java",
+        "wake_time": "5:35 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "5:35 PM",
+            "text": "PROD IS DOWN",
+            "sub": "User service crashing on missing…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Vanishing User",
+            "sub": "Never call get without checking first",
+            "kicker": "JAVA SERVICE FAIL",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "A missing database record brought a ghost into production.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "I have no value inside... yet you asked."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Calling get directly on an empty Optional throws a runtime exception.",
+            "actors": [
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.8
+              }
+            ],
+            "lines": [
+              "Optional<String> res = find();",
+              "return res.get();"
+            ],
+            "lang": "java",
+            "file": "UserService.java",
+            "highlight": [
+              2
+            ],
+            "error": "NoSuchElementException: No value present"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "NULL POINTER BL…",
+            "text": "Unchecked get throws raw exception on empty lookup"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "expr_to": "neutral",
+                "expr_at": 0.5
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Let us throw an explicit error instead!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use orElseThrow or orElse to safely handle missing values.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "Optional<String> res = find();",
+              "return res.get();"
+            ],
+            "lang": "java",
+            "file": "UserService.java",
+            "fix_line": 2,
+            "after": "return res.orElseThrow();",
+            "note": "orElseThrow fails gracefully with explicit error intent"
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never call Optional.get directly.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Calling Optional.get() without checking orElseThrow is a ticking time bomb in Java services. When the database returns empty, your API crashes with NoSuchElementException.\n\nHow do you handle empty Optionals in your codebase? @prodmanor",
+        "hashtags": [
+          "#java",
+          "#backend",
+          "#springboot",
+          "#coding",
+          "#programming",
+          "#webdev",
+          "#devhumor"
+        ],
+        "cover_text": "EMPTY OPTIONAL CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 511
+    },
+    "2026-12-25-b": {
+      "status": "pitched",
+      "created": "2026-12-25T13:12:16.769335+05:30",
+      "day": "2026-12-25",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-25-b",
+        "title": "The Double Writer",
+        "monster": "twins",
+        "concept": "sync.Mutex for map writes",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "POV: two goroutines try writing to the exact same Go map at once.",
+        "logline": "Fork & Join mutate a Go map concurrently, triggering an unrecoverable fatal runtime error.",
+        "builds_on": "",
+        "topic": "Go goroutines write the same map: concurrent map writes fatal error",
+        "tech": "Go",
+        "wake_time": "10:42 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "10:42 AM",
+            "text": "PANIC RECOVERY",
+            "sub": "Go runtime crashed with fatal mem…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Double Writer",
+            "sub": "Go maps are not thread safe",
+            "kicker": "CONCURRENCY PANIC",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Two routines tried updating the same key at the same moment.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "We both write to count right now!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Go runtime aborts immediately on unsynchronized map writes.",
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "func (s *S) Inc(k string) {",
+              "  // missing mutex lock",
+              "  s.counts[k]++",
+              "}"
+            ],
+            "lang": "go",
+            "file": "stats.go",
+            "highlight": [
+              3
+            ],
+            "error": "fatal error: concurrent map writes"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "title": "UNRECOVERABLE F…",
+            "text": "Concurrent map writes instantly crash the Go process"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "One at a time! Lock the mutex!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Protect map writes with a Mutex or use sync.Map.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "func (s *S) Inc(k string) {",
+              "  // missing mutex lock",
+              "  s.counts[k]++",
+              "}"
+            ],
+            "lang": "go",
+            "file": "stats.go",
+            "fix_line": 2,
+            "after": "  s.mu.Lock(); defer s.mu.Unlock()",
+            "note": "Mutex locks serialize map access across goroutines"
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Lock shared maps in Go or use sync.Map.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Go maps are not safe for concurrent use. If two goroutines write to a map at the same time, the Go runtime crashes instantly with a non-recoverable fatal error.\n\nDo you run tests with the -race flag on CI? @prodmanor",
+        "hashtags": [
+          "#golang",
+          "#concurrency",
+          "#backend",
+          "#coding",
+          "#softwareengineering",
+          "#devhumor"
+        ],
+        "cover_text": "GO MAP CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 512
+    },
+    "2026-12-25-c": {
+      "status": "pitched",
+      "created": "2026-12-25T13:12:16.769341+05:30",
+      "day": "2026-12-25",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-25-c",
+        "title": "The Loop Collector",
+        "monster": "caller",
+        "concept": "circular structure JSON replacer",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Your API route breaks if your object points back to itself.",
+        "logline": "The Caller stacks recursively when JSON.stringify encounters a circular reference.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "4:25 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "4:25 AM",
+            "text": "500 SERVER ERROR",
+            "sub": "Express route throwing circular J…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Loop Collector",
+            "sub": "Self-referencing objects break JSON stringify",
+            "kicker": "SERIALIZATION FAULT",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "An object pointing to itself caused an infinite call loop.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "I call my parent, who calls me back!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "JSON stringify cannot handle circular links without a custom replacer.",
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "copies": 4
+              }
+            ],
+            "lines": [
+              "const node = { id: 1 };",
+              "node.self = node;",
+              "return JSON.stringify(node);"
+            ],
+            "lang": "javascript",
+            "file": "logger.js",
+            "highlight": [
+              3
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "copies": 4
+              }
+            ],
+            "title": "CALL STACK OVER…",
+            "text": "JSON stringify loops endlessly until Node throws TypeError"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "copies": 1
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Pass a replacer function to drop circular links."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use a replacer function or WeakSet to remove cycles.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "copies": 1
+              }
+            ],
+            "lines": [
+              "const node = { id: 1 };",
+              "node.self = node;",
+              "return JSON.stringify(node);"
+            ],
+            "lang": "javascript",
+            "file": "logger.js",
+            "fix_line": 3,
+            "after": "return JSON.stringify(node, safe);",
+            "note": "Custom replacer filters out circular references safely"
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Clean circular references before calling stringify.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "JSON.stringify throws a TypeError whenever an object contains a circular reference. This happens often when serializing ORM models or complex graph objects.\n\nHave you ever shipped a circular JSON crash to production? @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#coding",
+          "#frontend",
+          "#backend",
+          "#devhumor"
+        ],
+        "cover_text": "CIRCULAR JSON BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 513
+    },
+    "2026-12-25-d": {
+      "status": "pitched",
+      "created": "2026-12-25T13:12:16.769345+05:30",
+      "day": "2026-12-25",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-25-d",
+        "title": "The Trapped Worker",
+        "monster": "leak",
+        "concept": "buffered channel goroutine leak prevention",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "This memory leak stays completely hidden until server memory explodes.",
+        "logline": "The Leak expands quietly as abandoned goroutines block forever on unbuffered channel sends.",
+        "builds_on": "",
+        "topic": "Go goroutine leak: goroutine blocked forever on a channel nobody reads",
+        "tech": "Go",
+        "wake_time": "4:56 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "4:56 AM",
+            "text": "OOM KILLED",
+            "sub": "Go service RAM continuously climb…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Trapped Worker",
+            "sub": "Unbuffered channels block abandoned goroutines forever",
+            "kicker": "GOROUTINE LEAK",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "When a select times out, unbuffered sends block forever.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "action": "enter_right"
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "Nobody read my channel... so I stayed..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "If context times out, the goroutine hangs on channel write.",
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.4,
+                "action": "grow"
+              }
+            ],
+            "lines": [
+              "ch := make(chan string)",
+              "go func() { ch <- fetch() }()",
+              "select {",
+              "case r := <-ch: return r",
+              "case <-ctx.Done(): return \"\"",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "highlight": [
+              1,
+              2
+            ],
+            "error": "goroutine blocked on channel send forever"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.6
+              }
+            ],
+            "title": "MEMORY EXHAUSTI…",
+            "text": "Leaked goroutines hold allocated stack memory endlessly"
+          },
+          {
+            "type": "scene",
+            "dur": 3.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "A buffer size of one lets the worker exit!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Use a buffered channel so goroutines never block on abandoned sends.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "ch := make(chan string)",
+              "go func() { ch <- fetch() }()",
+              "select {",
+              "case r := <-ch: return r",
+              "case <-ctx.Done(): return \"\"",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "fix_line": 1,
+            "after": "ch := make(chan string, 1)",
+            "note": "Buffered channels allow non-blocking sends when receiver leaves"
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Use buffered channels when goroutines might be abandoned.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In Go, writing to an unbuffered channel blocks until another goroutine reads. If your caller returns early due to a timeout, the background worker blocks forever and leaks memory.\n\nHow do you profile memory leaks in your Go services? @prodmanor",
+        "hashtags": [
+          "#golang",
+          "#concurrency",
+          "#backend",
+          "#microservices",
+          "#coding",
+          "#devhumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "GOROUTINE LEAK BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 514
     }
   },
   "telegram": {
@@ -48450,7 +49179,11 @@
       "506": "2026-12-24-a",
       "507": "2026-12-24-b",
       "508": "2026-12-24-c",
-      "509": "2026-12-24-d"
+      "509": "2026-12-24-d",
+      "511": "2026-12-25-a",
+      "512": "2026-12-25-b",
+      "513": "2026-12-25-c",
+      "514": "2026-12-25-d"
     }
   },
   "settings": {
@@ -48809,7 +49542,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-25": {}
+    "2026-12-25": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
