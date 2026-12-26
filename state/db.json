@@ -48919,6 +48919,820 @@
       },
       "warnings": [],
       "pitch_msg_id": 514
+    },
+    "2026-12-26-a": {
+      "status": "pitched",
+      "created": "2026-12-26T12:14:22.501503+05:30",
+      "day": "2026-12-26",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-26-a",
+        "title": "The Frozen Loop",
+        "monster": "twins",
+        "concept": "blocking I/O in asyncio event loop",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: You wrote async code but your entire API server just froze.",
+        "logline": "Junior's async endpoint freezes under load because a synchronous requests call blocks the single-threaded event loop.",
+        "builds_on": "",
+        "topic": "blocking requests.get inside async def freezes the event loop",
+        "tech": "Python asyncio",
+        "wake_time": "7:07 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Seven zero seven P M. Prod is completely unresponsive.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "7:07 PM",
+            "text": "PROD IS DOWN",
+            "sub": "FastAPI server unresponsive under…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Frozen Loop",
+            "sub": "Synchronous I/O in an async event loop",
+            "kicker": "PYTHON ASYNCIO",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Asyncio runs on one thread. One synchronous HTTP request halts every user.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "idle",
+                "expr_to": "happy",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is every user request stuck?!"
+              },
+              {
+                "who": "twins",
+                "text": "You blocked our single event loop!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "@app.get('/user/{id}')",
+              "async def get_user(id: int):",
+              "    # Synchronous blocking call!",
+              "    res = requests.get(f'/api/{id}')",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "main.py",
+            "highlight": [
+              4
+            ],
+            "error": "WARNING: Event loop blocked for 4.12s"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.5,
+                "scale": 1.2,
+                "action": "idle"
+              }
+            ],
+            "title": "EVENT LOOP FROZ…",
+            "text": "Synchronous network call blocked all concurrent async tasks."
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "narration": "Yield control back to the event loop while waiting for network responses.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "idle",
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "Use an non-blocking async HTTP client!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "@app.get('/user/{id}')",
+              "async def get_user(id: int):",
+              "    # Synchronous blocking call!",
+              "    res = requests.get(f'/api/{id}')",
+              "    return res.json()"
+            ],
+            "lang": "python",
+            "file": "main.py",
+            "fix_line": 4,
+            "after": "    res = await client.get(f'/api/{id}')",
+            "note": "httpx.AsyncClient yields control to the event loop during network requests."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never run synchronous I/O inside async functions without executor delegation.",
+            "cta": "Follow before your next deploy freezes.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Using synchronous libraries like requests inside an async def endpoint blocks Python's single-threaded event loop, stalling every other user request until it completes. Swap it for httpx or wrap it in asyncio.to_thread! Have you ever accidentally frozen your FastAPI server with requests? Tell us below. @prodmanor",
+        "hashtags": [
+          "#python",
+          "#asyncio",
+          "#fastapi",
+          "#backend",
+          "#webdev",
+          "#programming",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "ASYNC LOOP FROZE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 516
+    },
+    "2026-12-26-b": {
+      "status": "pitched",
+      "created": "2026-12-26T12:14:22.501523+05:30",
+      "day": "2026-12-26",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-26-b",
+        "title": "The Echo Chamber",
+        "monster": "caller",
+        "concept": "circular structure JSON serialization",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This phone ghost crashes your API whenever objects reference each other.",
+        "logline": "Sending a user object containing a circular team reference causes res.json to throw a fatal TypeError.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "6:40 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Six forty A M. An Express API route just crashed.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "6:40 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Express server crashed on respons…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Echo Chamber",
+            "sub": "Circular references in JSON serialization",
+            "kicker": "JAVASCRIPT",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "JSON stringify cannot traverse cyclic data structures.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "expr_to": "happy",
+                "expr_at": 0.5,
+                "copies": 3
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did JSON stringify crash?"
+              },
+              {
+                "who": "caller",
+                "text": "Parent calls child, child calls parent!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "const user = { name: 'Alex' };",
+              "const team = { admin: user };",
+              "user.team = team; // circular link!",
+              "",
+              "res.json(user);"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              3,
+              5
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.5,
+                "scale": 1.2,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "title": "TYPE ERROR",
+            "text": "JSON serialization entered an infinite recursion loop."
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "narration": "Pass a custom replacer function to skip recurring object keys.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "idle",
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Filter cyclic keys with a replacer!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "const user = { name: 'Alex' };",
+              "const team = { admin: user };",
+              "user.team = team; // circular link!",
+              "",
+              "res.json(user);"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 5,
+            "after": "res.json(user, (k, v) => k === 'admin' ?",
+            "note": "A custom replacer function strips circular references during JSON serialization."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Pass a replacer function or strip back-references before serializing to JSON.",
+            "cta": "Save this before your next API response crashes.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "JSON.stringify throws a fatal TypeError if an object contains a reference to itself or a parent structure. Pass a custom replacer function to ignore back-references or delete the circular property before serializing! What is your favorite way to handle circular objects in JS? Let us know! @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#expressjs",
+          "#webdevelopment",
+          "#backend",
+          "#bugs",
+          "#codinghumor",
+          "#prodmanor"
+        ],
+        "cover_text": "CIRCULAR JSON CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 517
+    },
+    "2026-12-26-c": {
+      "status": "pitched",
+      "created": "2026-12-26T12:14:22.501527+05:30",
+      "day": "2026-12-26",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-26-c",
+        "title": "The Uninitialized Room",
+        "monster": "null",
+        "concept": "nil map assignment panic in Go",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "Why does reading a nil Go map work, but writing to it crashes prod?",
+        "logline": "A Go service panics when writing user metrics to an uninitialized nil map.",
+        "builds_on": "",
+        "topic": "Go nil map write panics in a request handler",
+        "tech": "Go",
+        "wake_time": "5:30 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Five thirty P M. A Go HTTP service just panicked.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "5:30 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Go microservice panics in request…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Uninitialized Room",
+            "sub": "Writing to an uninitialized nil map in Go",
+            "kicker": "GO",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "In Go, reading from a nil map is safe, but writing causes a runtime panic.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "null",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in",
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Reading my map worked fine yesterday!"
+              },
+              {
+                "who": "null",
+                "text": "Nobody allocated my hash table!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "func Track(id string) {",
+              "    var counts map[string]int",
+              "    // Writing to uninitialized map",
+              "    counts[id]++",
+              "}"
+            ],
+            "lang": "go",
+            "file": "tracker.go",
+            "highlight": [
+              2,
+              4
+            ],
+            "error": "panic: assignment to entry in nil map"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.5,
+                "scale": 1.2,
+                "action": "idle"
+              }
+            ],
+            "title": "NIL MAP PANIC",
+            "text": "Runtime panic: assignment to entry in nil map."
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "narration": "Always initialize maps with make or a map literal before assignment.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "idle",
+                "expr_to": "happy",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Initialize me with make before writing!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "func Track(id string) {",
+              "    var counts map[string]int",
+              "    // Writing to uninitialized map",
+              "    counts[id]++",
+              "}"
+            ],
+            "lang": "go",
+            "file": "tracker.go",
+            "fix_line": 2,
+            "after": "    counts := make(map[string]int)",
+            "note": "make() allocates and initializes the map so key assignment succeeds."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Always initialize Go maps with make() before writing key-value pairs.",
+            "cta": "Follow before the next panic hits production.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In Go, declaring `var m map[K]V` leaves the map as nil. While reading from a nil map safely returns zero values, writing to a nil map triggers an immediate runtime panic! Always initialize your maps with `make(map[K]V)` before writing. Has this nil map panic ever caught you in prod? Comment below! @prodmanor",
+        "hashtags": [
+          "#golang",
+          "#go",
+          "#backend",
+          "#programming",
+          "#code",
+          "#softwareengineering",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "GO NIL MAP PANIC"
+      },
+      "warnings": [],
+      "pitch_msg_id": 518
+    },
+    "2026-12-26-d": {
+      "status": "pitched",
+      "created": "2026-12-26T12:14:22.501529+05:30",
+      "day": "2026-12-26",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-26-d",
+        "title": "The Immediate Future",
+        "monster": "ollie",
+        "concept": "32-bit signed integer max delay in setTimeout",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Setting a thirty day setTimeout in Node.js makes your code run right now.",
+        "logline": "Scheduling account deletion 30 days out with setTimeout overflows the 32-bit delay integer, firing it instantly.",
+        "builds_on": "",
+        "topic": "setTimeout longer than 24.8 days fires immediately",
+        "tech": "Node.js",
+        "wake_time": "4:54 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Four fifty four P M. Long-term scheduled tasks fired instantly.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "4:54 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Accounts deleted 30 days ahead of…"
+          },
+          {
+            "type": "title",
+            "dur": 2.0,
+            "text": "The Immediate Future",
+            "sub": "32-bit integer overflow in setTimeout delays",
+            "kicker": "NODE.JS",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "narration": "Node timers store delays in signed 32-bit integers, capping at 24.8 days.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0,
+                "action": "idle",
+                "to": {
+                  "x": 0.75
+                },
+                "expr_to": "happy",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "That timer was set for next month!"
+              },
+              {
+                "who": "ollie",
+                "text": "Thirty days overflows my thirty-two bit max!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "const THIRTY_DAYS = 30 * 24 * 3600 * 100",
+              "",
+              "// Run cleanup in 30 days",
+              "setTimeout(cleanup, THIRTY_DAYS);"
+            ],
+            "lang": "javascript",
+            "file": "cron.js",
+            "highlight": [
+              1,
+              4
+            ],
+            "error": "TimeoutOverflowWarning: 2592000000 does not fit into 32-bit int"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "sfx": [
+              "crash"
+            ],
+            "shake": true,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2,
+                "action": "idle"
+              }
+            ],
+            "title": "TIMEOUT OVERFLOW",
+            "text": "Delay overflowed 2,147,483,647ms and defaulted to 1ms."
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "narration": "In-memory timers aren't designed for multi-week delays.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "idle",
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Store long dates in a database scheduler!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "lines": [
+              "const THIRTY_DAYS = 30 * 24 * 3600 * 100",
+              "",
+              "// Run cleanup in 30 days",
+              "setTimeout(cleanup, THIRTY_DAYS);"
+            ],
+            "lang": "javascript",
+            "file": "cron.js",
+            "fix_line": 4,
+            "after": "scheduleJob(Date.now() + THIRTY_DAYS, cl",
+            "note": "Store long-term schedules in a database instead of in-memory timers."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Never pass delays larger than 2,147,483,647ms (~24.8 days) to setTimeout.",
+            "cta": "Save this before your long timer triggers early.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Node.js stores setTimeout delay values in a signed 32-bit integer. Passing any value larger than 2,147,483,647 milliseconds (~24.8 days) causes an integer overflow, defaulting the timeout delay to 1 millisecond and executing your task instantly! Have you ever had a scheduled job fire weeks early? Let us know! @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#programming",
+          "#backend",
+          "#bugs",
+          "#devhumor",
+          "#prodmanor"
+        ],
+        "cover_text": "SETTIMEOUT OVERFLOW"
+      },
+      "warnings": [],
+      "pitch_msg_id": 519
     }
   },
   "telegram": {
@@ -49183,7 +49997,11 @@
       "511": "2026-12-25-a",
       "512": "2026-12-25-b",
       "513": "2026-12-25-c",
-      "514": "2026-12-25-d"
+      "514": "2026-12-25-d",
+      "516": "2026-12-26-a",
+      "517": "2026-12-26-b",
+      "518": "2026-12-26-c",
+      "519": "2026-12-26-d"
     }
   },
   "settings": {
@@ -49547,7 +50365,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-26": {}
+    "2026-12-26": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
