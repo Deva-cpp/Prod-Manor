@@ -49733,6 +49733,674 @@
       },
       "warnings": [],
       "pitch_msg_id": 519
+    },
+    "2026-12-27-a": {
+      "status": "pitched",
+      "created": "2026-12-27T07:20:57.963938+05:30",
+      "day": "2026-12-27",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-27-a",
+        "title": "The Shifted Midnight",
+        "monster": "ollie",
+        "concept": "timezone-aware datetimes with timezone.utc",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your daily sales report is five hours in the past.",
+        "logline": "Junior discovers why the midnight summary report runs early on UTC production servers.",
+        "builds_on": "",
+        "topic": "naive datetime.now() makes the daily report off by 5.5 hours",
+        "tech": "Python",
+        "wake_time": "2:28 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Two twenty-eight P M. Production generated midnight reports five hours early.",
+            "time": "2:28 PM",
+            "text": "PROD ALERT",
+            "sub": "Daily revenue report is missing e…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Shifted Midnight",
+            "sub": "Naive time skips across timezones",
+            "kicker": "PYTHON DATETIME BUG",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92,
+                "scale": 1.1,
+                "to": {
+                  "x": 0.75
+                }
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Good evening! Or is it tomorrow already?"
+              },
+              {
+                "who": "junior",
+                "text": "The server uses UTC, but my machine used local!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "datetime.now without timezone gives naive local time, failing on UTC servers.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "from datetime import datetime",
+              "",
+              "def generate_report():",
+              "  now = datetime.now()",
+              "  return query_db(since=now)"
+            ],
+            "lang": "python",
+            "file": "reports.py",
+            "highlight": [
+              4
+            ],
+            "error": "Symptom: DB filter off by UTC timezone offset"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.1,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "I was only five hours off!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from datetime import datetime",
+              "",
+              "def generate_report():",
+              "  now = datetime.now()",
+              "  return query_db(since=now)"
+            ],
+            "lang": "python",
+            "file": "reports.py",
+            "fix_line": 4,
+            "after": "  now = datetime.now(timezone.utc)",
+            "note": "timezone.utc forces explicit UTC timestamps everywhere."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always pass explicit timezone.utc to datetime.now in backend systems.",
+            "cta": "Follow @prodmanor before your next deploy.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Naive python datetimes take down your reporting pipeline the moment you deploy to cloud servers running UTC. Always specify timezone.utc!\n\nHave you ever been burned by timezone offsets in production? Drop a comment below!\n\nFollow @prodmanor for daily dev horrors.",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#timezone",
+          "#codinghumor",
+          "#devlife",
+          "#softwareengineering",
+          "#webdev"
+        ],
+        "cover_text": "PYTHON TIMEZONE BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 521
+    },
+    "2026-12-27-b": {
+      "status": "pitched",
+      "created": "2026-12-27T07:20:57.963958+05:30",
+      "day": "2026-12-27",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-27-b",
+        "title": "The Unwritten Map",
+        "monster": "null",
+        "concept": "explicit Go map initialization before writes",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "This Go bug crashes your app the instant you write to it.",
+        "logline": "Junior's Go HTTP handler panics because a declared map variable was never initialized.",
+        "builds_on": "",
+        "topic": "Go nil map write panics in a request handler",
+        "tech": "Go",
+        "wake_time": "9:38 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Nine thirty-eight P M. A Go HTTP request handler is crashing instantly.",
+            "time": "9:38 PM",
+            "text": "PANIC IN PROD",
+            "sub": "API pods crashing on user analyti…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Unwritten Map",
+            "sub": "Writing to a nil map panics in Go",
+            "kicker": "GO PANIC",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "You can read me, but don't write to me..."
+              },
+              {
+                "who": "junior",
+                "text": "The entire server process just crashed!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "In Go, reading a nil map returns zero, but writing to a nil map panics.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "func InitHits() map[string]int {",
+              "  var hits map[string]int",
+              "  hits[\"users\"] = 1",
+              "  return hits",
+              "}"
+            ],
+            "lang": "go",
+            "file": "tracker.go",
+            "highlight": [
+              2,
+              3
+            ],
+            "error": "panic: assignment to entry in nil map"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "I need make() before I can hold values!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "func InitHits() map[string]int {",
+              "  var hits map[string]int",
+              "  hits[\"users\"] = 1",
+              "  return hits",
+              "}"
+            ],
+            "lang": "go",
+            "file": "tracker.go",
+            "fix_line": 2,
+            "after": "  hits := make(map[string]int)",
+            "note": "make allocates memory for the map before key assignment."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always initialize Go maps with make() or a literal before writing.",
+            "cta": "Save this and follow @prodmanor for more Go tips.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In Go, a nil map is safe for reading but panics immediately on any write operation! Allocate memory with make() or a map literal first.\n\nHave you ever had a nil map panic take down a production pod? Tell us below!\n\nFollow @prodmanor for more backend dev bugs.",
+        "hashtags": [
+          "#golang",
+          "#go",
+          "#backend",
+          "#programming",
+          "#softwareengineering",
+          "#codinghumor",
+          "#devops"
+        ],
+        "cover_text": "GO NIL MAP PANIC"
+      },
+      "warnings": [],
+      "pitch_msg_id": 522
+    },
+    "2026-12-27-c": {
+      "status": "pitched",
+      "created": "2026-12-27T07:20:57.963963+05:30",
+      "day": "2026-12-27",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-27-c",
+        "title": "The Fragile Batch",
+        "monster": "twins",
+        "concept": "Promise.allSettled for partial batch resilience",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: one failed request deleted 99 successful results.",
+        "logline": "Fork & Join show Junior why Promise.all discards all resolved promises when a single network call fails.",
+        "builds_on": "",
+        "topic": "Promise.all drops every result when one request fails",
+        "tech": "JavaScript",
+        "wake_time": "8:31 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Eight thirty-one P M. One invalid user ID broke the entire dashboard load.",
+            "time": "8:31 PM",
+            "text": "BATCH FAILED",
+            "sub": "Dashboard load threw 500 error"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Fragile Batch",
+            "sub": "Promise.all rejects fast on any single failure",
+            "kicker": "ASYNC JS BUG",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "Item forty-two failed! Throw everything away!"
+              },
+              {
+                "who": "junior",
+                "text": "Wait, ninety-nine requests succeeded!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Promise.all short-circuits instantly on the first rejection, ignoring all other results.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "async function fetchAll(urls) {",
+              "  const promises = urls.map(fetch);",
+              "  return await Promise.all(promises);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "batch.js",
+            "highlight": [
+              3
+            ],
+            "error": "UnhandledPromiseRejection: Fetch failed on item 42"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "Use Promise.allSettled to capture both outcomes!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "async function fetchAll(urls) {",
+              "  const promises = urls.map(fetch);",
+              "  return await Promise.all(promises);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "batch.js",
+            "fix_line": 3,
+            "after": "  return await Promise.allSettled(promis",
+            "note": "Promise.allSettled waits for all promises and reports status for each."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Use Promise.allSettled when batch operations should succeed partially.",
+            "cta": "Share with a team mate and follow @prodmanor.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Promise.all fails fast: if 1 request out of 100 rejects, you lose every single result! Use Promise.allSettled when you want partial success across batch jobs.\n\nDo you use Promise.all or Promise.allSettled in your batch jobs? Let us know below!\n\nFollow @prodmanor for daily JavaScript insights.",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#async",
+          "#frontend",
+          "#nodejs",
+          "#codinghumor",
+          "#fullstack"
+        ],
+        "cover_text": "PROMISE.ALL TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 523
+    },
+    "2026-12-27-d": {
+      "status": "pitched",
+      "created": "2026-12-27T07:20:57.963966+05:30",
+      "day": "2026-12-27",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-27-d",
+        "title": "The Unbounded Cache",
+        "monster": "leak",
+        "concept": "bounded caching with lru_cache maxsize",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your fast memory cache is actually an out of memory trap.",
+        "logline": "The Leak grows infinitely because Junior used maxsize=None on an lru_cache in a production server.",
+        "builds_on": "",
+        "topic": "module-level dict cache in a long-running server grows forever",
+        "tech": "Python",
+        "wake_time": "9:56 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "narration": "Nine fifty-six P M. Container worker killed by out of memory error.",
+            "time": "9:56 PM",
+            "text": "OOM KILLED",
+            "sub": "Container worker memory hit 100%"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Unbounded Cache",
+            "sub": "lru_cache without maxsize grows forever",
+            "kicker": "PYTHON MEMORY LEAK",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2,
+                "action": "grow",
+                "amount": 1.8
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "...more?"
+              },
+              {
+                "who": "junior",
+                "text": "The user lookup cache consumed four gigabytes!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "maxsize equals None creates an unbounded cache that never evicts old entries.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.9
+              }
+            ],
+            "lines": [
+              "from functools import lru_cache",
+              "",
+              "@lru_cache(maxsize=None)",
+              "def get_user(user_id):",
+              "  return db_fetch(user_id)"
+            ],
+            "lang": "python",
+            "file": "service.py",
+            "highlight": [
+              3
+            ],
+            "error": "MemoryError: OOMKilled process (RAM at 100%)"
+          },
+          {
+            "type": "scene",
+            "dur": 3.2,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.8,
+                "action": "shrink"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Setting explicit maxsize caps memory usage!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flicker"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from functools import lru_cache",
+              "",
+              "@lru_cache(maxsize=None)",
+              "def get_user(user_id):",
+              "  return db_fetch(user_id)"
+            ],
+            "lang": "python",
+            "file": "service.py",
+            "fix_line": 3,
+            "after": "@lru_cache(maxsize=1024)",
+            "note": "Setting maxsize enables LRU eviction when limit is reached."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always set explicit maxsize bounds on in-memory caches.",
+            "cta": "Follow @prodmanor before your next memory leak.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Using lru_cache(maxsize=None) in Python creates an infinite cache that will eventually crash your container with an OOMKilled error. Always set an explicit maxsize bound!\n\nHave you ever leaked memory with an unbounded cache in production? Tell us below!\n\nFollow @prodmanor for real production bugs.",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#memoryleak",
+          "#devops",
+          "#codinghumor",
+          "#softwareengineering",
+          "#pythonprogramming"
+        ],
+        "cover_text": "PYTHON MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 524
     }
   },
   "telegram": {
@@ -50001,7 +50669,11 @@
       "516": "2026-12-26-a",
       "517": "2026-12-26-b",
       "518": "2026-12-26-c",
-      "519": "2026-12-26-d"
+      "519": "2026-12-26-d",
+      "521": "2026-12-27-a",
+      "522": "2026-12-27-b",
+      "523": "2026-12-27-c",
+      "524": "2026-12-27-d"
     }
   },
   "settings": {
@@ -50370,7 +51042,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-27": {}
+    "2026-12-27": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
