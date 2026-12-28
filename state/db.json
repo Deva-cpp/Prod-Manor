@@ -50401,6 +50401,542 @@
       },
       "warnings": [],
       "pitch_msg_id": 524
+    },
+    "2026-12-28-a": {
+      "status": "pitched",
+      "created": "2026-12-28T11:10:44.802481+05:30",
+      "day": "2026-12-28",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-28-a",
+        "title": "The Infinite Ring",
+        "monster": "caller",
+        "concept": "circular structure JSON serialization with replacer",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This phone call crashes your logger every time a user signs up",
+        "logline": "Junior tries to log a user object that references itself, causing JSON.stringify to explode.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "2:05 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Two oh five P M. A user logged in, and the logger exploded.",
+            "time": "2:05 PM",
+            "text": "PROD IS DOWN",
+            "sub": "TypeError in Logger Middleware"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Infinite Ring",
+            "sub": "When an object holds a reference to itself",
+            "kicker": "PROD MANOR #101",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why are you calling yourself?"
+              },
+              {
+                "who": "caller",
+                "text": "Because I am inside myself!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.15
+              }
+            ],
+            "lines": [
+              "const user = { name: \"Junior\" };",
+              "user.parent = user;",
+              "const log = JSON.stringify(user);"
+            ],
+            "lang": "javascript",
+            "file": "logger.js",
+            "highlight": [
+              2,
+              3
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "title": "CIRCULAR STRUCT…",
+            "text": "JSON.stringify loops endlessly through parent reference"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "lines": [
+              "const user = { name: \"Junior\" };",
+              "user.parent = user;",
+              "const log = JSON.stringify(user);"
+            ],
+            "lang": "javascript",
+            "file": "logger.js",
+            "fix_line": 3,
+            "after": "const log = JSON.stringify(user, safeRep",
+            "note": "Use a custom replacer or WeakSet to prune circular references."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Never stringify raw circular objects without a replacer.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "twins",
+            "kicker": "Prod saved... for n…"
+          }
+        ],
+        "caption": "Ever had a simple console log or request logger crash your entire Node service? Passing circular objects into JSON.stringify causes an unhandled TypeError that instantly downs your app. Always use a replacer function or safe serializer library. Have you shipped a circular JSON crash to prod? Tag @prodmanor with your story!",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#programming",
+          "#backend",
+          "#nodejs",
+          "#codinghumor",
+          "#devops"
+        ],
+        "cover_text": "CIRCULAR JSON CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 526
+    },
+    "2026-12-28-b": {
+      "status": "pitched",
+      "created": "2026-12-28T11:10:44.802501+05:30",
+      "day": "2026-12-28",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-28-b",
+        "title": "The All Or Nothing Twins",
+        "monster": "twins",
+        "concept": "Promise.allSettled for failure-tolerant parallel requests",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: one tiny search query failed, so your entire dashboard vanished",
+        "logline": "Junior fetches users, posts, and ads with Promise.all, but a single ad failure wipes out the entire dashboard.",
+        "builds_on": "",
+        "topic": "Promise.all drops every result when one request fails",
+        "tech": "JavaScript",
+        "wake_time": "2:31 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Two thirty one P M. One API endpoint timed out, destroying everything.",
+            "time": "2:31 PM",
+            "text": "PROD IS DOWN",
+            "sub": "All dashboard widgets empty"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The All Or Nothing Twins",
+            "sub": "Promise.all fast-fails on single rejection",
+            "kicker": "PROD MANOR #102",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "twins",
+                "text": "If one of us fails, we both crash!"
+              },
+              {
+                "who": "junior",
+                "text": "Can't you just keep the good data?"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.15
+              }
+            ],
+            "lines": [
+              "const results = await",
+              "  Promise.all([",
+              "    getUsers(),",
+              "    getPosts(),",
+              "    getAds()",
+              "  ]);"
+            ],
+            "lang": "javascript",
+            "file": "dashboard.js",
+            "highlight": [
+              2
+            ],
+            "error": "Error: Failed to fetch ads (Promise.all short-circuited)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "title": "DASHBOARD WIPE…",
+            "text": "Users and posts were ready, but Promise.all rejected everything"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "lines": [
+              "const results = await",
+              "  Promise.all([",
+              "    getUsers(),",
+              "    getPosts(),",
+              "    getAds()",
+              "  ]);"
+            ],
+            "lang": "javascript",
+            "file": "dashboard.js",
+            "fix_line": 2,
+            "after": "  Promise.allSettled([",
+            "note": "Promise.allSettled preserves partial results when individual calls fail."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Use Promise.allSettled for failure-tolerant batch fetching.",
+            "cta": "Save this before your next deploy.",
+            "next_monster": "leak",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Using Promise.all for independent UI widgets is a dangerous trap. If one non-critical endpoint fails, Promise.all rejects immediately and discards all successful data. Switch to Promise.allSettled to render partial results gracefully! Do you use Promise.allSettled or Promise.all in your apps? Tell @prodmanor below!",
+        "hashtags": [
+          "#javascript",
+          "#async",
+          "#webdev",
+          "#frontend",
+          "#typescript",
+          "#reactjs",
+          "#programming"
+        ],
+        "cover_text": "PROMISE.ALL TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 527
+    },
+    "2026-12-28-c": {
+      "status": "pitched",
+      "created": "2026-12-28T11:10:44.802506+05:30",
+      "day": "2026-12-28",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-28-c",
+        "title": "The Expanding Listener",
+        "monster": "leak",
+        "concept": "request-scoped event listener leaks in Node.js",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Why does your Node app get slower after every single HTTP request?",
+        "logline": "Junior registers event listeners inside an Express route, causing Node.js memory to inflate with every hit.",
+        "builds_on": "",
+        "topic": "EventEmitter listener added per request: MaxListenersExceededWarning",
+        "tech": "Node.js",
+        "wake_time": "12:55 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Twelve fifty five P M. Every HTTP request makes the server bigger.",
+            "time": "12:55 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Node process memory at 98%"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Expanding Listener",
+            "sub": "MaxListenersExceededWarning in Node.js",
+            "kicker": "PROD MANOR #103",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "grow"
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "...more listeners?"
+              },
+              {
+                "who": "junior",
+                "text": "Stop binding events inside the route!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.15
+              }
+            ],
+            "lines": [
+              "app.get('/order', (req, res) => {",
+              "  bus.on('paid', () => send());",
+              "  res.send('Processing');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "MaxListenersExceededWarning: 11 paid listeners added to [EventEmitter]"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "title": "MEMORY LEAK IN…",
+            "text": "Thousands of duplicate event listeners consuming server RAM"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "lines": [
+              "app.get('/order', (req, res) => {",
+              "  bus.on('paid', () => send());",
+              "  res.send('Processing');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  bus.once('paid', () => send());",
+            "note": "Use .once() or static global listeners to prevent memory accumulation."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Never attach permanent EventEmitter listeners inside route handlers.",
+            "cta": "Follow before the next leak grows.",
+            "next_monster": "null",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "Adding an EventEmitter listener inside an HTTP route handler leaks memory on every single incoming request. Node won't garbage collect those callbacks! Use .once() for single events or attach listeners globally outside the request handler. Have you ever seen MaxListenersExceededWarning in your logs? Ask @prodmanor how to debug it!",
+        "hashtags": [
+          "#nodejs",
+          "#expressjs",
+          "#javascript",
+          "#backend",
+          "#memoryleak",
+          "#coding",
+          "#webdev"
+        ],
+        "cover_text": "NODE MEMORY LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 528
+    },
+    "2026-12-28-d": {
+      "status": "pitched",
+      "created": "2026-12-28T11:10:44.802509+05:30",
+      "day": "2026-12-28",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-28-d",
+        "title": "The Invisible Cast",
+        "monster": "null",
+        "concept": "runtime schema validation vs type assertions",
+        "level": "intermediate",
+        "language": "typescript",
+        "hook": "Type assertions do not protect your TypeScript app at runtime",
+        "logline": "Junior uses 'as User' to cast raw API JSON in TypeScript, but missing runtime fields trigger a crash when accessed.",
+        "builds_on": "",
+        "topic": "TypeScript 'as User' cast trusts unvalidated API JSON",
+        "tech": "TypeScript",
+        "wake_time": "8:42 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.0,
+            "narration": "Eight forty two P M. TypeScript said the data was safe. TypeScript lied.",
+            "time": "8:42 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Uncaught TypeError: profile is un…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Invisible Cast",
+            "sub": "TypeScript type assertions runtime failure",
+            "kicker": "PROD MANOR #104",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The compiler said you were valid!"
+              },
+              {
+                "who": "null",
+                "text": "Nobody checked me at runtime..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.15
+              }
+            ],
+            "lines": [
+              "const res = await fetch('/user');",
+              "const data = await res.json();",
+              "const user = data as User;",
+              "console.log(user.profile.name);"
+            ],
+            "lang": "typescript",
+            "file": "profile.ts",
+            "highlight": [
+              3,
+              4
+            ],
+            "error": "TypeError: Cannot read properties of undefined (reading 'name')"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "title": "RUNTIME TYPE CR…",
+            "text": "'as User' is erased by the compiler and performs zero checks"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "lines": [
+              "const res = await fetch('/user');",
+              "const data = await res.json();",
+              "const user = data as User;",
+              "console.log(user.profile.name);"
+            ],
+            "lang": "typescript",
+            "file": "profile.ts",
+            "fix_line": 3,
+            "after": "const user = UserSchema.parse(data);",
+            "note": "Validate API payloads at runtime using Zod schemas, not 'as' casts."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Type assertions are not runtime safety guarantees.",
+            "cta": "Save this before your next TypeScript deploy.",
+            "next_monster": "ollie",
+            "kicker": "Prod Manor"
+          }
+        ],
+        "caption": "TypeScript types completely disappear when compiled to JavaScript. Writing 'as User' only tricks the compiler into ignoring missing runtime data, leading to production crashes on undefined properties. Use runtime validators like Zod or Valibot to parse API payloads safely. What library do you use for runtime validation? Tell @prodmanor!",
+        "hashtags": [
+          "#typescript",
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#reactjs",
+          "#zod",
+          "#programming"
+        ],
+        "cover_text": "TYPESCRIPT 'AS' TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 529
     }
   },
   "telegram": {
@@ -50673,7 +51209,11 @@
       "521": "2026-12-27-a",
       "522": "2026-12-27-b",
       "523": "2026-12-27-c",
-      "524": "2026-12-27-d"
+      "524": "2026-12-27-d",
+      "526": "2026-12-28-a",
+      "527": "2026-12-28-b",
+      "528": "2026-12-28-c",
+      "529": "2026-12-28-d"
     }
   },
   "settings": {
@@ -51047,7 +51587,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-28": {}
+    "2026-12-28": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
