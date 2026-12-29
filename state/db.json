@@ -50937,6 +50937,672 @@
       },
       "warnings": [],
       "pitch_msg_id": 529
+    },
+    "2026-12-29-a": {
+      "status": "pitched",
+      "created": "2026-12-29T12:41:12.899209+05:30",
+      "day": "2026-12-29",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-29-a",
+        "title": "The Shifted Midnight",
+        "monster": "ollie",
+        "concept": "timezone-aware datetimes with timezone.utc",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: your daily revenue report is off by five hours every single morning",
+        "logline": "A naive datetime makes the midnight batch run in the middle of the workday.",
+        "builds_on": "",
+        "topic": "naive datetime.now() makes the daily report off by 5.5 hours",
+        "tech": "Python",
+        "wake_time": "8:20 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "8:20 AM",
+            "text": "PROD ALERT",
+            "sub": "Daily report ran at noon instead…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Shifted Midnight",
+            "sub": "naive datetime.now() hides your server local time",
+            "kicker": "EPISODE 01",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0,
+                "action": "enter_right"
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Your server clock lives in another timezone."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from datetime import datetime",
+              "",
+              "def run_daily_report():",
+              "    now = datetime.now()",
+              "    print(f\"Running at {now}\")"
+            ],
+            "lang": "python",
+            "file": "reports.py",
+            "highlight": [
+              4
+            ],
+            "error": "RuntimeWarning: Naive datetime constructed without timezone info"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "It worked fine on my local laptop."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from datetime import datetime",
+              "",
+              "def run_daily_report():",
+              "    now = datetime.now()",
+              "    print(f\"Running at {now}\")"
+            ],
+            "lang": "python",
+            "file": "reports.py",
+            "fix_line": 4,
+            "after": "    now = datetime.now(timezone.utc)",
+            "note": "Always attach timezone.utc to production timestamps."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Naive datetimes default to local server time and break across zones.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "POV: you deploy a Python script with datetime.now() and your cloud host runs on UTC while your team runs on local time. Never let naive datetimes touch your cron jobs. Save this for your next backend deploy, and drop a comment if your server time has ever betrayed you! @prodmanor",
+        "hashtags": [
+          "#coding",
+          "#python",
+          "#backend",
+          "#programming",
+          "#webdev",
+          "#devlife",
+          "#coder",
+          "#softwareengineer"
+        ],
+        "cover_text": "NAIVE DATETIME"
+      },
+      "warnings": [],
+      "pitch_msg_id": 531
+    },
+    "2026-12-29-b": {
+      "status": "pitched",
+      "created": "2026-12-29T12:41:12.899228+05:30",
+      "day": "2026-12-29",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-29-b",
+        "title": "The Infinite Loop Serializer",
+        "monster": "caller",
+        "concept": "circular JSON serialization handling",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This ghost crashes your entire API worker just by existing in your state tree.",
+        "logline": "A circular reference causes JSON.stringify to throw a maximum call stack size exceeded error.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "4:04 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "4:04 AM",
+            "text": "STACK OVERFLOW",
+            "sub": "API response worker crashed with…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Infinite Loop Serializer",
+            "sub": "JSON.stringify meets circular references",
+            "kicker": "EPISODE 02",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "The parent points to the child, which points back."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "const user = { name: 'Alice' };",
+              "user.self = user;",
+              "",
+              "function sendLog(data) {",
+              "  return JSON.stringify(data);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "logger.js",
+            "highlight": [
+              5
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.2,
+                "action": "idle"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Hold on, I'll just drop the back-reference."
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "const user = { name: 'Alice' };",
+              "user.self = user;",
+              "",
+              "function sendLog(data) {",
+              "  return JSON.stringify(data);",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "logger.js",
+            "fix_line": 5,
+            "after": "  return JSON.stringify(data, (key, val)",
+            "note": "Use a replacer function to strip circular keys."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "JSON.stringify throws on circular references unless you filter them out.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "POV: you try to log a complex reactive state object in Node.js and JSON.stringify instantly takes down the process. Have you ever been haunted by circular structures? Save this fix for your logger, and follow @prodmanor for more late-night debugging horrors!",
+        "hashtags": [
+          "#coding",
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#programming",
+          "#softwareengineer",
+          "#devhumor",
+          "#code"
+        ],
+        "cover_text": "CIRCULAR JSON"
+      },
+      "warnings": [],
+      "pitch_msg_id": 532
+    },
+    "2026-12-29-c": {
+      "status": "pitched",
+      "created": "2026-12-29T12:41:12.899232+05:30",
+      "day": "2026-12-29",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-29-c",
+        "title": "Nobody Checked On Him",
+        "monster": "null",
+        "concept": "defensive status checks before parsing empty API responses",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This polite little ghost crashes your frontend because nobody checked if he had…",
+        "logline": "Calling .json() on a 204 No Content response throws an unexpected end of json input error.",
+        "builds_on": "",
+        "topic": "API returns 204 No Content and res.json() throws",
+        "tech": "JavaScript",
+        "wake_time": "5:02 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "5:02 AM",
+            "text": "CLIENT CRASH",
+            "sub": "Unhandled rejection in fetch resp…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "Nobody Checked On Him",
+            "sub": "res.json() meets 204 No Content",
+            "kicker": "EPISODE 03",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in"
+              }
+            ],
+            "say": [
+              {
+                "who": "null",
+                "text": "Nobody checked on my status code..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "async function deleteItem(id) {",
+              "  const res = await fetch(`/api/items/${",
+              "    method: 'DELETE'",
+              "  });",
+              "  return res.json();",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "highlight": [
+              5
+            ],
+            "error": "SyntaxError: Unexpected end of JSON input"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "idle"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Right, a delete returns nothing."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "async function deleteItem(id) {",
+              "  const res = await fetch(`/api/items/${",
+              "    method: 'DELETE'",
+              "  });",
+              "  return res.json();",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "api.js",
+            "fix_line": 5,
+            "after": "  return res.status === 204 ? null : res",
+            "note": "Verify content existence before parsing the stream."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Always check status 204 before calling .json() on fetch responses.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "POV: your backend returns 204 No Content on a successful delete, but your frontend blindly calls .json() anyway. Have you checked on your null responses today? Save this pattern, and follow @prodmanor for daily bug hunts!",
+        "hashtags": [
+          "#coding",
+          "#javascript",
+          "#frontend",
+          "#webdev",
+          "#programming",
+          "#react",
+          "#softwareengineer",
+          "#devlife"
+        ],
+        "cover_text": "204 NO CONTENT"
+      },
+      "warnings": [],
+      "pitch_msg_id": 533
+    },
+    "2026-12-29-d": {
+      "status": "pitched",
+      "created": "2026-12-29T12:41:12.899234+05:30",
+      "day": "2026-12-29",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-29-d",
+        "title": "The Slime Queue",
+        "monster": "leak",
+        "concept": "Promise.all concurrency limiting for async loops",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "Running async awaits inside a standard for loop turns your app into a bottlenec…",
+        "logline": "A sequential loop over 100 network requests drains memory and slows execution to a crawl.",
+        "builds_on": "",
+        "topic": "await inside a for loop makes 100 API calls run one by one",
+        "tech": "JavaScript",
+        "wake_time": "11:05 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "shake": true,
+            "time": "11:05 PM",
+            "text": "HIGH LATENCY",
+            "sub": "Batch sync job taking 45 minutes…"
+          },
+          {
+            "type": "title",
+            "dur": 3.0,
+            "text": "The Slime Queue",
+            "sub": "await inside a sequential for loop",
+            "kicker": "EPISODE 04",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "grow",
+                "amount": 1.8
+              }
+            ],
+            "say": [
+              {
+                "who": "leak",
+                "text": "...one request... at a time..."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "async function syncAll(items) {",
+              "  for (const item of items) {",
+              "    await processItem(item);",
+              "  }",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "sync.js",
+            "highlight": [
+              3
+            ],
+            "error": "PerformanceWarning: Sequential await bottleneck detected"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "neutral",
+                "x": 0.25,
+                "scale": 1.0,
+                "action": "idle"
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.2,
+                "action": "shrink"
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "We need to run these in parallel with Promise.all."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "async function syncAll(items) {",
+              "  for (const item of items) {",
+              "    await processItem(item);",
+              "  }",
+              "}"
+            ],
+            "lang": "javascript",
+            "file": "sync.js",
+            "fix_line": 2,
+            "after": "  await Promise.all(items.map(item => pr",
+            "note": "Map items to promises for concurrent execution."
+          },
+          {
+            "type": "outro",
+            "dur": 3.0,
+            "lesson": "Awaiting inside a loop serializes async calls. Map them into Promise.all instead.",
+            "cta": "Follow before the next bug wakes up.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "POV: you put an await inside a for loop and watch your batch job take twenty minutes instead of two seconds. Have you unleashed the sequential queue monster in your code? Save this pattern, and follow @prodmanor for more developer horrors!",
+        "hashtags": [
+          "#coding",
+          "#javascript",
+          "#async",
+          "#webdev",
+          "#programming",
+          "#backend",
+          "#softwareengineer",
+          "#code"
+        ],
+        "cover_text": "SEQUENTIAL AWAIT"
+      },
+      "warnings": [],
+      "pitch_msg_id": 534
     }
   },
   "telegram": {
@@ -51213,7 +51879,11 @@
       "526": "2026-12-28-a",
       "527": "2026-12-28-b",
       "528": "2026-12-28-c",
-      "529": "2026-12-28-d"
+      "529": "2026-12-28-d",
+      "531": "2026-12-29-a",
+      "532": "2026-12-29-b",
+      "533": "2026-12-29-c",
+      "534": "2026-12-29-d"
     }
   },
   "settings": {
@@ -51592,7 +52262,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-29": {}
+    "2026-12-29": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
