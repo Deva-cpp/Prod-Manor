@@ -51603,6 +51603,768 @@
       },
       "warnings": [],
       "pitch_msg_id": 534
+    },
+    "2026-12-30-a": {
+      "status": "pitched",
+      "created": "2026-12-30T08:14:14.414208+05:30",
+      "day": "2026-12-30",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-30-a",
+        "title": "The All Or Nothing Twins",
+        "monster": "twins",
+        "concept": "Promise.allSettled for partial batch resilience",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: One failed request wiped out ninety nine successful ones.",
+        "logline": "Fork and Join drop an entire batch of ninety-nine successful user requests because a single HTTP call rejected.",
+        "builds_on": "",
+        "topic": "Promise.all drops every result when one request fails",
+        "tech": "JavaScript",
+        "wake_time": "9:32 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "time": "9:32 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Dashboard API returning 500 statu…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The All Or Nothing Twins",
+            "sub": "One single rejection crashes every parallel promise.",
+            "kicker": "PROD MANOR #101",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did the entire user batch fail?!"
+              },
+              {
+                "who": "twins",
+                "text": "One API call rejected. So we dropped them all."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Promise dot all rejects immediately if any single promise fails.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "const fetchAll = (ids) => {",
+              "  const tasks = ids.map(getUser);",
+              "  return Promise.all(tasks);",
+              "};"
+            ],
+            "lang": "javascript",
+            "file": "fetch_users.js",
+            "highlight": [
+              3
+            ],
+            "error": "UnhandledPromiseRejection: Fetch failed for user ID 42"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "title": "BATCH WIPED OUT",
+            "text": "99 profiles loaded, 1 failed, 0 returned."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Can we keep the successful results?"
+              },
+              {
+                "who": "twins",
+                "text": "Only if you wait for everyone to settle."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Promise dot all settled returns outcomes for every request without failing early.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "const fetchAll = (ids) => {",
+              "  const tasks = ids.map(getUser);",
+              "  return Promise.all(tasks);",
+              "};"
+            ],
+            "lang": "javascript",
+            "file": "fetch_users.js",
+            "fix_line": 3,
+            "after": "  return Promise.allSettled(tasks);",
+            "note": "Promise.allSettled waits for all promises, returning statuses for each independent task."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Use Promise.allSettled when partial batch success is acceptable.",
+            "cta": "Follow before the next deploy breaks.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "When loading dashboard items in parallel, `Promise.all` fails fast—if one request returns a 404 or network timeout, the entire batch drops! Switch to `Promise.allSettled` to preserve successful responses and handle individual failures gracefully.\n\nHave you ever wiped out a full batch because of one bad API endpoint? Tag a friend who needs to see this! @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#async",
+          "#frontend",
+          "#fullstack",
+          "#codinghumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "BATCH DOWN"
+      },
+      "warnings": [],
+      "pitch_msg_id": 536
+    },
+    "2026-12-30-b": {
+      "status": "pitched",
+      "created": "2026-12-30T08:14:14.414228+05:30",
+      "day": "2026-12-30",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-30-b",
+        "title": "The Endless Call Stack",
+        "monster": "caller",
+        "concept": "iterative tree traversal with explicit stack",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Why deep recursion works in testing but crashes on production data.",
+        "logline": "The Caller stacks phones to the ceiling when recursive function calls hit Python's maximum stack depth.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "12:06 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "time": "12:06 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Category Tree API crashing with R…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Endless Call Stack",
+            "sub": "Deep nesting exhausts Python call stack in production.",
+            "kicker": "PROD MANOR #102",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 3.8,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why are the phones stacking to the ceiling?!"
+              },
+              {
+                "who": "caller",
+                "text": "Every recursive subfolder opens another phone call!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Deep recursion stacks frames until Python hits its limit.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "def count_nodes(node):",
+              "    total = 1",
+              "    for child in node.children:",
+              "        total += count_nodes(child)",
+              "    return total"
+            ],
+            "lang": "python",
+            "file": "tree_walk.py",
+            "highlight": [
+              4
+            ],
+            "error": "RecursionError: maximum recursion depth exceeded in comparison"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "copies": 5
+              }
+            ],
+            "title": "CALL STACK OVER…",
+            "text": "Tree depth exceeded 1000 frames."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "We need to count nodes without recursive frames!"
+              },
+              {
+                "who": "caller",
+                "text": "Store work in your own stack list instead!"
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Replacing recursion with an explicit stack list uses heap memory safely.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "def count_nodes(node):",
+              "    total = 1",
+              "    for child in node.children:",
+              "        total += count_nodes(child)",
+              "    return total"
+            ],
+            "lang": "python",
+            "file": "tree_walk.py",
+            "fix_line": 4,
+            "after": "        stack.extend(node.children)",
+            "note": "An explicit stack moves allocation to heap memory, avoiding stack limits."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Use an explicit heap stack for deep or untrusted trees in Python.",
+            "cta": "Save this before your next deep data parser.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Recursion looks clean on small mock datasets, but real production trees (nested categories, file systems, JSON trees) hit Python's default recursion limit of 1000 stack frames quickly! Swap out function recursion for an explicit stack list to process trees on heap memory.\n\nWhat is the deepest recursion bug you have seen in production? Drop a comment below! @prodmanor",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#datastructures",
+          "#algorithms",
+          "#devops",
+          "#programminghumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "STACK OVERFLOW"
+      },
+      "warnings": [],
+      "pitch_msg_id": 537
+    },
+    "2026-12-30-c": {
+      "status": "pitched",
+      "created": "2026-12-30T08:14:14.414232+05:30",
+      "day": "2026-12-30",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-30-c",
+        "title": "The Shifted Midnight",
+        "monster": "ollie",
+        "concept": "timezone-aware UTC datetimes",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "This clock bug silently shifts your daily revenue report by five hours.",
+        "logline": "Ollie One-Off shifts financial report calculations because naive datetimes depend on local server time offset.",
+        "builds_on": "",
+        "topic": "naive datetime.now() makes the daily report off by 5.5 hours",
+        "tech": "Python",
+        "wake_time": "3:37 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "time": "3:37 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Daily financial report generated…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Shifted Midnight",
+            "sub": "Naive datetime objects default to server local time.",
+            "kicker": "PROD MANOR #103",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did midnight trigger five hours early?!"
+              },
+              {
+                "who": "ollie",
+                "text": "Your server is in UTC, but your code is naive!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Datetime dot now without timezone returns a naive local timestamp.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from datetime import datetime",
+              "",
+              "def get_today_report():",
+              "    now = datetime.now()",
+              "    return generate_for(now)"
+            ],
+            "lang": "python",
+            "file": "report.py",
+            "highlight": [
+              4
+            ],
+            "error": "ValueError: Cannot compare offset-naive and offset-aware datetimes"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "title": "TIMEZONE MISMAT…",
+            "text": "Report calculated using server local time instead of UTC."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "How do we make timestamps deterministic everywhere?"
+              },
+              {
+                "who": "ollie",
+                "text": "Pass explicit timezone dot UTC!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "Passing timezone dot UTC creates explicit timezone aware timestamps.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.92,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "from datetime import datetime",
+              "",
+              "def get_today_report():",
+              "    now = datetime.now()",
+              "    return generate_for(now)"
+            ],
+            "lang": "python",
+            "file": "report.py",
+            "fix_line": 4,
+            "after": "    now = datetime.now(timezone.utc)",
+            "note": "Always pass timezone.utc to datetime.now() to ensure consistent UTC timestamps."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Never use naive datetime.now() in production applications.",
+            "cta": "Follow before your next cross-timezone bug.",
+            "next_monster": "leak",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Calling `datetime.now()` without arguments creates a timezone-naive object. When deployed across servers or compared with database UTC timestamps, your app starts calculating daily reports hours off! Always explicitly specify `timezone.utc`.\n\nHave you ever been burned by a timezone mismatch on production deploy? Tell us your story in the comments! @prodmanor",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#django",
+          "#fastapi",
+          "#webdev",
+          "#pythoncode",
+          "#codinglife"
+        ],
+        "cover_text": "OFF BY 5 HOURS"
+      },
+      "warnings": [],
+      "pitch_msg_id": 538
+    },
+    "2026-12-30-d": {
+      "status": "pitched",
+      "created": "2026-12-30T08:14:14.414234+05:30",
+      "day": "2026-12-30",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-30-d",
+        "title": "The Trapped Goroutine",
+        "monster": "leak",
+        "concept": "goroutine cancellation with context.Done",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "Unblocked goroutines are leaking your Go app's RAM in production.",
+        "logline": "The Leak grows infinitely as goroutines block on unbuffered channel writes that no background worker ever reads.",
+        "builds_on": "",
+        "topic": "Go goroutine leak: goroutine blocked forever on a channel nobody reads",
+        "tech": "Go",
+        "wake_time": "7:44 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.5,
+            "time": "7:44 AM",
+            "text": "PROD IS DOWN",
+            "sub": "Go microservice OOM killed on Kub…"
+          },
+          {
+            "type": "title",
+            "dur": 2.2,
+            "text": "The Trapped Goroutine",
+            "sub": "Unbuffered channels block orphaned goroutines indefinitely.",
+            "kicker": "PROD MANOR #104",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "grow",
+                "amount": 1.6
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is RAM consumption growing on every request?!"
+              },
+              {
+                "who": "leak",
+                "text": "Goroutines blocked on channel reads never get collected."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "narration": "Sending to an unbuffered channel blocks forever if no receiver is listening.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              }
+            ],
+            "lines": [
+              "func fetch(ch chan string) {",
+              "    res := apiCall()",
+              "    ch <- res",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "highlight": [
+              3
+            ],
+            "error": "fatal error: all goroutines are asleep - deadlock! (or memory growth)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.0,
+            "shake": true,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.8
+              }
+            ],
+            "title": "MEMORY LEAK DET…",
+            "text": "10,000 blocked goroutines holding references."
+          },
+          {
+            "type": "scene",
+            "dur": 3.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.2
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "How do we unblock the channel write?"
+              },
+              {
+                "who": "leak",
+                "text": "Use a select with context cancellation or buffered channel."
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "narration": "A non blocking select or buffered channel lets the routine exit cleanly.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 0.8,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "func fetch(ch chan string) {",
+              "    res := apiCall()",
+              "    ch <- res",
+              "}"
+            ],
+            "lang": "go",
+            "file": "worker.go",
+            "fix_line": 3,
+            "after": "    select { case ch <- res: default: }",
+            "note": "Non-blocking channel writes prevent permanent goroutine hangs when callers abandon tasks."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Never leave channel sends without timeouts or select defaults.",
+            "cta": "Save this before your next Go production deploy.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In Go, writing to an unbuffered channel blocks until another goroutine reads from it. If the receiver exits early (due to a timeout or context cancellation), your worker goroutine stays blocked forever, leaking memory and stack allocation.\n\nHow do you monitor goroutine counts in your production services? Drop your setup in the comments! @prodmanor",
+        "hashtags": [
+          "#golang",
+          "#concurrency",
+          "#backend",
+          "#microservices",
+          "#kubernetes",
+          "#devops",
+          "#codinghumor"
+        ],
+        "cover_text": "GOROUTINE LEAK"
+      },
+      "warnings": [],
+      "pitch_msg_id": 539
     }
   },
   "telegram": {
@@ -51883,7 +52645,11 @@
       "531": "2026-12-29-a",
       "532": "2026-12-29-b",
       "533": "2026-12-29-c",
-      "534": "2026-12-29-d"
+      "534": "2026-12-29-d",
+      "536": "2026-12-30-a",
+      "537": "2026-12-30-b",
+      "538": "2026-12-30-c",
+      "539": "2026-12-30-d"
     }
   },
   "settings": {
@@ -52267,7 +53033,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-30": {}
+    "2026-12-30": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
