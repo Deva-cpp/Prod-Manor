@@ -52365,6 +52365,614 @@
       },
       "warnings": [],
       "pitch_msg_id": 539
+    },
+    "2026-12-31-a": {
+      "status": "pitched",
+      "created": "2026-12-31T09:05:35.946573+05:30",
+      "day": "2026-12-31",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-31-a",
+        "title": "The Uncaught Reject",
+        "monster": "twins",
+        "concept": "unhandled promise rejection",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: You launched a background job without await in Node.",
+        "logline": "Junior calls an async log function without awaiting it, causing an uncaught rejection that terminates the Node process.",
+        "builds_on": "",
+        "topic": "unhandled promise rejection crashes the Node process",
+        "tech": "Node.js",
+        "wake_time": "2:10 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Two ten P M. A background job failed silently.",
+            "time": "2:10 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Node process terminated!"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Uncaught Reject",
+            "sub": "Fork & Join strike twice",
+            "kicker": "NODE.JS CRASH",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "An unhandled promise rejection killed the entire process.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did the whole server crash?"
+              },
+              {
+                "who": "twins",
+                "text": "We rejected and nobody caught us!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "app.post('/log', (req, res) => {",
+              "  saveLog(req.body);",
+              "  res.send('ok');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "UnhandledPromiseRejection: DB connection error. Node process exiting with code 1"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "Without await or catch, rejected promises terminate Node.",
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.5
+              }
+            ],
+            "title": "NODE PROCESS EX…",
+            "text": "ERR_UNHANDLED_REJECTION"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "app.post('/log', (req, res) => {",
+              "  saveLog(req.body);",
+              "  res.send('ok');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  saveLog(req.body).catch(logErr);",
+            "note": "Always await or catch background promises to prevent process crashes."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Catch your promises, or Node will catch your job.",
+            "lesson": "Always catch background promises.",
+            "cta": "Follow before the next crash wakes you.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "When you trigger a background async function in Node.js without await or .catch, any failure turns into an UnhandledPromiseRejection. Node shuts down the entire process! Always catch or await promises so background errors don't crash your API server. What's the wildest bug that took down your Node process in prod? @prodmanor",
+        "hashtags": [
+          "#nodejs",
+          "#javascript",
+          "#webdev",
+          "#backend",
+          "#codinghumor",
+          "#devlife",
+          "#softwareengineering"
+        ],
+        "cover_text": "UNCAUGHT REJECT"
+      },
+      "warnings": [],
+      "pitch_msg_id": 541
+    },
+    "2026-12-31-b": {
+      "status": "pitched",
+      "created": "2026-12-31T09:05:35.946594+05:30",
+      "day": "2026-12-31",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-31-b",
+        "title": "The Lost Yesterday",
+        "monster": "ollie",
+        "concept": "UTC date string parsing offset",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This date format slips backward one day depending on your timezone.",
+        "logline": "Ollie One-Off shifts the user date to yesterday because ISO date-only strings parse as UTC midnight.",
+        "builds_on": "",
+        "topic": "new Date('2026-10-22') is UTC midnight and shows yesterday in the US",
+        "tech": "JavaScript",
+        "wake_time": "12:29 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Twelve twenty nine P M. The server stole a whole day.",
+            "time": "12:29 PM",
+            "text": "PROD IS DOWN",
+            "sub": "User birthdate shifted by 1 day!"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Lost Yesterday",
+            "sub": "Ollie's UTC timezone trap",
+            "kicker": "JAVASCRIPT BUG",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Date-only strings parse as U T C midnight, shifting in local time.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "ollie",
+                "text": "Knocking on yesterday, neighbor!"
+              },
+              {
+                "who": "junior",
+                "text": "I selected October twenty second!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "const s = '2026-10-22';",
+              "const d = new Date(s);",
+              "log(d.getDate());"
+            ],
+            "lang": "javascript",
+            "file": "date.js",
+            "highlight": [
+              2
+            ],
+            "error": "Returns 21 in US timezones (UTC midnight is 8:00 PM Oct 21 EST)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "In U S zones, U T C midnight becomes eight P M the day before.",
+            "actors": [
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "title": "DATE SHIFTED",
+            "text": "OCTOBER 21 INSTEAD OF 22"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.7
+              }
+            ],
+            "lines": [
+              "const s = '2026-10-22';",
+              "const d = new Date(s);",
+              "log(d.getDate());"
+            ],
+            "lang": "javascript",
+            "file": "date.js",
+            "fix_line": 2,
+            "after": "const d = new Date(s + 'T00:00');",
+            "note": "Append T00:00 to parse ISO strings in local time."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Never trust I S O date strings without a local time.",
+            "lesson": "Specify time components for local dates.",
+            "cta": "Save this before your next timezone bug.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Parsing date strings like '2026-10-22' in JavaScript uses UTC midnight by default. If your server or browser is in a US timezone, UTC 00:00 translates to the evening before! Always specify the time component T00:00:00 to keep it in local time. Have you ever shipped a date bug to production? @prodmanor",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#dates",
+          "#coding",
+          "#programming",
+          "#devhumor"
+        ],
+        "cover_text": "LOST YESTERDAY"
+      },
+      "warnings": [],
+      "pitch_msg_id": 542
+    },
+    "2026-12-31-c": {
+      "status": "pitched",
+      "created": "2026-12-31T09:05:35.946598+05:30",
+      "day": "2026-12-31",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-31-c",
+        "title": "The Zero Falsehood",
+        "monster": "null",
+        "concept": "PHP strpos loose equality zero check",
+        "level": "intermediate",
+        "language": "php",
+        "hook": "Why does PHP think string index zero means false?",
+        "logline": "The Null ghost haunts PHP auth check because strpos returns index 0, which double equals false evaluates as missing.",
+        "builds_on": "",
+        "topic": "PHP strpos returns 0 and == false treats it as not found",
+        "tech": "PHP",
+        "wake_time": "7:28 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Seven twenty eight P M. The user exists, but P H P says no.",
+            "time": "7:28 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Search for 'admin' at index 0 fai…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Zero Falsehood",
+            "sub": "The Null's loose equality trap",
+            "kicker": "PHP BUG",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "In P H P, zero double equals false evaluates to true.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did admin search return false?"
+              },
+              {
+                "who": "null",
+                "text": "Zero equals false when you don't check types..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "$pos = strpos($user, 'admin');",
+              "if ($pos == false) {",
+              "    throw new Exception('Denied');",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "highlight": [
+              2
+            ],
+            "error": "Exception: Denied (strpos returned 0 for string beginning with 'admin')"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "When the string starts with the query, strpos returns zero.",
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.5
+              }
+            ],
+            "title": "SEARCH FAILED",
+            "text": "0 == FALSE IS TRUE"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "null",
+                "expr": "happy",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "$pos = strpos($user, 'admin');",
+              "if ($pos == false) {",
+              "    throw new Exception('Denied');",
+              "}"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "fix_line": 2,
+            "after": "if ($pos === false) {",
+            "note": "Use strict equality === false with strpos."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Strict equality saves your strings from turning into null.",
+            "lesson": "Always use strict comparison for strpos in PHP.",
+            "cta": "Follow @prodmanor before your next deploy.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In PHP, strpos returns integer 0 when a substring is found right at the start. But loose equality (== false) converts 0 to false, making your code think the match was completely missing! Always use strict comparison (=== false) or str_contains. Which PHP loose equality bug has hurt you the most in prod? @prodmanor",
+        "hashtags": [
+          "#php",
+          "#webdev",
+          "#backend",
+          "#programming",
+          "#codebugs",
+          "#devlife",
+          "#softwaredeveloper"
+        ],
+        "cover_text": "ZERO FALSEHOOD"
+      },
+      "warnings": [],
+      "pitch_msg_id": 543
+    },
+    "2026-12-31-d": {
+      "status": "pitched",
+      "created": "2026-12-31T09:05:35.946600+05:30",
+      "day": "2026-12-31",
+      "brain": "gemini",
+      "episode": {
+        "id": "2026-12-31-d",
+        "title": "The Retry Storm",
+        "monster": "caller",
+        "concept": "retry storm backoff exponential jitter",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Your tight retry loop is DDOSing your own payment gateway.",
+        "logline": "The Caller stacks infinite calls instantly because a Python loop retries API requests without sleep or backoff.",
+        "builds_on": "",
+        "topic": "retry loop without backoff hammers a failing API (retry storm)",
+        "tech": "Python",
+        "wake_time": "8:03 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Eight zero three P M. Payment provider blocked our server.",
+            "time": "8:03 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Payment API 429 Rate Limit Exceed…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Retry Storm",
+            "sub": "The Caller's endless loop",
+            "kicker": "PYTHON BUG",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Retrying failed requests instantly creates a self-inflicted D D O S.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "caller",
+                "text": "Calling back right now! And again!"
+              },
+              {
+                "who": "junior",
+                "text": "Give the server a second to breathe!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "while retries < 5:",
+              "    res = requests.post(url)",
+              "    if res.ok: break",
+              "    retries += 1"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "highlight": [
+              4
+            ],
+            "error": "HTTPError: 429 Too Many Requests (1,000 req/sec from client host)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "Without sleep or backoff, five retries happen in milliseconds.",
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.5,
+                "action": "stack",
+                "copies": 5
+              }
+            ],
+            "title": "RATE LIMITED",
+            "text": "HTTP 429: TOO MANY REQUESTS"
+          },
+          {
+            "type": "fix",
+            "dur": 4.5,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "while retries < 5:",
+              "    res = requests.post(url)",
+              "    if res.ok: break",
+              "    retries += 1"
+            ],
+            "lang": "python",
+            "file": "client.py",
+            "fix_line": 4,
+            "after": "    time.sleep(2 ** retries)",
+            "note": "Exponential backoff delays retries to let downstream services recover."
+          },
+          {
+            "type": "outro",
+            "dur": 4.0,
+            "narration": "Back off your retries before your downstream vendor blocks you.",
+            "lesson": "Add backoff and jitter to all retry loops.",
+            "cta": "Save this before your next microservice outage.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Retrying failed API calls without delays is a quick way to DDoS your own payment gateway or microservice. Without exponential backoff, five retries fire in milliseconds and trigger HTTP 429 rate limit errors. Always add backoff and jitter! How do you handle retry limits in your microservices? @prodmanor",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#microservices",
+          "#codinghumor",
+          "#programming",
+          "#softwareengineering"
+        ],
+        "cover_text": "RETRY STORM"
+      },
+      "warnings": [],
+      "pitch_msg_id": 544
     }
   },
   "telegram": {
@@ -52649,7 +53257,11 @@
       "536": "2026-12-30-a",
       "537": "2026-12-30-b",
       "538": "2026-12-30-c",
-      "539": "2026-12-30-d"
+      "539": "2026-12-30-d",
+      "541": "2026-12-31-a",
+      "542": "2026-12-31-b",
+      "543": "2026-12-31-c",
+      "544": "2026-12-31-d"
     }
   },
   "settings": {
@@ -53038,7 +53650,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2026-12-31": {}
+    "2026-12-31": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
