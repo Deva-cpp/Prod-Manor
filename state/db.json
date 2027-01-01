@@ -52973,6 +52973,793 @@
       },
       "warnings": [],
       "pitch_msg_id": 544
+    },
+    "2027-01-01-a": {
+      "status": "pitched",
+      "created": "2027-01-01T13:11:37.832609+05:30",
+      "day": "2027-01-01",
+      "brain": "gemini",
+      "episode": {
+        "id": "2027-01-01-a",
+        "title": "The 5GB Feast",
+        "monster": "leak",
+        "concept": "file streaming with iterator objects",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "POV: your log parser just devoured 5 gigabytes of RAM at midnight.",
+        "logline": "Junior's log parser crashes the server by loading an entire 5 Gigabyte log file into RAM at once.",
+        "builds_on": "",
+        "topic": "reading a 5 GB file into memory at once",
+        "tech": "Python",
+        "wake_time": "12:33 AM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Twelve thirty three AM. The server memory just spiked to maximum.",
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "12:33 AM",
+            "text": "ALERT: OOM KILLED",
+            "sub": "Log Parser Process Terminated"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The 5GB Feast",
+            "sub": "When readlines eats your RAM whole",
+            "kicker": "PYTHON OOM",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "The Leak grows bigger with every single line loaded.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "leak",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.2,
+                "action": "grow",
+                "expr_to": "happy",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The slime is growing! It ate five gigabytes!"
+              },
+              {
+                "who": "leak",
+                "text": "Delicious log file. ...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "readlines loads the entire file into memory before processing line one.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "def process_logs(file_path):",
+              "    lines = open(file_path).readlines()",
+              "    for line in lines:",
+              "        parse(line)"
+            ],
+            "lang": "python",
+            "file": "parser.py",
+            "highlight": [
+              2
+            ],
+            "error": "MemoryError: Unable to allocate 5.12 GiB RAM"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "The OS killer executes the process to save the machine.",
+            "shake": true,
+            "actors": [
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.5,
+                "scale": 1.6
+              }
+            ],
+            "title": "FATAL: OUT OF M…",
+            "text": "Process killed by Linux OOM killer (exit code 137)"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Iterating over the file pointer streams line by line.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.6
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.6,
+                "action": "shrink",
+                "expr_to": "scared",
+                "expr_at": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Don't read all lines! Stream the file object!"
+              },
+              {
+                "who": "leak",
+                "text": "Wait, line by line? I'm starving!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 5.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "def process_logs(file_path):",
+              "    lines = open(file_path).readlines()",
+              "    for line in lines:",
+              "        parse(line)"
+            ],
+            "lang": "python",
+            "file": "parser.py",
+            "fix_line": 2,
+            "after": "    lines = open(file_path)  # streams i",
+            "note": "Iterating directly over file object reads chunks, using minimal memory."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Stream large files using iterators instead of readlines.",
+            "cta": "Follow @prodmanor before your next big log import.",
+            "next_monster": "caller",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Loading a 5GB log file into Python using readlines() will immediately crash your container with an Out Of Memory error. Iterating over the open file handle directly streams the content line-by-line using negligible memory.\n\nHow do you handle massive file uploads in production?\n\nFollow @prodmanor for daily bug fixes.",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#dataengineering",
+          "#codinghumor",
+          "#devops",
+          "#programming"
+        ],
+        "cover_text": "5GB OOM BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 546
+    },
+    "2027-01-01-b": {
+      "status": "pitched",
+      "created": "2027-01-01T13:11:37.832629+05:30",
+      "day": "2027-01-01",
+      "brain": "gemini",
+      "episode": {
+        "id": "2027-01-01-b",
+        "title": "The Infinite Ring",
+        "monster": "caller",
+        "concept": "circular reference resolution in JSON serialization",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "This phone call crashes Node the instant your user objects link back to each ot…",
+        "logline": "Junior tries to serialize a user profile that links back to itself, triggering a circular reference crash.",
+        "builds_on": "",
+        "topic": "JSON.stringify on an object with a circular reference",
+        "tech": "JavaScript",
+        "wake_time": "5:12 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Five twelve PM. The user profile endpoint is crashing.",
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "5:12 PM",
+            "text": "ALERT: API 500",
+            "sub": "TypeError in JSON.stringify"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Infinite Ring",
+            "sub": "Circular structure inside JSON stringify",
+            "kicker": "JAVASCRIPT CRASH",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Circular object references create infinite serialization loops.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "stack",
+                "copies": 3
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why are the phones calling each other?!"
+              },
+              {
+                "who": "caller",
+                "text": "User points to profile, profile points to user!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "JSON.stringify cannot serialize objects with circular parent references.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "const user = { name: 'Alex' };",
+              "user.profile = { owner: user };",
+              "",
+              "const json = JSON.stringify(user);"
+            ],
+            "lang": "javascript",
+            "file": "user.js",
+            "highlight": [
+              2,
+              4
+            ],
+            "error": "TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "The call stack explodes trying to traverse the infinite loop.",
+            "shake": true,
+            "actors": [
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.5,
+                "scale": 1.4,
+                "action": "stack",
+                "copies": 5
+              }
+            ],
+            "title": "TYPE ERROR: CIR…",
+            "text": "Uncaught TypeError: Converting circular structure to JSON"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Break back-references before passing state to stringify.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.5
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "expr_to": "scared",
+                "expr_at": 0.6
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Store the owner ID instead of the whole object!"
+              },
+              {
+                "who": "caller",
+                "text": "Hey! You broke the cycle!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 5.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "const user = { name: 'Alex' };",
+              "user.profile = { owner: user };",
+              "",
+              "const json = JSON.stringify(user);"
+            ],
+            "lang": "javascript",
+            "file": "user.js",
+            "fix_line": 2,
+            "after": "user.profile = { ownerId: user.id };",
+            "note": "Use primitive IDs for relational links to avoid circular structures."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Never serialize objects containing circular parent references.",
+            "cta": "Follow @prodmanor to keep your API payload clean.",
+            "next_monster": "null",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Passing object graphs with back-references into JSON.stringify will instantly throw a TypeError in JavaScript. Store entity IDs instead of direct object cycles before serializing.\n\nHave you ever shipped a circular JSON bug to production?\n\nFollow @prodmanor for more weekly dev tips.",
+        "hashtags": [
+          "#javascript",
+          "#nodejs",
+          "#webdev",
+          "#coding",
+          "#programminghumor",
+          "#fullstack"
+        ],
+        "cover_text": "CIRCULAR JSON BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 547
+    },
+    "2027-01-01-c": {
+      "status": "pitched",
+      "created": "2027-01-01T13:11:37.832634+05:30",
+      "day": "2027-01-01",
+      "brain": "gemini",
+      "episode": {
+        "id": "2027-01-01-c",
+        "title": "The Zero Trap",
+        "monster": "null",
+        "concept": "strict type equality for falsey search returns",
+        "level": "intermediate",
+        "language": "php",
+        "hook": "Why does PHP think a word at the very start of a string does not exist?",
+        "logline": "Junior's authorization check fails because strpos returns index zero, which loose equals false in PHP.",
+        "builds_on": "",
+        "topic": "PHP strpos returns 0 and == false treats it as not found",
+        "tech": "PHP",
+        "wake_time": "7:22 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Seven twenty two PM. Admin users are getting access denied.",
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "7:22 PM",
+            "text": "ALERT: AUTH BYPASS",
+            "sub": "404 on Root Admin Route"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Zero Trap",
+            "sub": "Loose equality on zero index returns",
+            "kicker": "PHP BUG",
+            "monster": "null"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "In PHP, integer zero evaluates to false under double equals.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "null",
+                "expr": "neutral",
+                "x": 0.75,
+                "scale": 1.0,
+                "action": "fade_in",
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "The admin path starts with admin! Why fail?!"
+              },
+              {
+                "who": "null",
+                "text": "Position zero equals false... Nobody checked my type."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "strpos returns index 0 when matched at start, which equals false.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "$url = \"/admin/dashboard\";",
+              "$pos = strpos($url, \"/admin\");",
+              "",
+              "if ($pos == false) { die(\"404\"); }"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "highlight": [
+              2,
+              4
+            ],
+            "error": "Die: 404 (strpos returned int 0, evaluated as false)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "The route handler aborts because zero was cast to false.",
+            "shake": true,
+            "actors": [
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.5,
+                "scale": 1.3
+              }
+            ],
+            "title": "HTTP 404 NOT FO…",
+            "text": "Rule triggered: zero evaluated as boolean false"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Use strict identity comparison triple equals false.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.5
+              },
+              {
+                "who": "null",
+                "expr": "scared",
+                "x": 0.75,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.6
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Triple equals check! strict false only!"
+              },
+              {
+                "who": "null",
+                "text": "You checked my type! Thank you..."
+              }
+            ],
+            "bg": "hallway",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 5.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "$url = \"/admin/dashboard\";",
+              "$pos = strpos($url, \"/admin\");",
+              "",
+              "if ($pos == false) { die(\"404\"); }"
+            ],
+            "lang": "php",
+            "file": "auth.php",
+            "fix_line": 4,
+            "after": "if ($pos === false) { die(\"404\"); }",
+            "note": "strpos returns 0 for index zero. Always use strict !== false check."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always use strict comparison when checking string search return positions.",
+            "cta": "Follow @prodmanor before loose equality catches you.",
+            "next_monster": "twins",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "In PHP, strpos() returns integer 0 when a substring is found right at the start. Loose equality ($pos == false) converts 0 to false, wrongly triggering your failure block! Always use strict comparison ($pos === false) or str_contains().\n\nWhat's the funniest PHP type conversion bug you've found?\n\nFollow @prodmanor for daily dev humor & fixes.",
+        "hashtags": [
+          "#php",
+          "#backend",
+          "#webdevelopment",
+          "#laravel",
+          "#coding",
+          "#bugs"
+        ],
+        "cover_text": "PHP ZERO TRAP"
+      },
+      "warnings": [],
+      "pitch_msg_id": 548
+    },
+    "2027-01-01-d": {
+      "status": "pitched",
+      "created": "2027-01-01T13:11:37.832637+05:30",
+      "day": "2027-01-01",
+      "brain": "gemini",
+      "episode": {
+        "id": "2027-01-01-d",
+        "title": "The Silent Crash",
+        "monster": "twins",
+        "concept": "unhandled promise rejection process termination",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "One missing catch block will kill your entire Node process in production.",
+        "logline": "An unhandled rejection in a background task causes modern Node.js to exit immediately.",
+        "builds_on": "",
+        "topic": "unhandled promise rejection crashes the Node process",
+        "tech": "Node.js",
+        "wake_time": "3:40 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 2.2,
+            "narration": "Three forty PM. The Node process died without logging an HTTP error.",
+            "camera": {
+              "zoom_from": 1.0,
+              "zoom_to": 1.1,
+              "focus_x": 0.5
+            },
+            "time": "3:40 PM",
+            "text": "ALERT: CONTAINER DOWN",
+            "sub": "UnhandledPromiseRejection Exit Co…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "The Silent Crash",
+            "sub": "Unhandled promises killing Node processes",
+            "kicker": "NODE.JS CRASH",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Modern Node.js terminates the process on unhandled rejections.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "expr_to": "scared",
+                "expr_at": 0.5
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why did the entire express server quit?!"
+              },
+              {
+                "who": "twins",
+                "text": "You fired an async task and forgot to await!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "Firing background promises without await or catch crashes Node.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "app.post('/analytics', async (req, res) ",
+              "  saveEvent(req.body); // unhandled prom",
+              "  res.send('ok');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "highlight": [
+              2
+            ],
+            "error": "UnhandledPromiseRejection: DB connection failed (exit code 1)"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "narration": "The unhandled error bubbles straight to the runtime root.",
+            "shake": true,
+            "actors": [
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.5,
+                "scale": 1.3
+              }
+            ],
+            "title": "PROCESS TERMINA…",
+            "text": "Node.js v18+ default behavior: unhandledRejection exits process"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Always await promises or attach explicit error catch handlers.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25,
+                "scale": 1.0,
+                "expr_to": "happy",
+                "expr_at": 0.5
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.75,
+                "scale": 1.0,
+                "expr_to": "scared",
+                "expr_at": 0.6
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Await the promise or add a catch handler!"
+              },
+              {
+                "who": "twins",
+                "text": "No! Our crash sequence is ruined!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "flashlight"
+          },
+          {
+            "type": "fix",
+            "dur": 5.0,
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2,
+                "scale": 0.8
+              }
+            ],
+            "lines": [
+              "app.post('/analytics', async (req, res) ",
+              "  saveEvent(req.body); // unhandled prom",
+              "  res.send('ok');",
+              "});"
+            ],
+            "lang": "javascript",
+            "file": "server.js",
+            "fix_line": 2,
+            "after": "  await saveEvent(req.body).catch(consol",
+            "note": "Await or explicitly catch every promise to prevent unhandled rejection crashes."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always await or attach catch handlers to every promise in Node.js.",
+            "cta": "Follow @prodmanor to save your servers from crashing.",
+            "next_monster": "ollie",
+            "kicker": "PROD MANOR"
+          }
+        ],
+        "caption": "Since Node.js v15+, unhandled promise rejections default to exiting the entire process with code 1! If you launch background async tasks inside route handlers without await or .catch(), a database blip will take down your entire web server.\n\nDo you catch background promises or await everything?\n\nFollow @prodmanor for more backend engineering insights.",
+        "hashtags": [
+          "#nodejs",
+          "#expressjs",
+          "#javascript",
+          "#backend",
+          "#webdev",
+          "#devops"
+        ],
+        "cover_text": "UNHANDLED PROMISE"
+      },
+      "warnings": [],
+      "pitch_msg_id": 549
     }
   },
   "telegram": {
@@ -53261,7 +54048,11 @@
       "541": "2026-12-31-a",
       "542": "2026-12-31-b",
       "543": "2026-12-31-c",
-      "544": "2026-12-31-d"
+      "544": "2026-12-31-d",
+      "546": "2027-01-01-a",
+      "547": "2027-01-01-b",
+      "548": "2027-01-01-c",
+      "549": "2027-01-01-d"
     }
   },
   "settings": {
@@ -53655,7 +54446,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2027-01-01": {}
+    "2027-01-01": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
