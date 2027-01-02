@@ -53760,6 +53760,679 @@
       },
       "warnings": [],
       "pitch_msg_id": 549
+    },
+    "2027-01-02-a": {
+      "status": "pitched",
+      "created": "2027-01-02T08:21:03.752287+05:30",
+      "day": "2027-01-02",
+      "brain": "gemini",
+      "episode": {
+        "id": "2027-01-02-a",
+        "title": "The Yesterday Date Bug",
+        "monster": "ollie",
+        "concept": "Explicit timezone offset date parsing",
+        "level": "intermediate",
+        "language": "javascript",
+        "hook": "POV: your user's birthday changed to yesterday.",
+        "logline": "Junior parses an ISO date string in JavaScript, only to find Ollie shifting the date back one day for US users.",
+        "builds_on": "",
+        "topic": "new Date('2026-10-22') is UTC midnight and shows yesterday in the US",
+        "tech": "JavaScript",
+        "wake_time": "4:02 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Four o two P M. The user profile is showing yesterday.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "4:02 PM",
+            "text": "PROD IS DOWN",
+            "sub": "User birthdays display as yesterd…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "THE YESTERDAY DATE BUG",
+            "sub": "Date-only ISO strings default to UTC midnight.",
+            "monster": "ollie"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Ollie lives exactly one day behind.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.92
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why is October twenty second rendering as October twenty first?"
+              },
+              {
+                "who": "ollie",
+                "text": "Room twenty one, I presume?"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "ISO date-only strings parse as U T C midnight.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "const s = '2026-10-22';",
+              "const d = new Date(s);",
+              "console.log(d.getDate());"
+            ],
+            "lang": "javascript",
+            "file": "profile.js",
+            "highlight": [
+              2
+            ],
+            "error": "Output in US EST: 21"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "title": "UTC SHIFT",
+            "text": "UTC midnight converts to 7 PM or 8 PM on the previous day in US time zones."
+          },
+          {
+            "type": "fix",
+            "dur": 5.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "ollie",
+                "expr": "scared",
+                "x": 0.92
+              }
+            ],
+            "lines": [
+              "const s = '2026-10-22';",
+              "const d = new Date(s);",
+              "console.log(d.getDate());"
+            ],
+            "lang": "javascript",
+            "file": "profile.js",
+            "fix_line": 2,
+            "after": "const d = new Date(s + 'T00:00');",
+            "note": "Adding local time forces local timezone parsing instead of UTC midnight."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "ISO date strings without time default to UTC midnight.",
+            "cta": "Follow @prodmanor before the next deploy.",
+            "next_monster": "twins",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Parsing date-only strings like '2026-10-22' in JavaScript defaults to UTC midnight. In American timezones, that shifts the date back to the previous evening! Adding an explicit local time component fixes the offset. Have you ever shipped a date bug to production? Follow @prodmanor for daily dev humor!",
+        "hashtags": [
+          "#javascript",
+          "#webdev",
+          "#frontend",
+          "#coding",
+          "#programming",
+          "#bugs",
+          "#devhumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "DATE SHIFT BUG"
+      },
+      "warnings": [],
+      "pitch_msg_id": 551
+    },
+    "2027-01-02-b": {
+      "status": "pitched",
+      "created": "2027-01-02T08:21:03.752309+05:30",
+      "day": "2027-01-02",
+      "brain": "gemini",
+      "episode": {
+        "id": "2027-01-02-b",
+        "title": "The Concurrent Map Collision",
+        "monster": "twins",
+        "concept": "Goroutine concurrent map safety with sync.Mutex",
+        "level": "intermediate",
+        "language": "go",
+        "hook": "This runtime panic crashes your Go service instantly.",
+        "logline": "Fork & Join try writing to the same Go map simultaneously, triggering Go's fatal concurrent map writes panic.",
+        "builds_on": "",
+        "topic": "Go goroutines write the same map: concurrent map writes fatal error",
+        "tech": "Go",
+        "wake_time": "6:36 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Six thirty six P M. Go backend just crashed in production.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "6:36 PM",
+            "text": "PROD IS DOWN",
+            "sub": "fatal error: concurrent map writes"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "CONCURRENT MAP COLLISION",
+            "sub": "Go maps are not thread-safe for concurrent writes.",
+            "monster": "twins"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "Fork and Join are updating the map at the exact same instant.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "twins",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why are you both writing stats at once?"
+              },
+              {
+                "who": "twins",
+                "text": "After you. No, after YOU!"
+              }
+            ],
+            "bg": "server_room",
+            "light": "red"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "Go runtime actively panics on unsynchronized map writes.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "var m = make(map[string]int)",
+              "func set(k string, v int) {",
+              "    go func() {",
+              "        m[k] = v",
+              "    }()",
+              "}"
+            ],
+            "lang": "go",
+            "file": "cache.go",
+            "highlight": [
+              4
+            ],
+            "error": "fatal error: concurrent map writes"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.7
+              }
+            ],
+            "title": "FATAL MAP PANIC",
+            "text": "Go explicitly crashes the entire process on unsafe map writes."
+          },
+          {
+            "type": "fix",
+            "dur": 5.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              },
+              {
+                "who": "twins",
+                "expr": "scared",
+                "x": 0.7
+              }
+            ],
+            "lines": [
+              "var m = make(map[string]int)",
+              "func set(k string, v int) {",
+              "    go func() {",
+              "        m[k] = v",
+              "    }()",
+              "}"
+            ],
+            "lang": "go",
+            "file": "cache.go",
+            "fix_line": 4,
+            "after": "        mu.Lock(); m[k]=v; mu.Unlock()",
+            "note": "Locking the mutex prevents concurrent map writes across goroutines."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Always synchronize map access across goroutines with a mutex.",
+            "cta": "Save this before your next Go deploy.",
+            "next_monster": "leak",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Go maps are not safe for concurrent use! If two goroutines attempt to write to the same map concurrently, the Go runtime triggers an unrecoverable fatal error: concurrent map writes. Wrap access with sync.Mutex or use sync.Map. How do you handle concurrency in Go? Learn more with @prodmanor!",
+        "hashtags": [
+          "#golang",
+          "#backend",
+          "#concurrency",
+          "#go",
+          "#programming",
+          "#coding",
+          "#devhumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "GO MAP CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 552
+    },
+    "2027-01-02-c": {
+      "status": "pitched",
+      "created": "2027-01-02T08:21:03.752315+05:30",
+      "day": "2027-01-02",
+      "brain": "gemini",
+      "episode": {
+        "id": "2027-01-02-c",
+        "title": "The 5GB Memory Feast",
+        "monster": "leak",
+        "concept": "Memory-efficient streaming file processing",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Why reading a log file just killed your server.",
+        "logline": "Junior loads an entire 5GB log file into RAM with file.read(), feeding The Leak until the process is killed.",
+        "builds_on": "",
+        "topic": "reading a 5 GB file into memory at once",
+        "tech": "Python",
+        "wake_time": "6:25 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Six twenty five P M. The worker server ran out of memory.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "6:25 PM",
+            "text": "PROD IS DOWN",
+            "sub": "Out of memory: Killed process 1402"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "THE 5GB MEMORY FEAST",
+            "sub": "Reading entire files into memory crashes the process.",
+            "monster": "leak"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "The Leak is devouring five gigabytes of R A M at once.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7,
+                "action": "grow",
+                "amount": 1.8
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "It was only one log file!"
+              },
+              {
+                "who": "leak",
+                "text": "...more?"
+              }
+            ],
+            "bg": "server_room",
+            "light": "dark"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "read() loads the whole file into RAM at once.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              }
+            ],
+            "lines": [
+              "with open('app.log') as f:",
+              "    lines = f.read().splitlines()",
+              "    for line in lines:",
+              "        process(line)"
+            ],
+            "lang": "python",
+            "file": "parser.py",
+            "highlight": [
+              2
+            ],
+            "error": "MemoryError / OOM Killed"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.2
+              },
+              {
+                "who": "leak",
+                "expr": "happy",
+                "x": 0.7
+              }
+            ],
+            "title": "OOM KILLED",
+            "text": "Loading huge files into memory consumes RAM equal to file size."
+          },
+          {
+            "type": "fix",
+            "dur": 5.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.2
+              },
+              {
+                "who": "leak",
+                "expr": "scared",
+                "x": 0.7,
+                "action": "shrink"
+              }
+            ],
+            "lines": [
+              "with open('app.log') as f:",
+              "    lines = f.read().splitlines()",
+              "    for line in lines:",
+              "        process(line)"
+            ],
+            "lang": "python",
+            "file": "parser.py",
+            "fix_line": 2,
+            "after": "    lines = f",
+            "note": "Assigning the file stream directly iterates line-by-line without high RAM usage."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Stream large files line-by-line instead of loading them into memory.",
+            "cta": "Follow @prodmanor to protect your production servers.",
+            "next_monster": "caller",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Using file.read() or readlines() loads the entire file contents into memory at once! For a 5GB log file, your process will quickly trigger the Linux OOM killer. Instead, iterate over the file object directly to stream it line-by-line with O(1) memory usage. What's the biggest file you've loaded in Python? Check @prodmanor for more!",
+        "hashtags": [
+          "#python",
+          "#backend",
+          "#dataengineering",
+          "#programming",
+          "#coding",
+          "#memoryleak",
+          "#devhumor",
+          "#pythonprogramming"
+        ],
+        "cover_text": "PYTHON OOM CRASH"
+      },
+      "warnings": [],
+      "pitch_msg_id": 553
+    },
+    "2027-01-02-d": {
+      "status": "pitched",
+      "created": "2027-01-02T08:21:03.752320+05:30",
+      "day": "2027-01-02",
+      "brain": "gemini",
+      "episode": {
+        "id": "2027-01-02-d",
+        "title": "The Deep Tree Stack Overflow",
+        "monster": "caller",
+        "concept": "Iterative tree traversal with explicit stack",
+        "level": "intermediate",
+        "language": "python",
+        "hook": "Recursive functions are fine until production data hits.",
+        "logline": "The Caller rings endlessly as Junior's recursive tree walker hits maximum recursion depth on a deep category tree.",
+        "builds_on": "",
+        "topic": "recursive walk over a deep production tree hits RecursionError",
+        "tech": "Python",
+        "wake_time": "12:04 PM",
+        "beats": [
+          {
+            "type": "pager",
+            "dur": 3.0,
+            "narration": "Twelve o four P M. Category tree renderer just crashed.",
+            "sfx": [
+              "pager"
+            ],
+            "time": "12:04 PM",
+            "text": "PROD IS DOWN",
+            "sub": "RecursionError: maximum recursion…"
+          },
+          {
+            "type": "title",
+            "dur": 2.5,
+            "text": "THE DEEP TREE OVERFLOW",
+            "sub": "Deeply nested production data exceeds call stack limit.",
+            "monster": "caller"
+          },
+          {
+            "type": "scene",
+            "dur": 4.0,
+            "narration": "The stack of phone calls is about to tip over.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "happy",
+                "x": 0.75,
+                "action": "stack",
+                "copies": 4
+              }
+            ],
+            "say": [
+              {
+                "who": "junior",
+                "text": "Why are there so many nested call frames?"
+              },
+              {
+                "who": "caller",
+                "text": "Hold on, calling another frame!"
+              }
+            ],
+            "bg": "bedroom",
+            "light": "flashlight"
+          },
+          {
+            "type": "code",
+            "dur": 5.0,
+            "narration": "Calling walk recursively inside the loop overflows the stack.",
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              }
+            ],
+            "lines": [
+              "def walk(root):",
+              "    stack = [root]",
+              "    while stack:",
+              "        node = stack.pop()",
+              "        walk(node)"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "highlight": [
+              5
+            ],
+            "error": "RecursionError: maximum depth exceeded"
+          },
+          {
+            "type": "crash",
+            "dur": 3.5,
+            "sfx": [
+              "crash"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "scared",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "title": "STACK OVERFLOW",
+            "text": "Python limits call stack depth to 1000 frames to prevent stack exhaustion."
+          },
+          {
+            "type": "fix",
+            "dur": 5.0,
+            "sfx": [
+              "ding"
+            ],
+            "actors": [
+              {
+                "who": "junior",
+                "expr": "happy",
+                "x": 0.25
+              },
+              {
+                "who": "caller",
+                "expr": "scared",
+                "x": 0.75
+              }
+            ],
+            "lines": [
+              "def walk(root):",
+              "    stack = [root]",
+              "    while stack:",
+              "        node = stack.pop()",
+              "        walk(node)"
+            ],
+            "lang": "python",
+            "file": "tree.py",
+            "fix_line": 5,
+            "after": "        stack.extend(node.children)",
+            "note": "Pushing children onto an explicit stack turns recursion into an iterative loop."
+          },
+          {
+            "type": "outro",
+            "dur": 3.5,
+            "lesson": "Replace recursion with an explicit stack for deep production trees.",
+            "cta": "Follow @prodmanor before your next tree traversal.",
+            "next_monster": "null",
+            "kicker": "The next bug is alr…"
+          }
+        ],
+        "caption": "Recursive functions look clean in dev, but deep production trees will blow past Python's default recursion limit of 1000 stack frames. Switching to an iterative traversal with an explicit heap-allocated list stack completely eliminates RecursionError! Have you hit stack overflows in production? Follow @prodmanor for more!",
+        "hashtags": [
+          "#python",
+          "#algorithms",
+          "#datastructures",
+          "#backend",
+          "#coding",
+          "#programming",
+          "#devhumor",
+          "#softwareengineering"
+        ],
+        "cover_text": "RECURSION ERROR FIX"
+      },
+      "warnings": [],
+      "pitch_msg_id": 554
     }
   },
   "telegram": {
@@ -54052,7 +54725,11 @@
       "546": "2027-01-01-a",
       "547": "2027-01-01-b",
       "548": "2027-01-01-c",
-      "549": "2027-01-01-d"
+      "549": "2027-01-01-d",
+      "551": "2027-01-02-a",
+      "552": "2027-01-02-b",
+      "553": "2027-01-02-c",
+      "554": "2027-01-02-d"
     }
   },
   "settings": {
@@ -54451,7 +55128,11 @@
       "brain": "gemini",
       "note": ""
     },
-    "2027-01-02": {}
+    "2027-01-02": {
+      "pitched": true,
+      "brain": "gemini",
+      "note": ""
+    }
   },
   "token": {},
   "render": {},
